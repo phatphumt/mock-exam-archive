@@ -1,17 +1,46 @@
 [
-  {
-    "slug": "animal-circulation",
-    "title": "ข้อสอบจำลองชีววิทยาโอลิมปิก (สอวน. ค่าย 2): ระบบหมุนเวียนเลือดของสัตว์",
-    "subtitle": "Animal Circulation (POSN Bio BUU 68)",
-    "subject": "Biology",
-    "level": "POSN Camp 2",
-    "formatSummary": "10 ข้อปรนัยเชิงแนวคิด (100 คะแนน)",
-    "questionCount": 10,
-    "storageKey": "animal_circulation_mobile_exam_v1",
-    "date": "2026-12-14",
-    "tags": ["POSN", "BUU 68", "Animal Physiology", "Circulation", "ECG", "Hemodynamics", "Hemostasis"],
-    "mobileUrl": "exams/animal-circulation/index.html",
-    "examPdf": "exams/animal-circulation/exam.pdf",
-    "solutionsPdf": "exams/animal-circulation/solutions.pdf"
-  }
+    {
+        "slug":  "nervous-system-ibo",
+        "title":  "Nervous System (IBO Multiple True/False)",
+        "subtitle":  "POSN Biology Camp 2 Animal Physiology",
+        "subject":  "Biology",
+        "level":  "Olympiad / POSN Camp 2",
+        "formatSummary":  "10 MTF (40 T/F) | IBO Scoring (100 pts)",
+        "questionCount":  10,
+        "storageKey":  "nervous_system_ibo_mobile_exam_v1",
+        "date":  "2026-12-14",
+        "tags":  [
+                     "Biology",
+                     "Nervous System",
+                     "IBO",
+                     "MTF",
+                     "POSN"
+                 ],
+        "mobileUrl":  "exams/nervous-system-ibo/index.html",
+        "examPdf":  "exams/nervous-system-ibo/exam.pdf",
+        "solutionsPdf":  "exams/nervous-system-ibo/solutions.pdf"
+    },
+    {
+        "slug":  "animal-circulation",
+        "title":  "ข้อสอบจำลองชีววิทยาโอลิมปิก (สอวน. ค่าย 2): ระบบหมุนเวียนเลือดของสัตว์",
+        "subtitle":  "Animal Circulation (POSN Bio BUU 68)",
+        "subject":  "Biology",
+        "level":  "POSN Camp 2",
+        "formatSummary":  "10 ข้อปรนัยเชิงแนวคิด (100 คะแนน)",
+        "questionCount":  10,
+        "storageKey":  "animal_circulation_mobile_exam_v1",
+        "date":  "2026-12-14",
+        "tags":  [
+                     "POSN",
+                     "BUU 68",
+                     "Animal Physiology",
+                     "Circulation",
+                     "ECG",
+                     "Hemodynamics",
+                     "Hemostasis"
+                 ],
+        "mobileUrl":  "exams/animal-circulation/index.html",
+        "examPdf":  "exams/animal-circulation/exam.pdf",
+        "solutionsPdf":  "exams/animal-circulation/solutions.pdf"
+    }
 ]

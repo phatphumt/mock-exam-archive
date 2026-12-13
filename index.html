@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mock Exam Archive</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --paper: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --border: #d1d5db;
+      --border-soft: #e5e7eb;
+      --accent: #1e3a5f;
+      --accent-soft: #eef2f7;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "TH Sarabun New", "Sarabun", "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 12px 48px;
+    }
+
+    .paper {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      padding: 20px 18px 26px;
+    }
+
+    @media (min-width: 600px) {
+      .page { padding: 24px 18px 56px; }
+      .paper { padding: 28px 32px 34px; }
+    }
+
+    .doc-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .doc-header h1 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .doc-count {
+      font-size: 16.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 17.5px;
+      color: var(--ink);
+      background: var(--paper);
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exam-item {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .exam-item:first-child { padding-top: 4px; }
+    .exam-item:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .exam-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-bottom: 4px;
+    }
+
+    .exam-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .exam-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .exam-title a:hover { color: var(--accent); text-decoration: underline; }
+
+    .exam-date {
+      font-size: 15.5px;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .exam-meta {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .exam-progress {
+      display: inline-block;
+      margin-left: 8px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .btn-open {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+
+    .btn-open:hover { background: #1f2937; }
+
+    .link-secondary {
+      color: var(--accent);
+      font-size: 16.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .empty-note {
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 17.5px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="paper">
+      <header class="doc-header">
+        <h1>Mock Exam Archive</h1>
+        <div id="docCount" class="doc-count">0 exams</div>
+      </header>
+
+      <div class="toolbar">
+        <input id="searchInput" class="search-input" type="search" placeholder="ค้นหาชื่อข้อสอบ, วิชา, หรือหัวข้อ..." autocomplete="off" />
+        <div id="filterRow" class="filter-row"></div>
+      </div>
+
+      <section id="examList" class="exam-list" aria-live="polite"></section>
+    </article>
+  </main>
+
+  <script>
+    let allExams = [];
+    let activeSubject = "All";
+
+    function getSavedProgress(exam) {
+      if (!exam.storageKey || !exam.questionCount) return "";
+      try {
+        const raw = localStorage.getItem(exam.storageKey);
+        if (!raw) return "";
+        const parsed = JSON.parse(raw);
+        const map = parsed && parsed.mcq ? parsed.mcq : parsed;
+        if (!map || typeof map !== "object") return "";
+        const answered = Object.keys(map).filter((k) => map[k]).length;
+        if (answered === 0) return "";
+        return `ทำแล้ว ${answered}/${exam.questionCount} ข้อ`;
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function renderFilters() {
+      const subjects = ["All", ...Array.from(new Set(allExams.map((e) => e.subject).filter(Boolean)))];
+      const row = document.getElementById("filterRow");
+      row.innerHTML = "";
+      subjects.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (activeSubject === subj ? " active" : "");
+        btn.textContent = subj === "All" ? "ทั้งหมด" : subj;
+        btn.addEventListener("click", () => {
+          activeSubject = subj;
+          renderFilters();
+          renderList();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function renderList() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = allExams.filter((exam) => {
+        if (activeSubject !== "All" && exam.subject !== activeSubject) return false;
+        if (!q) return true;
+        const hay = [exam.title, exam.subtitle, exam.subject, exam.level, (exam.tags || []).join(" ")].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById("docCount").textContent = `${filtered.length} ชุดข้อสอบ`;
+      const list = document.getElementById("examList");
+      list.innerHTML = "";
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-note">ไม่พบข้อสอบที่ตรงกับเงื่อนไข</div>`;
+        return;
+      }
+
+      filtered.forEach((exam) => {
+        const item = document.createElement("div");
+        item.className = "exam-item";
+
+        const progress = getSavedProgress(exam);
+        const metaParts = [exam.subject, exam.level, exam.formatSummary].filter(Boolean).join(" | ");
+
+        let linksHtml = "";
+        if (exam.mobileUrl) {
+          linksHtml += `<a class="btn-open" href="${exam.mobileUrl}">เปิดทำข้อสอบ (Mobile)</a>`;
+        }
+        if (exam.examPdf) {
+          linksHtml += `<a class="link-secondary" href="${exam.examPdf}" target="_blank" rel="noopener">ข้อสอบ PDF</a>`;
+        }
+        if (exam.solutionsPdf) {
+          linksHtml += `<a class="link-secondary" href="${exam.solutionsPdf}" target="_blank" rel="noopener">เฉลย PDF</a>`;
+        }
+
+        item.innerHTML = `
+          <div class="exam-top">
+            <h2 class="exam-title"><a href="${exam.mobileUrl || exam.examPdf || "#"}">${exam.title}</a></h2>
+            <span class="exam-date">${exam.date || ""}</span>
+          </div>
+          <div class="exam-meta">
+            ${metaParts}${progress ? `<span class="exam-progress">(${progress})</span>` : ""}
+          </div>
+          <div class="exam-actions">${linksHtml}</div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderList);
+
+    fetch("exams.json?v=" + Date.now())
+      .then((r) => r.json())
+      .then((data) => {
+        allExams = Array.isArray(data) ? data : [];
+        allExams.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        renderFilters();
+        renderList();
+      })
+      .catch(() => {
+        document.getElementById("examList").innerHTML = `<div class="empty-note">ไม่สามารถโหลดรายการข้อสอบ (exams.json) ได้</div>`;
+      });
+  </script>
+</body>
+</html>

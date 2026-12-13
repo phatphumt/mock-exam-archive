@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "animal-circulation",
+    "title": "ข้อสอบจำลองชีววิทยาโอลิมปิก (สอวน. ค่าย 2): ระบบหมุนเวียนเลือดของสัตว์",
+    "subtitle": "Animal Circulation (POSN Bio BUU 68)",
+    "subject": "Biology",
+    "level": "POSN Camp 2",
+    "formatSummary": "10 ข้อปรนัยเชิงแนวคิด (100 คะแนน)",
+    "questionCount": 10,
+    "storageKey": "animal_circulation_mobile_exam_v1",
+    "date": "2026-12-14",
+    "tags": ["POSN", "BUU 68", "Animal Physiology", "Circulation", "ECG", "Hemodynamics", "Hemostasis"],
+    "mobileUrl": "exams/animal-circulation/index.html",
+    "examPdf": "exams/animal-circulation/exam.pdf",
+    "solutionsPdf": "exams/animal-circulation/solutions.pdf"
+  }
+]

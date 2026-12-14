@@ -2,7 +2,7 @@
     {
         "slug":  "nervous-system-ibo",
         "title":  "Nervous System (IBO Multiple True/False)",
-        "subtitle":  "POSN Biology Camp 2 Animal Physiology",
+        "subtitle":  "POSN Biology Camp 2 Animal Physiology (TBO 23 Style)",
         "subject":  "Biology",
         "level":  "Olympiad / POSN Camp 2",
         "formatSummary":  "10 MTF (40 T/F) | IBO Scoring (100 pts)",
@@ -14,6 +14,7 @@
                      "Nervous System",
                      "IBO",
                      "MTF",
+                     "TBO",
                      "POSN"
                  ],
         "mobileUrl":  "exams/nervous-system-ibo/index.html",

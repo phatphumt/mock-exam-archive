@@ -1,598 +1,1513 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ข้อสอบจำลองเรื่องระบบประสาท (Nervous System) | IBO MTF</title>
-<style>
-  :root {
-    --bg: #FFFFFF;
-    --surface: #F8FAFC;
-    --border: #CBD5E1;
-    --border-strong: #111827;
-    --ink: #111827;
-    --muted: #4B5563;
-    --navy: #1E3A5F;
-    --teal: #0F766E;
-    --teal-soft: #CCFBF1;
-    --coral: #C2410C;
-    --coral-soft: #FFEDD5;
-    --amber: #B45309;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "TH Sarabun New", "Sarabun", "Leelawadee UI", system-ui, -apple-system, sans-serif;
-    font-size: 18px;
-    line-height: 1.45;
-  }
-  .wrap {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 14px 16px 88px;
-  }
-  .top-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 12px;
-    font-size: 16px;
-  }
-  .nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .nav-links a {
-    color: var(--navy);
-    text-decoration: none;
-    font-weight: 700;
-    padding: 3px 9px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-  }
-  .nav-links a:hover { border-color: var(--ink); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mock Exam</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --paper: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --border: #d1d5db;
+      --border-soft: #e5e7eb;
+      --accent: #1e3a5f;
+      --accent-soft: #eef2f7;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --warn: #b45309;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+    }
 
-  h1 {
-    font-size: 24px;
-    line-height: 1.25;
-    margin: 0 0 4px;
-  }
-  .meta {
-    color: var(--muted);
-    font-size: 16px;
-    margin-bottom: 10px;
-  }
-  .scoring-box {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    padding: 8px 12px;
-    margin-bottom: 16px;
-    font-size: 16px;
-  }
-  .scoring-box strong { color: var(--navy); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  .q-card {
-    padding: 14px 0 16px;
-    border-bottom: 1px solid var(--border);
-  }
-  .q-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .q-num {
-    font-weight: 700;
-    font-size: 19px;
-    color: var(--navy);
-  }
-  .q-score {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .q-score.full { color: var(--teal); }
-  .q-score.partial { color: var(--amber); }
-  .q-score.zero { color: var(--coral); }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "TH Sarabun New", "Sarabun", "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  .q-stem {
-    margin: 0 0 10px;
-  }
-  .diagram-wrap {
-    margin: 10px 0 12px;
-    text-align: center;
-    overflow-x: auto;
-  }
-  .diagram-wrap svg {
-    max-width: 100%;
-    height: auto;
-    display: inline-block;
-  }
+    body.lang-en {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
 
-  .stmt-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 10px;
-    margin-bottom: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-  }
-  .stmt-row.is-correct {
-    border-color: var(--teal);
-    background: var(--teal-soft);
-  }
-  .stmt-row.is-wrong {
-    border-color: var(--coral);
-    background: var(--coral-soft);
-  }
-  .stmt-text {
-    flex: 1;
-    min-width: 0;
-  }
-  .stmt-tag {
-    font-weight: 700;
-    margin-right: 4px;
-  }
-  .tf-group {
-    display: flex;
-    gap: 5px;
-    flex-shrink: 0;
-    padding-top: 2px;
-  }
-  .tf-btn {
-    width: 38px;
-    height: 34px;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 700;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .tf-btn.selected {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #FFFFFF;
-  }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 12px 96px;
+    }
 
-  .sol-toggle {
-    margin-top: 6px;
-    font-size: 16px;
-  }
-  .sol-toggle summary {
-    cursor: pointer;
-    font-weight: 700;
-    color: var(--navy);
-    padding: 4px 0;
-  }
-  .sol-body {
-    border-left: 2px solid var(--border);
-    padding: 4px 0 4px 12px;
-    margin-top: 4px;
-    font-size: 16px;
-    color: var(--ink);
-  }
-  .sol-body p { margin: 4px 0; }
-  .tag-t { color: var(--teal); font-weight: 700; }
-  .tag-f { color: var(--coral); font-weight: 700; }
+    .paper {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      padding: 20px 18px 24px;
+    }
 
-  .sticky-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--bg);
-    border-top: 1px solid var(--border-strong);
-    padding: 8px 14px;
-    z-index: 20;
-  }
-  .sticky-inner {
-    max-width: 780px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .score-readout {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--navy);
-  }
-  .bar-actions {
-    display: flex;
-    gap: 6px;
-  }
-  .bar-btn {
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 700;
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .bar-btn.primary {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #FFFFFF;
-  }
-</style>
+    @media (min-width: 600px) {
+      .page { padding: 22px 18px 104px; }
+      .paper { padding: 28px 32px 32px; }
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .top-nav-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .doc-header {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .doc-header h1 {
+      margin: 0 0 4px;
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .instructions {
+      font-size: 16px;
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin: 18px 0 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+
+    .part-header span:last-child {
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .score-banner {
+      display: none;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+    }
+
+    .score-banner.visible { display: block; }
+
+    .score-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .score-total {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-sub {
+      font-size: 16.5px;
+      color: var(--muted);
+    }
+
+    .score-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .q-block {
+      padding: 16px 0 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .q-block:last-child { border-bottom: none; padding-bottom: 4px; }
+
+    .q-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .q-num {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .q-status {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-block.is-correct .q-status { color: var(--ok); }
+    .q-block.is-partial .q-status { color: var(--warn); }
+    .q-block.is-wrong .q-status { color: var(--err); }
+
+    .q-stem {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .q-leadin {
+      margin: 8px 0 8px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .diagram-wrap {
+      margin: 10px 0 12px;
+      padding: 8px 6px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* MCQ Choices */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 17.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .choice-btn:active { background: var(--accent-soft); }
+
+    .choice-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      margin-top: 1px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--paper);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn.selected .choice-badge {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .choice-btn.reveal-correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .choice-btn.reveal-correct .choice-badge {
+      border-color: var(--ok);
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .choice-btn.reveal-wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+    }
+
+    .choice-btn.reveal-wrong .choice-badge {
+      border-color: var(--err);
+      background: var(--err);
+      color: #ffffff;
+    }
+
+    /* Multiple True/False Rows */
+    .mtf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .mtf-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--paper);
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .mtf-row.reveal-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .mtf-row.reveal-wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .mtf-body {
+      flex: 1;
+      min-width: 0;
+      font-size: 17.5px;
+      line-height: 1.45;
+    }
+
+    .mtf-label {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .mtf-key-note {
+      margin-top: 3px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--err);
+    }
+
+    .tf-group {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+      padding-top: 1px;
+    }
+
+    .tf-btn {
+      width: 38px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tf-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .mtf-row.reveal-correct .tf-btn.selected {
+      border-color: var(--ok);
+      background: var(--ok);
+    }
+
+    .mtf-row.reveal-wrong .tf-btn.selected {
+      border-color: var(--err);
+      background: var(--err);
+    }
+
+    /* Mixed Part 2 Fields */
+    .p2-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .p2-field {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--paper);
+    }
+
+    .p2-field.reveal-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .p2-field.reveal-wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .p2-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 17px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .p2-expected {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--err);
+    }
+
+    /* Solutions */
+    .sol-toggle {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .sol-toggle.visible { display: inline-block; }
+
+    .sol-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 2px solid var(--accent);
+      background: #f8fafc;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .sol-box.visible { display: block; }
+
+    .sol-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .sol-box ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .sol-box li { margin-bottom: 4px; }
+
+    .tag-ok { color: var(--ok); font-weight: 700; }
+    .tag-err { color: var(--err); font-weight: 700; }
+
+    /* Fixed Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--paper);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .bottom-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-text {
+      font-size: 16.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-secondary { background: var(--paper); color: var(--muted); border-color: var(--border); }
+
+    sup, sub { font-size: 0.72em; line-height: 0; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="top-nav">
-    <div class="nav-links">
-      <a href="../../index.html">&larr; คลังข้อสอบ</a>
-      <a href="exam.pdf" target="_blank" rel="noopener">ข้อสอบ PDF &#8599;</a>
-      <a href="solutions.pdf" target="_blank" rel="noopener">เฉลย PDF &#8599;</a>
+  <main class="page">
+    <article class="paper">
+      <div class="top-nav">
+        <a href="../../index.html" class="text-btn" id="backLink">&larr; กลับหน้าคลังข้อสอบ</a>
+        <div class="top-nav-links">
+          <a href="exam.pdf" target="_blank" rel="noopener" class="text-btn" id="examPdfLink">ข้อสอบ PDF</a>
+          <a href="solutions.pdf" target="_blank" rel="noopener" class="text-btn" id="solPdfLink">เฉลย PDF</a>
+        </div>
+      </div>
+
+      <header class="doc-header">
+        <h1 id="examTitle">ข้อสอบจำลอง</h1>
+        <div class="doc-meta">
+          <span id="examSubtitle"></span>
+          <span id="examSummary"></span>
+        </div>
+      </header>
+
+      <div class="instructions" id="examInstructions"></div>
+
+      <section id="scoreBanner" class="score-banner" aria-live="polite">
+        <div class="score-top">
+          <div id="scoreTotal" class="score-total">คะแนนรวม: 0 / 100</div>
+          <div id="scoreSub" class="score-sub"></div>
+        </div>
+        <div class="score-actions">
+          <button type="button" id="toggleAllSolBtn" class="text-btn">แสดงเฉลยละเอียดทุกข้อ</button>
+          <button type="button" id="hideResultsBtn" class="text-btn">ซ่อนผลตรวจ</button>
+        </div>
+      </section>
+
+      <div id="examContainer"></div>
+    </article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <div id="progressText" class="progress-text"></div>
+      <div class="bar-actions">
+        <button type="button" id="resetBtn" class="btn btn-secondary">ล้างคำตอบ</button>
+        <button type="button" id="checkBtn" class="btn btn-primary">ตรวจคำตอบ</button>
+      </div>
     </div>
-    <span id="progressBadge" style="color:var(--muted);font-weight:700;">ตอบแล้ว 0 / 40</span>
-  </nav>
+  </footer>
 
-  <h1>ข้อสอบจำลองชีววิทยาโอลิมปิก: เรื่องระบบประสาท (Nervous System)</h1>
-  <div class="meta">รูปแบบ Multiple True/False (10 ข้อ, 40 ข้อความย่อย) | เวลา 30 นาที | คะแนนเต็ม 100 คะแนน</div>
-
-  <div class="scoring-box">
-    <strong>เกณฑ์การให้คะแนนแบบ IBO (ปรับสเกลเต็ม 100):</strong>
-    ตอบถูกต่อข้อ 4/4 = <strong>10 คะแนน</strong>, 3/4 = <strong>6 คะแนน</strong>, 2/4 = <strong>2 คะแนน</strong>, 0-1/4 = <strong>0 คะแนน</strong>
-  </div>
-
-  <main id="examRoot"></main>
-</div>
-
-<div class="sticky-bar">
-  <div class="sticky-inner">
-    <div class="score-readout" id="scoreReadout">คะแนน: -- / 100</div>
-    <div class="bar-actions">
-      <button type="button" class="bar-btn primary" id="gradeBtn">ตรวจคำตอบ</button>
-      <button type="button" class="bar-btn" id="resetBtn">ล้างคำตอบ</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const STORAGE_KEY = "mobile_exam_nervous_system_ibo";
-const IBO_PTS = { 4: 10, 3: 6, 2: 2, 1: 0, 0: 0 };
-
-const SVG_Q4 = `
-<svg viewBox="0 0 560 215" width="560" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Action Potential Graph">
-  <line x1="65" y1="20" x2="65" y2="178" stroke="#111827" stroke-width="1.4"/>
-  <line x1="65" y1="178" x2="530" y2="178" stroke="#111827" stroke-width="1.4"/>
-  <text x="20" y="102" transform="rotate(-90 20 102)" font-size="13" fill="#111827" text-anchor="middle">ศักย์ไฟฟ้า (mV)</text>
-  <text x="295" y="206" font-size="13" fill="#111827" text-anchor="middle">เวลา (ms)</text>
-  <text x="56" y="42" font-size="12" fill="#111827" text-anchor="end">+35</text>
-  <text x="56" y="76" font-size="12" fill="#111827" text-anchor="end">0</text>
-  <text x="56" y="128" font-size="12" fill="#111827" text-anchor="end">-50</text>
-  <text x="56" y="149" font-size="12" fill="#111827" text-anchor="end">-70</text>
-  <line x1="65" y1="124" x2="525" y2="124" stroke="#C2410C" stroke-width="1.2" stroke-dasharray="5,4"/>
-  <text x="522" y="117" font-size="12" fill="#C2410C" text-anchor="end">Threshold (-50 mV)</text>
-  <line x1="65" y1="145" x2="525" y2="145" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2,3"/>
-  <path d="M 65 145 L 135 145 Q 175 144 198 124 Q 216 55 224 38 Q 238 40 285 118 Q 318 164 332 162 Q 375 154 445 145 L 520 145" fill="none" stroke="#1E3A5F" stroke-width="2.4"/>
-  <circle cx="102" cy="133" r="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.2"/><text x="102" y="137" font-size="11" font-weight="700" fill="#1E3A5F" text-anchor="middle">1</text>
-  <circle cx="172" cy="131" r="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.2"/><text x="172" y="135" font-size="11" font-weight="700" fill="#1E3A5F" text-anchor="middle">2</text>
-  <circle cx="204" cy="70" r="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.2"/><text x="204" y="74" font-size="11" font-weight="700" fill="#1E3A5F" text-anchor="middle">3</text>
-  <circle cx="282" cy="84" r="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.2"/><text x="282" y="88" font-size="11" font-weight="700" fill="#1E3A5F" text-anchor="middle">4</text>
-  <circle cx="335" cy="171" r="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.2"/><text x="335" y="175" font-size="11" font-weight="700" fill="#1E3A5F" text-anchor="middle">5</text>
-</svg>`;
-
-const SVG_Q5 = `
-<svg viewBox="0 0 560 150" width="560" height="150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Saltatory Conduction">
-  <rect x="20" y="55" width="445" height="36" fill="#F8FAFC" stroke="#111827" stroke-width="1.3"/>
-  <rect x="42" y="34" width="115" height="21" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
-  <rect x="42" y="91" width="115" height="21" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
-  <rect x="184" y="34" width="115" height="21" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
-  <rect x="184" y="91" width="115" height="21" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
-  <rect x="326" y="34" width="115" height="21" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
-  <rect x="326" y="91" width="115" height="21" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
-  <text x="100" y="25" font-size="12" fill="#0F766E" text-anchor="middle">Myelin sheath</text>
-  <text x="171" y="77" font-size="12" font-weight="700" fill="#C2410C" text-anchor="middle">+++</text>
-  <text x="313" y="77" font-size="12" font-weight="700" fill="#1E3A5F" text-anchor="middle">- - -</text>
-  <path d="M 171 48 Q 242 2 311 46" fill="none" stroke="#C2410C" stroke-width="1.8"/>
-  <polygon points="313,48 304,44 309,38" fill="#C2410C"/>
-  <text x="242" y="16" font-size="12" font-weight="700" fill="#C2410C" text-anchor="middle">Saltatory conduction</text>
-  <line x1="188" y1="73" x2="294" y2="73" stroke="#4338CA" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <polygon points="298,73 290,69 290,77" fill="#4338CA"/>
-  <text x="171" y="138" font-size="12" fill="#111827" text-anchor="middle">Node of Ranvier (1)</text>
-  <text x="313" y="138" font-size="12" fill="#111827" text-anchor="middle">Node of Ranvier (2)</text>
-  <text x="475" y="77" font-size="12" fill="#4B5563">ไปปลายแอกซอน</text>
-</svg>`;
-
-const SVG_Q6 = `
-<svg viewBox="0 0 560 185" width="560" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Postsynaptic Summation Graph">
-  <line x1="60" y1="16" x2="60" y2="146" stroke="#111827" stroke-width="1.3"/>
-  <line x1="60" y1="146" x2="540" y2="146" stroke="#111827" stroke-width="1.3"/>
-  <text x="18" y="82" transform="rotate(-90 18 82)" font-size="12" fill="#111827" text-anchor="middle">ศักย์ไฟฟ้า (mV)</text>
-  <text x="52" y="54" font-size="11" fill="#111827" text-anchor="end">0</text>
-  <text x="52" y="106" font-size="11" fill="#111827" text-anchor="end">-50</text>
-  <text x="52" y="128" font-size="11" fill="#111827" text-anchor="end">-70</text>
-  <line x1="60" y1="102" x2="538" y2="102" stroke="#C2410C" stroke-width="1.1" stroke-dasharray="5,4"/>
-  <text x="535" y="96" font-size="11" fill="#C2410C" text-anchor="end">Threshold</text>
-  <path d="M 68 124 L 92 124 Q 108 108 128 124 L 154 124" fill="none" stroke="#1E3A5F" stroke-width="2"/>
-  <path d="M 168 124 Q 182 110 194 116 Q 204 102 214 26 Q 224 134 242 124 L 266 124" fill="none" stroke="#1E3A5F" stroke-width="2"/>
-  <path d="M 284 124 L 304 124 Q 318 102 328 26 Q 338 134 358 124 L 382 124" fill="none" stroke="#0F766E" stroke-width="2"/>
-  <path d="M 402 124 L 424 124 Q 440 120 456 130 Q 478 125 516 124" fill="none" stroke="#4338CA" stroke-width="2"/>
-  <text x="110" y="165" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">(i) E1</text>
-  <text x="218" y="165" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">(ii) E1 + E1 (ถี่)</text>
-  <text x="334" y="165" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">(iii) E1 + E2 พร้อมกัน</text>
-  <text x="462" y="165" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">(iv) E1 + I1 พร้อมกัน</text>
-</svg>`;
-
-const QUESTIONS = [
-  {
-    id: 1,
-    stem: "นักศึกษาคนหนึ่งเผลอจับบีกเกอร์ร้อนและชักมือกลับทันที พร้อมกับอัตราการเต้นของหัวใจที่เพิ่มขึ้นอย่างรวดเร็ว จงพิจารณาข้อความต่อไปนี้เกี่ยวกับองค์ประกอบและวงจรประสาท (neural arc pathway)",
-    stmts: [
-      { l: "A", k: "T", text: "ระบบประสาทส่วนกลาง (CNS) ประกอบด้วยสมองและไขสันหลัง ส่วนเส้นประสาทสมอง เส้นประสาทไขสันหลัง และปมประสาทนอก CNS (ganglia outside CNS) จัดอยู่ในระบบประสาทรอบนอก (PNS)", exp: "CNS ประกอบด้วยสมองและไขสันหลัง ส่วน PNS ประกอบด้วยเส้นประสาทสมอง เส้นประสาทไขสันหลัง และปมประสาทที่อยู่นอก CNS" },
-      { l: "B", k: "F", text: "เซลล์ประสาทรับความรู้สึก (sensory neuron) ทำหน้าที่เป็นส่วน efferent division ในการส่งสัญญาณจากหน่วยรับความรู้สึกเข้าสู่ integration center", exp: "Sensory neuron ทำหน้าที่เป็น afferent division (sensory input) ส่วน efferent division เป็นหน้าที่ของ motor neuron" },
-      { l: "C", k: "T", text: "ในส่วนของ efferent division ระบบประสาทโซมาติก (SNS) สั่งการไปยังกล้ามเนื้อโครงร่าง (skeletal muscle) ส่วนระบบประสาทอัตโนมัติ (ANS) สั่งการไปยังกล้ามเนื้อเรียบ กล้ามเนื้อหัวใจ และต่อมต่างๆ", exp: "SNS ควบคุมกล้ามเนื้อโครงร่าง ส่วน ANS ควบคุมกล้ามเนื้อเรียบ กล้ามเนื้อหัวใจ และต่อมต่างๆ" },
-      { l: "D", k: "F", text: "ทั้งระบบประสาทและระบบต่อมไร้ท่อจัดเป็นระบบประสานงาน (coordinating system) โดยระบบประสาทมีการตอบสนองต่อสิ่งเร้าที่ช้ากว่าและคงอยู่นานกว่าระบบต่อมไร้ท่อ", exp: "ระบบประสาทตอบสนองต่อสิ่งเร้าอย่างรวดเร็วกว่า (แต่สั้นกว่า) ระบบต่อมไร้ท่อ" }
-    ]
+  <script>
+    /* EXAM_DATA_START */
+    const EXAM_DATA = {
+  "slug": "nervous_system_ibo",
+  "lang": "th",
+  "mode": "mtf",
+  "questionPrefix": ")",
+  "title": "ข้อสอบจำลองชีววิทยาโอลิมปิก: เรื่องระบบประสาท (Nervous System)",
+  "subtitle": "POSN Biology Camp 2 Animal Physiology (TBO 23 Style)",
+  "summary": "10 ข้อ (40 ข้อย่อย) | เกณฑ์ IBO คะแนนเต็ม 100 คะแนน",
+  "totalPoints": 100,
+  "instructionsHtml": "<strong>คำชี้แจง:</strong> ข้อสอบแบบปรนัย multiple true-false จำนวน 10 ข้อ ข้อละ 4 ข้อย่อย (A, B, C, D) ให้แตะเลือก <strong>T</strong> (ถูก) หรือ <strong>F</strong> (ผิด) ให้ครบทุกข้อย่อยแล้วกด <strong>ตรวจคำตอบ</strong> (เกณฑ์ IBO ต่อข้อ: 4/4 = 10, 3/4 = 6, 2/4 = 2, 0-1/4 = 0 คะแนน)",
+  "defaultLeadIn": "ข้อความต่อไปนี้ถูกหรือผิด",
+  "iboPointsByCorrect": {
+    "4": 10,
+    "3": 6,
+    "2": 2,
+    "1": 0,
+    "0": 0
   },
-  {
-    id: 2,
-    stem: "พิจารณาโครงสร้างของเซลล์ประสาท (neuron) เซลล์เกี่ยวพันประสาท (neuroglia) และความหลากหลายของเซลล์ประสาทในสัตว์เลี้ยงลูกด้วยนม",
-    stmts: [
-      { l: "A", k: "T", text: "ภายในตัวเซลล์ประสาท (soma) พบ RER จำนวนมากที่เรียกว่า Nissl bodies และมีไซโตสเกเลตัลหลักคือ intermediate filament ที่เรียกว่า neurofilament", exp: "Soma พบ RER จำนวนมากเรียกว่า Nissl bodies และมี neurofilament (intermediate filament) ค้ำจุนเซลล์" },
-      { l: "B", k: "F", text: "เดนไดรต์ (dendrite) เป็นแขนงที่แตกแขนงมากและมีปลอกเยื่อไมอีลิน (myelin sheath) หุ้ม เพื่อเพิ่มความเร็วในการรับสัญญาณไฟฟ้าเข้าสู่ตัวเซลล์", exp: "เดนไดรต์ไม่พบเยื่อไมอีลินหุ้ม เยื่อไมอีลินหุ้มเฉพาะส่วนแอกซอน" },
-      { l: "C", k: "F", text: "เซลล์ประสาทแบบสองขั้ว (bipolar neuron) พบที่ปมรากหลังของไขสันหลัง (dorsal root ganglion) ส่วนเซลล์ประสาทขั้วเดียว (unipolar/pseudounipolar neuron) พบที่ชั้นเรตินาของลูกตาและเซลล์รับกลิ่นที่จมูก", exp: "สลับชนิดกัน unipolar/pseudounipolar พบที่ปมรากหลังไขสันหลัง ส่วน bipolar พบที่เรตินาและเซลล์รับกลิ่น" },
-      { l: "D", k: "T", text: "ปลอกเยื่อไมอีลิน (myelin sheath) สร้างจากเซลล์เกี่ยวพันประสาทชนิด oligodendrocytes ในระบบประสาทส่วนกลาง (CNS) และสร้างจาก Schwann cells ในระบบประสาทรอบนอก (PNS)", exp: "Oligodendrocytes สร้าง myelin ใน CNS ส่วน Schwann cells สร้าง myelin ใน PNS" }
-    ]
+  "diagrams": {
+    "q4": "<svg viewBox=\"0 0 560 215\" width=\"560\" height=\"215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Action Potential Graph\">\n  <line x1=\"65\" y1=\"20\" x2=\"65\" y2=\"178\" stroke=\"#111827\" stroke-width=\"1.4\"/>\n  <line x1=\"65\" y1=\"178\" x2=\"530\" y2=\"178\" stroke=\"#111827\" stroke-width=\"1.4\"/>\n  <text x=\"20\" y=\"102\" transform=\"rotate(-90 20 102)\" font-size=\"13\" fill=\"#111827\" text-anchor=\"middle\">ศักย์ไฟฟ้าเยื่อเซลล์ (mV)</text>\n  <text x=\"295\" y=\"206\" font-size=\"13\" fill=\"#111827\" text-anchor=\"middle\">เวลา (ms)</text>\n  <text x=\"56\" y=\"42\" font-size=\"12\" fill=\"#111827\" text-anchor=\"end\">+35</text>\n  <text x=\"56\" y=\"76\" font-size=\"12\" fill=\"#111827\" text-anchor=\"end\">0</text>\n  <text x=\"56\" y=\"128\" font-size=\"12\" fill=\"#111827\" text-anchor=\"end\">-50</text>\n  <text x=\"56\" y=\"149\" font-size=\"12\" fill=\"#111827\" text-anchor=\"end\">-70</text>\n  <line x1=\"65\" y1=\"124\" x2=\"525\" y2=\"124\" stroke=\"#C2410C\" stroke-width=\"1.2\" stroke-dasharray=\"5,4\"/>\n  <text x=\"522\" y=\"117\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"end\">Threshold (-50 mV)</text>\n  <line x1=\"65\" y1=\"145\" x2=\"525\" y2=\"145\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2,3\"/>\n  <path d=\"M 65 145 L 135 145 Q 175 144 198 124 Q 216 55 224 38 Q 238 40 285 118 Q 318 164 332 162 Q 375 154 445 145 L 520 145\" fill=\"none\" stroke=\"#1E3A5F\" stroke-width=\"2.4\"/>\n  <circle cx=\"102\" cy=\"133\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.2\"/><text x=\"102\" y=\"137\" font-size=\"11\" font-weight=\"700\" fill=\"#1E3A5F\" text-anchor=\"middle\">1</text>\n  <circle cx=\"172\" cy=\"131\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.2\"/><text x=\"172\" y=\"135\" font-size=\"11\" font-weight=\"700\" fill=\"#1E3A5F\" text-anchor=\"middle\">2</text>\n  <circle cx=\"204\" cy=\"70\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.2\"/><text x=\"204\" y=\"74\" font-size=\"11\" font-weight=\"700\" fill=\"#1E3A5F\" text-anchor=\"middle\">3</text>\n  <circle cx=\"282\" cy=\"84\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.2\"/><text x=\"282\" y=\"88\" font-size=\"11\" font-weight=\"700\" fill=\"#1E3A5F\" text-anchor=\"middle\">4</text>\n  <circle cx=\"335\" cy=\"171\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#1E3A5F\" stroke-width=\"1.2\"/><text x=\"335\" y=\"175\" font-size=\"11\" font-weight=\"700\" fill=\"#1E3A5F\" text-anchor=\"middle\">5</text>\n</svg>",
+    "q5": "<svg viewBox=\"0 0 560 155\" width=\"560\" height=\"155\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Myelinated Axon Diagram\">\n  <rect x=\"20\" y=\"58\" width=\"430\" height=\"34\" fill=\"#F8FAFC\" stroke=\"#111827\" stroke-width=\"1.3\"/>\n  <rect x=\"42\" y=\"38\" width=\"112\" height=\"20\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"1.2\"/>\n  <rect x=\"42\" y=\"92\" width=\"112\" height=\"20\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"1.2\"/>\n  <rect x=\"184\" y=\"38\" width=\"112\" height=\"20\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"1.2\"/>\n  <rect x=\"184\" y=\"92\" width=\"112\" height=\"20\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"1.2\"/>\n  <rect x=\"326\" y=\"38\" width=\"112\" height=\"20\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"1.2\"/>\n  <rect x=\"326\" y=\"92\" width=\"112\" height=\"20\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"1.2\"/>\n  <text x=\"98\" y=\"20\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\">หมายเลข 1</text>\n  <line x1=\"98\" y1=\"24\" x2=\"98\" y2=\"35\" stroke=\"#0F766E\" stroke-width=\"1.2\"/>\n  <polygon points=\"98,38 94,32 102,32\" fill=\"#0F766E\"/>\n  <text x=\"169\" y=\"79\" font-size=\"12\" font-weight=\"700\" fill=\"#C2410C\" text-anchor=\"middle\">+++</text>\n  <text x=\"311\" y=\"79\" font-size=\"12\" font-weight=\"700\" fill=\"#1E3A5F\" text-anchor=\"middle\">- - -</text>\n  <path d=\"M 169 49 Q 240 6 309 47\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"1.8\"/>\n  <polygon points=\"311,49 302,45 307,39\" fill=\"#C2410C\"/>\n  <line x1=\"186\" y1=\"75\" x2=\"292\" y2=\"75\" stroke=\"#4338CA\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <polygon points=\"296,75 288,71 288,79\" fill=\"#4338CA\"/>\n  <text x=\"240\" y=\"142\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\" text-anchor=\"middle\">หมายเลข 2</text>\n  <line x1=\"216\" y1=\"136\" x2=\"171\" y2=\"95\" stroke=\"#111827\" stroke-width=\"1.1\"/>\n  <polygon points=\"169,93 171,100 176,95\" fill=\"#111827\"/>\n  <line x1=\"264\" y1=\"136\" x2=\"309\" y2=\"95\" stroke=\"#111827\" stroke-width=\"1.1\"/>\n  <polygon points=\"311,93 304,95 309,100\" fill=\"#111827\"/>\n  <text x=\"458\" y=\"79\" font-size=\"12\" fill=\"#4B5563\">ทิศทางการเคลื่อนที่</text>\n</svg>",
+    "q6": "<svg viewBox=\"0 0 560 185\" width=\"560\" height=\"185\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Postsynaptic Summation Graph\">\n  <line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"146\" stroke=\"#111827\" stroke-width=\"1.3\"/>\n  <line x1=\"60\" y1=\"146\" x2=\"540\" y2=\"146\" stroke=\"#111827\" stroke-width=\"1.3\"/>\n  <text x=\"18\" y=\"82\" transform=\"rotate(-90 18 82)\" font-size=\"12\" fill=\"#111827\" text-anchor=\"middle\">ศักย์ไฟฟ้า (mV)</text>\n  <text x=\"52\" y=\"54\" font-size=\"11\" fill=\"#111827\" text-anchor=\"end\">0</text>\n  <text x=\"52\" y=\"106\" font-size=\"11\" fill=\"#111827\" text-anchor=\"end\">-50</text>\n  <text x=\"52\" y=\"128\" font-size=\"11\" fill=\"#111827\" text-anchor=\"end\">-70</text>\n  <line x1=\"60\" y1=\"102\" x2=\"538\" y2=\"102\" stroke=\"#C2410C\" stroke-width=\"1.1\" stroke-dasharray=\"5,4\"/>\n  <text x=\"535\" y=\"96\" font-size=\"11\" fill=\"#C2410C\" text-anchor=\"end\">Threshold</text>\n  <path d=\"M 68 124 L 92 124 Q 108 108 128 124 L 154 124\" fill=\"none\" stroke=\"#1E3A5F\" stroke-width=\"2\"/>\n  <path d=\"M 168 124 Q 182 110 194 116 Q 204 102 214 26 Q 224 134 242 124 L 266 124\" fill=\"none\" stroke=\"#1E3A5F\" stroke-width=\"2\"/>\n  <path d=\"M 284 124 L 304 124 Q 318 102 328 26 Q 338 134 358 124 L 382 124\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\"/>\n  <path d=\"M 402 124 L 424 124 Q 440 120 456 130 Q 478 125 516 124\" fill=\"none\" stroke=\"#4338CA\" stroke-width=\"2\"/>\n  <text x=\"110\" y=\"165\" font-size=\"12\" font-weight=\"700\" fill=\"#111827\" text-anchor=\"middle\">(i) E1</text>\n  <text x=\"218\" y=\"165\" font-size=\"12\" font-weight=\"700\" fill=\"#111827\" text-anchor=\"middle\">(ii) E1 + E1 (ถี่)</text>\n  <text x=\"334\" y=\"165\" font-size=\"12\" font-weight=\"700\" fill=\"#111827\" text-anchor=\"middle\">(iii) E1 + E2 พร้อมกัน</text>\n  <text x=\"462\" y=\"165\" font-size=\"12\" font-weight=\"700\" fill=\"#111827\" text-anchor=\"middle\">(iv) E1 + I1 พร้อมกัน</text>\n</svg>"
   },
-  {
-    id: 3,
-    stem: "พิจารณาสมบัติทางไฟฟ้าและกลไกการรักษาศักย์ไฟฟ้าเยื่อเซลล์ในระยะพัก (resting membrane potential ประมาณ -70 mV) ของเซลล์ประสาท",
-    stmts: [
-      { l: "A", k: "F", text: "โปรตีน sodium-potassium pump อาศัยพลังงานจาก ATP (active transport) ในการปั๊ม Na+ 2 ไอออนออกนอกเซลล์ พร้อมกับปั๊ม K+ 3 ไอออนกลับเข้าสู่ภายในเซลล์", exp: "สลับอัตราส่วนกัน Na+/K+ pump ปั๊ม Na+ 3 ไอออนออกนอกเซลล์ และปั๊ม K+ 2 ไอออนเข้าสู่เซลล์" },
-      { l: "B", k: "T", text: "ในระยะพัก เยื่อหุ้มเซลล์ประสาทมีสภาพยอมให้ผ่าน (membrane permeability) ต่อ K+ มากกว่า Na+ ทำให้ K+ แพร่ออกนอกเซลล์ได้มากกว่าที่ Na+ แพร่เข้าสู่เซลล์", exp: "ช่อง K+ มีจำนวนมากกว่าช่อง Na+ ทำให้ K+ แพร่ออกได้มากกว่าและภายในเซลล์มีประจุเป็นลบ" },
-      { l: "C", k: "T", text: "การมีโปรตีนขนาดใหญ่ที่มีประจุลบ (A-) ภายในเซลล์เป็นหนึ่งในปัจจัยหลักที่ช่วยให้ภายในเซลล์มีประจุเป็นลบเมื่อเทียบกับภายนอกเซลล์ (สภาพมีขั้ว: polarized)", exp: "โปรตีน A- ภายในเซลล์เป็นหนึ่งใน 3 ปัจจัยหลักที่รักษา resting membrane potential" },
-      { l: "D", k: "F", text: "ในระยะพักปกติที่ศักย์ไฟฟ้าเยื่อเซลล์ -70 mV ช่อง voltage-gated Na+ channel และ voltage-gated K+ channel จะเปิดค้างไว้ตลอดเวลาเพื่อรักษาสมดุลของไอออน", exp: "ในระยะพักช่อง voltage-gated Na+ และ K+ ปิดอยู่ ช่องที่เปิดตามปกติคือ leak ion channels" }
-    ]
-  },
-  {
-    id: 4,
-    stem: "กราฟด้านล่างแสดงการเปลี่ยนแปลงศักย์ไฟฟ้าเยื่อเซลล์ (membrane potential) ของแอกซอนเมื่อได้รับสิ่งกระตุ้นจนเกิด action potential โดยมีระยะสำคัญหมายเลข (1) ถึง (5) จงพิจารณาข้อความต่อไปนี้",
-    svg: SVG_Q4,
-    stmts: [
-      { l: "A", k: "F", text: "เนื่องจาก action potential เป็นปรากฏการณ์แบบ all-or-none หากเพิ่มความแรงของสิ่งกระตุ้นให้สูงเกินระดับ threshold มากยิ่งขึ้น ยอดศักย์ไฟฟ้าสูงสุดในช่วง (3) จะสูงขึ้นตามความแรงของสิ่งกระตุ้น", exp: "สมบัติ all-or-none ทำให้เมื่อถึง threshold (-50 mV) จะเกิด action potential ขนาดคงที่เท่าเดิมเสมอ" },
-      { l: "B", k: "T", text: "ในช่วงหมายเลข (3) ช่อง voltage-gated Na+ เปิดออกทั้งหมดทำให้เกิด Na+ influx อย่างรวดเร็ว ในขณะที่ช่อง voltage-gated K+ ยังปิดอยู่", exp: "ช่วง (3) คือ rapid depolarization ช่อง voltage-gated Na+ เปิดทั้งหมดขณะที่ช่อง K+ ยังปิดอยู่" },
-      { l: "C", k: "F", text: "ในช่วงระยะดื้อสมบูรณ์ (absolute refractory period) เซลล์ประสาทสามารถถูกกระตุ้นให้เกิด action potential ซ้ำได้ทันทีหากใช้สิ่งเร้าที่มีความแรงมากกว่าระดับ threshold มากๆ", exp: "Absolute refractory period กระตุ้นแรงเท่าใดก็ไม่ตอบสนอง ระยะที่ตอบสนองเมื่อกระตุ้นแรงมากๆ คือ relative refractory period" },
-      { l: "D", k: "T", text: "ในช่วงหมายเลข (5) เกิดภาวะ undershoot (hyperpolarization) เนื่องจากช่อง voltage-gated Na+ ปิดแล้ว แต่ช่อง voltage-gated K+ บางส่วนยังคงเปิดอยู่ ทำให้ศักย์ไฟฟ้าต่ำกว่า -70 mV", exp: "ช่วง (5) ช่อง Na+ ปิดแต่ช่อง K+ บางส่วนยังเปิดค้างอยู่ ทำให้ K+ ไหลออกจนศักย์ไฟฟ้าต่ำกว่า -70 mV" }
-    ]
-  },
-  {
-    id: 5,
-    stem: "แผนภาพด้านล่างแสดงโครงสร้างและการเคลื่อนที่ของกระแสประสาทในแอกซอนที่มีเยื่อไมอีลินหุ้ม (myelinated axon) จงพิจารณาข้อความต่อไปนี้",
-    svg: SVG_Q5,
-    stmts: [
-      { l: "A", k: "T", text: "การเคลื่อนที่ของ action potential ตามแนวแอกซอนเกิดขึ้นได้เพียงทิศทางเดียว (ออกจากตัวเซลล์) เนื่องจากบริเวณที่เพิ่งเกิด action potential ผ่านไปจะเข้าสู่ระยะ repolarization และ refractory period", exp: "บริเวณที่เพิ่งผ่านไปอยู่ใน refractory period จึงไม่เกิดการกระตุ้นย้อนกลับ" },
-      { l: "B", k: "T", text: "ในแอกซอนที่มีเยื่อไมอีลินหุ้ม การเกิด depolarization จะชักนำให้เกิด action potential เฉพาะบริเวณ node of Ranvier และส่งต่อแบบกระโดดข้ามจาก node หนึ่งไปยังอีก node หนึ่ง เรียกว่า saltatory conduction", exp: "กระแสประสาทกระโดดข้ามระหว่าง node of Ranvier เรียกว่า saltatory conduction" },
-      { l: "C", k: "F", text: "เมื่อเปรียบเทียบแอกซอนที่ไม่มีเยื่อไมอีลินหุ้มเหมือนกัน แอกซอนที่มีขนาดเส้นผ่านศูนย์กลางเล็กกว่าจะนำกระแสประสาทได้เร็วกว่าแอกซอนที่มีขนาดเส้นผ่านศูนย์กลางใหญ่กว่า", exp: "ความเร็วในการนำสัญญาณเพิ่มขึ้นตามขนาดเส้นผ่านศูนย์กลางของแอกซอน (ใหญ่กว่าเร็วกว่า)" },
-      { l: "D", k: "F", text: "ระยะดื้อ (refractory period) ไม่ได้มีบทบาทในการกำหนดความถี่สูงสุดของการเกิดกระแสประสาท แต่มีหน้าที่เพียงป้องกันการแพร่ของ K+ ออกนอกเซลล์เท่านั้น", exp: "Refractory period เป็นตัวกำหนดความถี่สูงสุดของการกระตุ้นและทิศทางเดียวของกระแสประสาท" }
-    ]
-  },
-  {
-    id: 6,
-    stem: "กราฟด้านล่างแสดงการบันทึกศักย์ไฟฟ้าที่เยื่อหุ้มเซลล์หลังไซแนปส์ (postsynaptic neuron) เมื่อได้รับการกระตุ้นจากปลายแอกซอนกระตุ้น (E1, E2) และปลายแอกซอนยับยั้ง (I1) ใน 4 เหตุการณ์ (i) ถึง (iv) จงพิจารณาข้อความต่อไปนี้",
-    svg: SVG_Q6,
-    stmts: [
-      { l: "A", k: "F", text: "การไซแนปส์ไฟฟ้า (electrical synapse) ส่งสัญญาณผ่าน gap junction พบในเซลล์กล้ามเนื้อหัวใจและกล้ามเนื้อเรียบ มีข้อดีคือเกิดขึ้นได้รวดเร็วและส่งสัญญาณได้เพียงทิศทางเดียว", exp: "Electrical synapse ส่งสัญญาณได้ 2 ทิศทาง (chemical synapse จึงจะส่งได้ทิศทางเดียว)" },
-      { l: "B", k: "F", text: "จากกราฟ เหตุการณ์ (ii) ที่ E1 กระตุ้นถี่ติดต่อกันจนเกิด action potential จัดเป็น spatial summation ส่วนเหตุการณ์ (iii) ที่ E1 และ E2 กระตุ้นพร้อมกันจัดเป็น temporal summation", exp: "สลับนิยามกัน (ii) คือ temporal summation (ต่างเวลาแต่ที่เดียวกัน) ส่วน (iii) คือ spatial summation (ต่างที่แต่เวลาเดียวกัน)" },
-      { l: "C", k: "T", text: "ในการไซแนปส์เคมี (chemical synapse) เมื่อ depolarization มาถึงปลายแอกซอนจะชักนำให้ voltage-gated Ca2+ channel เปิด ทำให้ Ca2+ ไหลเข้าสู่เซลล์และกระตุ้นให้ synaptic vesicles หลอมรวมกับเยื่อหุ้มเซลล์เพื่อปล่อยสารสื่อประสาท", exp: "Ca2+ influx ชักนำให้ synaptic vesicles หลอมรวมกับ presynaptic membrane และหลั่งสารสื่อประสาท" },
-      { l: "D", k: "T", text: "การเกิด IPSP เกี่ยวข้องกับการเปิดประตู Cl- (ให้ Cl- ไหลเข้า) หรือประตู K+ (ให้ K+ ไหลออก) เกิด hyperpolarization ซึ่งสามารถหักล้างกับ EPSP จนไม่ถึง threshold ได้ดังเหตุการณ์ (iv)", exp: "IPSP ทำให้เกิด hyperpolarization และสามารถหักล้าง EPSP ใน spatial summation ได้" }
-    ]
-  },
-  {
-    id: 7,
-    stem: "ในการศึกษาทางเภสัชวิทยาของสารสื่อประสาท (neurotransmitters) ตัวรับสัญญาณ และผลของสารเคมีต่อการถ่ายทอดสัญญาณผ่านไซแนปส์ จงพิจารณาข้อความต่อไปนี้",
-    stmts: [
-      { l: "A", k: "T", text: "สารสื่อประสาทกลุ่ม amino acids พบทำงานเฉพาะในระบบประสาทส่วนกลาง (CNS) โดยมีทั้งกลุ่มกระตุ้น เช่น glutamate และกลุ่มยับยั้ง เช่น GABA และ glycine", exp: "Amino acid neurotransmitters ทำงานเฉพาะใน CNS โดยมี glutamate/aspartate กระตุ้น และ GABA/glycine ยับยั้ง" },
-      { l: "B", k: "T", text: "ตัวรับสัญญาณ acetylcholine ชนิด nicotinic cholinergic receptor พบที่กล้ามเนื้อลายและเซลล์ประสาทใน ANS โดยมีฤทธิ์กระตุ้น ส่วน muscarinic cholinergic receptor พบใน CNS และอาจมีฤทธิ์กระตุ้นหรือยับยั้งก็ได้", exp: "Nicotinic receptor กระตุ้น (กล้ามเนื้อลายและ ANS) ส่วน muscarinic receptor พบใน CNS และกระตุ้นหรือยับยั้งก็ได้" },
-      { l: "C", k: "F", text: "ยาฆ่าแมลงบางชนิดที่ออกฤทธิ์ยับยั้งเอนไซม์ acetylcholinesterase (AChE) จะทำให้ acetylcholine ใน synaptic cleft ถูกย่อยสลายเร็วขึ้น ส่งผลให้กล้ามเนื้อลายไม่สามารถหดตัวได้เลย", exp: "การยับยั้ง AChE ทำให้ acetylcholine ไม่ถูกย่อยสลายและค้างอยู่ใน synaptic cleft ส่งผลให้กระตุ้นต่อเนื่อง" },
-      { l: "D", k: "T", text: "ก๊าซ nitric oxide (NO) และ carbon monoxide (CO) จัดเป็นสารสื่อประสาทที่มักพบควบคุมการทำงานในระบบประสาทรอบนอก (PNS) ส่วน endorphins จัดเป็นกลุ่ม neuropeptides ที่ช่วยยับยั้งความรู้สึกเจ็บปวด", exp: "NO และ CO เป็นสารสื่อประสาทกลุ่มก๊าซใน PNS ส่วน endorphins เป็น neuropeptides ยับยั้งความเจ็บปวด" }
-    ]
-  },
-  {
-    id: 8,
-    stem: "จากการศึกษาเปรียบเทียบวิวัฒนาการของระบบประสาทในสิ่งมีชีวิตหลายกลุ่ม ได้แก่ Paramecium, Hydra, Planaria, ดาวทะเล (sea star), อาร์โทรพอด, หมึก (cephalopods) และสัตว์มีกระดูกสันหลัง จงพิจารณาข้อความต่อไปนี้",
-    stmts: [
-      { l: "A", k: "F", text: "สัตว์มีกระดูกสันหลัง (Vertebrates) ในไฟลัม Chordata มีเส้นประสาทด้านท้อง (ventral nerve cord) และปมประสาทประจำปล้อง (segmental ganglia) เรียงตัวตลอดลำตัวคล้ายกับอาร์โทรพอด", exp: "สัตว์มีกระดูกสันหลังมี dorsal hollow nerve cord ในระยะตัวอ่อนและไม่มี segmental ganglia" },
-      { l: "B", k: "T", text: "โพรโทซัว เช่น Paramecium ไม่มีเซลล์ประสาทโดยตรงแต่มี coordinating fiber ควบคุมการโบกพัดของซีเลีย ส่วนสัตว์กลุ่ม Cnidaria เช่น Hydra ถือเป็นสัตว์กลุ่มแรกที่มีระบบประสาทแท้จริงแบบร่างแห (nerve net)", exp: "Paramecium ใช้ coordinating fiber ส่วน Cnidaria เป็นสัตว์กลุ่มแรกที่มี nerve net" },
-      { l: "C", k: "T", text: "หนอนตัวแบนในไฟลัม Platyhelminthes เช่น Planaria แสดงลักษณะ cephalization โดยมีสมองขนาดเล็ก 2 อัน เส้นประสาท longitudinal nerve cords และ transverse nerve เชื่อมกันคล้ายขั้นบันได (ladder-like nervous system)", exp: "Planaria มีสมมาตรสองข้าง เกิด cephalization และมีระบบประสาทแบบขั้นบันได (ladder-like)" },
-      { l: "D", k: "F", text: "ในแต่ละแขนของดาวทะเล (Echinoderms) ไม่มี nerve net แตกแขนงออกจาก radial nerve และหมึก (Cephalopods) จัดเป็นสัตว์ไม่มีกระดูกสันหลังที่มีระบบประสาทซับซ้อนน้อยกว่าหนอนปล้อง (Annelids)", exp: "ดาวทะเลยังคงมี nerve net ในแขน และหมึก (Cephalopods) มีระบบประสาทซับซ้อนที่สุดในสัตว์ไม่มีกระดูกสันหลัง" }
-    ]
-  },
-  {
-    id: 9,
-    stem: "พิจารณาโครงสร้างป้องกันระบบประสาทส่วนกลางของมนุษย์ น้ำเลี้ยงสมองและไขสันหลัง (CSF), Blood-Brain Barrier (BBB) และโครงสร้างของสมองส่วนต่างๆ",
-    stmts: [
-      { l: "A", k: "T", text: "น้ำเลี้ยงสมองและไขสันหลัง (CSF) สร้างจากเซลล์เกี่ยวพันประสาทชนิด ependymal cells โดยมีองค์ประกอบคล้ายพลาสมาแต่มีโปรตีน Ca2+ และ K+ น้อย และมี Na+ กับ Cl- เป็นหลัก", exp: "CSF สร้างจาก ependymal cells มี Na+ และ Cl- เป็นหลัก และมีโปรตีน Ca2+ กับ K+ น้อย" },
-      { l: "B", k: "F", text: "โครงสร้าง Blood-Brain Barrier (BBB) เกิดจากการทำงานประสานกันระหว่างเส้นเลือดฝอยกับ foot process ของ astrocytes โดยพบ BBB อย่างสมบูรณ์ในทุกบริเวณของสมองรวมถึง hypothalamus และต่อมใต้สมอง (pituitary gland)", exp: "Hypothalamus และต่อมใต้สมอง (pituitary gland) ไม่มี BBB" },
-      { l: "C", k: "F", text: "เมื่อศึกษาสมองด้วยภาพตัดตามขวางจะพบชั้นนอกเป็นเนื้อสีขาว (white matter) ซึ่งเป็นที่อยู่ของตัวเซลล์ประสาทและเดนไดรต์ ส่วนชั้นในเป็นเนื้อสีเทา (gray matter) ซึ่งเป็นที่อยู่ของแอกซอนที่มีเยื่อไมอีลินหุ้ม", exp: "สลับชั้นกัน ในสมองชั้นนอกคือ gray matter (ตัวเซลล์/เดนไดรต์) ส่วนชั้นในคือ white matter (แอกซอนมีไมอีลิน)" },
-      { l: "D", k: "F", text: "ก้านสมอง (brain stem) ประกอบด้วย cerebellum, pons และ medulla oblongata ส่วน midbrain จัดเป็นส่วนหนึ่งของสมองส่วนหน้า (forebrain)", exp: "ก้านสมองประกอบด้วย midbrain, pons และ medulla oblongata (ไม่รวม cerebellum)" }
-    ]
-  },
-  {
-    id: 10,
-    stem: "ในการตรวจร่างกายทางระบบประสาทเพื่อประเมินการทำงานของซีรีบรัม เส้นประสาทสมอง (cranial nerves) และระบบประสาทอัตโนมัติ (ANS) จงพิจารณาข้อความต่อไปนี้",
-    stmts: [
-      { l: "A", k: "F", text: "เส้นประสาทสมองคู่ที่ I (Olfactory), คู่ที่ II (Optic) และคู่ที่ X (Vagus) ล้วนเป็นเส้นประสาทรับความรู้สึกเพียงอย่างเดียว (sensory nerve) ส่วนเส้นประสาทไขสันหลังของมนุษย์มีทั้งหมด 31 คู่", exp: "เส้นประสาทสมองคู่ที่ X (Vagus) เป็นเส้นประสาทผสม (mixed nerve) ไม่ใช่ sensory อย่างเดียว" },
-      { l: "B", k: "T", text: "ในบริเวณ primary somatosensory cortex ของซีรีบรัม พื้นที่ที่รับผิดชอบริมฝีปากและมือมีขนาดใหญ่กว่าส่วนอื่นของลำตัว (cortical homunculus) เนื่องจากมีจำนวนเซลล์ประสาทที่ประมวลผลข้อมูลจากบริเวณดังกล่าวมากกว่า", exp: "ริมฝีปากและมือมีจำนวนเซลล์ประสาทประมวลผลมากกว่า จึงมีพื้นที่บน primary somatosensory cortex ใหญ่กว่า" },
-      { l: "C", k: "F", text: "ระบบประสาท sympathetic และ parasympathetic ทำงานเสริมฤทธิ์กัน โดย sympathetic จะกระตุ้นให้ทั้งอัตราการเต้นของหัวใจและการหลั่งน้ำลายเพิ่มขึ้นพร้อมกันในภาวะตื่นตัว", exp: "ทั้งสองระบบทำงานตรงข้ามกัน (antagonist) โดย sympathetic กระตุ้นหัวใจแต่ยับยั้งการหลั่งน้ำลาย" },
-      { l: "D", k: "T", text: "Corpus callosum เป็นกลุ่มเส้นใยประสาทที่หนาแน่นทำหน้าที่เชื่อมและประสานงานกระแสประสาทระหว่างซีรีบรัมซีกซ้ายและซีกขวา ส่วนศูนย์ควบคุมหลักของ ANS อยู่ที่ medulla oblongata และ hypothalamus", exp: "Corpus callosum เชื่อมซีรีบรัมซ้าย-ขวา และศูนย์ควบคุมหลักของ ANS อยู่ที่ medulla oblongata และ hypothalamus" }
-    ]
-  }
-];
-
-let answers = {};
-let isGraded = false;
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) answers = JSON.parse(raw) || {};
-  } catch (_) { answers = {}; }
-}
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); } catch (_) {}
-}
-
-function render() {
-  const root = document.getElementById("examRoot");
-  root.innerHTML = "";
-  let totalAnswered = 0;
-  let totalScore = 0;
-  let totalCorrect = 0;
-
-  for (const q of QUESTIONS) {
-    let qCorrect = 0;
-    for (const s of q.stmts) {
-      const v = answers[q.id + "_" + s.l];
-      if (v) totalAnswered++;
-      if (v === s.k) qCorrect++;
+  "questions": [
+    {
+      "num": 1,
+      "stem": "นักศึกษาคนหนึ่งเผลอจับบีกเกอร์ร้อนและชักมือกลับทันที พร้อมกับอัตราการเต้นของหัวใจที่เพิ่มขึ้นอย่างรวดเร็ว",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "T",
+          "html": "ปมประสาทนอก CNS และเส้นประสาทสมองจัดเป็นองค์ประกอบของ PNS",
+          "expHtml": "เพราะ CNS ประกอบด้วยสมองและไขสันหลัง ส่วนเส้นประสาทสมอง เส้นประสาทไขสันหลัง และปมประสาทที่อยู่นอก CNS จัดเป็นองค์ประกอบของ PNS"
+        },
+        {
+          "label": "B",
+          "key": "F",
+          "html": "sensory neuron ทำหน้าที่เป็น efferent division ส่งสัญญาณจากหน่วยรับความรู้สึกเข้าสู่ integration center",
+          "expHtml": "เพราะ sensory neuron ทำหน้าที่เป็น afferent division (sensory input) นำสัญญาณเข้าสู่ CNS ส่วน efferent division เป็นหน้าที่ของ motor neuron"
+        },
+        {
+          "label": "C",
+          "key": "T",
+          "html": "somatic nervous system สั่งการไปยังกล้ามเนื้อโครงร่าง ขณะที่ autonomic nervous system สั่งการไปยังกล้ามเนื้อเรียบ กล้ามเนื้อหัวใจ และต่อมต่าง ๆ",
+          "expHtml": "เพราะ somatic nervous system สั่งการไปยังกล้ามเนื้อโครงร่าง ส่วน autonomic nervous system สั่งการไปยังกล้ามเนื้อเรียบ กล้ามเนื้อหัวใจ และต่อมต่าง ๆ"
+        },
+        {
+          "label": "D",
+          "key": "F",
+          "html": "ระบบประสาทตอบสนองต่อสิ่งเร้าได้ช้ากว่าและคงอยู่นานกว่าระบบต่อมไร้ท่อ",
+          "expHtml": "เพราะระบบประสาทตอบสนองต่อสิ่งเร้าอย่างรวดเร็วกว่า (แต่ผลคงอยู่สั้นกว่า) เมื่อเทียบกับระบบต่อมไร้ท่อ"
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "stem": "พิจารณาโครงสร้างของ neuron, neuroglia และชนิดของเซลล์ประสาทในสัตว์เลี้ยงลูกด้วยนม",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "T",
+          "html": "ภายใน soma พบ RER จำนวนมากที่เรียกว่า Nissl bodies และมี neurofilament เป็นโครงร่างค้ำจุนหลัก",
+          "expHtml": "เพราะภายใน soma พบ RER จำนวนมากเรียกว่า Nissl bodies และมี intermediate filament ชนิด neurofilament เป็นไซโตสเกเลตัลหลัก"
+        },
+        {
+          "label": "B",
+          "key": "F",
+          "html": "dendrite มี myelin sheath หุ้มเพื่อเพิ่มความเร็วในการรับกระแสประสาทเข้าสู่ตัวเซลล์",
+          "expHtml": "เพราะ dendrite แตกแขนงมากเพื่อเพิ่มพื้นที่ผิวรับสัญญาณ แต่ไม่พบ myelin sheath หุ้ม (myelin sheath หุ้มเฉพาะส่วนแอกซอน)"
+        },
+        {
+          "label": "C",
+          "key": "F",
+          "html": "bipolar neuron พบมากที่ปมรากหลังของไขสันหลัง ขณะที่ unipolar neuron พบที่ชั้นเรตินาและเซลล์รับกลิ่น",
+          "expHtml": "เพราะสลับชนิดกัน unipolar/pseudounipolar neuron พบที่ปมรากหลังของไขสันหลัง ส่วน bipolar neuron พบที่ชั้นเรตินาของลูกตาและเซลล์รับกลิ่น"
+        },
+        {
+          "label": "D",
+          "key": "T",
+          "html": "oligodendrocytes สร้าง myelin sheath ใน CNS ขณะที่ Schwann cells สร้าง myelin sheath ใน PNS",
+          "expHtml": "เพราะ oligodendrocytes สร้าง myelin sheath ใน CNS ส่วน Schwann cells สร้าง myelin sheath ใน PNS"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "stem": "พิจารณากลไกการรักษา resting membrane potential (ประมาณ -70 mV) ของเซลล์ประสาทในระยะพัก",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "F",
+          "html": "sodium-potassium pump ใช้พลังงานจาก ATP เพื่อปั๊ม Na<sup>+</sup> 2 ไอออนออกนอกเซลล์ พร้อมกับปั๊ม K<sup>+</sup> 3 ไอออนเข้าสู่เซลล์",
+          "expHtml": "เพราะ sodium-potassium pump ปั๊ม Na<sup>+</sup> 3 ไอออนออกนอกเซลล์ พร้อมกับปั๊ม K<sup>+</sup> 2 ไอออนเข้าสู่ภายในเซลล์"
+        },
+        {
+          "label": "B",
+          "key": "T",
+          "html": "ในระยะพัก เยื่อหุ้มเซลล์ประสาทมี membrane permeability ต่อ K<sup>+</sup> สูงกว่า Na<sup>+</sup>",
+          "expHtml": "เพราะในระยะพักมีจำนวนช่อง K<sup>+</sup> มากกว่าช่อง Na<sup>+</sup> จึงมี membrane permeability ต่อ K<sup>+</sup> สูงกว่า Na<sup>+</sup>"
+        },
+        {
+          "label": "C",
+          "key": "T",
+          "html": "โปรตีนขนาดใหญ่ที่มีประจุลบ (A<sup>-</sup>) ภายในเซลล์เป็นหนึ่งในปัจจัยหลักที่รักษาสภาพมีขั้ว (polarized)",
+          "expHtml": "เพราะโปรตีนประจุลบ (A<sup>-</sup>) ภายในเซลล์เป็นหนึ่งใน 3 ปัจจัยหลักที่รักษา resting membrane potential (-70 mV)"
+        },
+        {
+          "label": "D",
+          "key": "T",
+          "html": "ในระยะพักปกติที่ -70 mV ทั้ง voltage-gated Na<sup>+</sup> channel และ voltage-gated K<sup>+</sup> channel อยู่ในสภาพปิด",
+          "expHtml": "เพราะในระยะพักปกติช่อง voltage-gated Na<sup>+</sup> และ voltage-gated K<sup>+</sup> ปิดอยู่ ช่องที่เปิดตามปกติคือ leak ion channels"
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "stem": "จากกราฟแสดงการเปลี่ยนแปลง membrane potential ของแอกซอนเมื่อได้รับสิ่งกระตุ้นจนเกิด action potential ในระยะหมายเลข (1) ถึง (5) ดังภาพ",
+      "diagram": "q4",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "F",
+          "html": "ถ้าเพิ่มความแรงของสิ่งกระตุ้นให้สูงเกิน threshold มากขึ้น ยอดศักย์ไฟฟ้าในช่วง (3) จะสูงขึ้นตามความแรงของสิ่งกระตุ้น",
+          "expHtml": "เพราะ action potential เป็นปรากฏการณ์แบบ all-or-none เมื่อถึง threshold (-50 mV) จะเกิดยอดศักย์ไฟฟ้าสูงสุดขนาดคงที่เสมอ"
+        },
+        {
+          "label": "B",
+          "key": "T",
+          "html": "ในช่วงหมายเลข (3) voltage-gated Na<sup>+</sup> channel เปิดออกทั้งหมดทำให้เกิด Na<sup>+</sup> influx ขณะที่ voltage-gated K<sup>+</sup> channel ยังปิดอยู่",
+          "expHtml": "เพราะช่วงหมายเลข (3) คือ rapid depolarization ที่ voltage-gated Na<sup>+</sup> channel เปิดทั้งหมดเกิด Na<sup>+</sup> influx ขณะที่ voltage-gated K<sup>+</sup> channel ยังปิดอยู่"
+        },
+        {
+          "label": "C",
+          "key": "F",
+          "html": "ในช่วง absolute refractory period เซลล์ประสาทจะเกิด action potential ซ้ำได้ทันทีถ้ากระตุ้นด้วยสิ่งเร้าที่แรงกว่า threshold มาก ๆ",
+          "expHtml": "เพราะในช่วง absolute refractory period ช่อง Na<sup>+</sup> ไม่ทำงานจึงไม่ตอบสนองต่อการกระตุ้นไม่ว่าสิ่งเร้าจะแรงเท่าใด"
+        },
+        {
+          "label": "D",
+          "key": "F",
+          "html": "จากกราฟสรุปได้ว่าภาวะ undershoot ในช่วงหมายเลข (5) เกิดจากการที่ช่อง voltage-gated Na<sup>+</sup> และ K<sup>+</sup> ปิดพร้อมกันทั้งหมดทันทีหลังจุดยอด",
+          "expHtml": "เพราะภาวะ undershoot (hyperpolarization) ในช่วงหมายเลข (5) เกิดจากช่อง voltage-gated Na<sup>+</sup> ปิดแล้ว แต่ช่อง voltage-gated K<sup>+</sup> บางส่วนยังเปิดค้างอยู่ทำให้ K<sup>+</sup> ไหลออกต่อเนื่อง"
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "stem": "จากแผนภาพแสดงโครงสร้างและการเคลื่อนที่ของกระแสประสาทใน myelinated axon ดังภาพ",
+      "diagram": "q5",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "T",
+          "html": "การเคลื่อนที่ของ action potential ไปทิศทางเดียวเกิดจากการที่บริเวณด้านหลังเข้าสู่ระยะ repolarization และ refractory period",
+          "expHtml": "เพราะบริเวณด้านหลังที่เพิ่งเกิด action potential ผ่านไปจะเข้าสู่ระยะ repolarization และ refractory period จึงไม่เกิดการกระตุ้นย้อนกลับ"
+        },
+        {
+          "label": "B",
+          "key": "T",
+          "html": "การเกิด depolarization ที่บริเวณหมายเลข 2 จะชักนำข้ามโครงสร้างหมายเลข 1 ไปยังบริเวณหมายเลข 2 ถัดไปแบบ saltatory conduction",
+          "expHtml": "เพราะหมายเลข 1 คือ myelin sheath และหมายเลข 2 คือ node of Ranvier โดยกระแสประสาทจะกระโดดข้ามระหว่าง node แบบ saltatory conduction"
+        },
+        {
+          "label": "C",
+          "key": "T",
+          "html": "เมื่อไม่มีโครงสร้างหมายเลข 1 หุ้ม แอกซอนที่มีเส้นผ่านศูนย์กลางใหญ่กว่าจะนำกระแสประสาทได้เร็วกว่าแอกซอนที่มีเส้นผ่านศูนย์กลางเล็กกว่า",
+          "expHtml": "เพราะความเร็วในการนำกระแสประสาทเพิ่มขึ้นตามขนาดเส้นผ่านศูนย์กลางของแอกซอน"
+        },
+        {
+          "label": "D",
+          "key": "T",
+          "html": "refractory period เป็นปัจจัยที่กำหนดความถี่สูงสุดของการเกิดกระแสประสาทในแอกซอนนี้",
+          "expHtml": "เพราะ refractory period เป็นตัวกำหนดทั้งทิศทางการเคลื่อนที่ทางเดียวและความถี่สูงสุดของการเกิดกระแสประสาท"
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "stem": "จากกราฟแสดงการบันทึก membrane potential ของ postsynaptic neuron เมื่อได้รับการกระตุ้นจากปลายแอกซอนกระตุ้น (E1, E2) และปลายแอกซอนยับยั้ง (I1) ในเหตุการณ์ (i) ถึง (iv) ดังภาพ",
+      "diagram": "q6",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "F",
+          "html": "electrical synapse ที่ส่งสัญญาณผ่าน gap junction ในกล้ามเนื้อหัวใจและกล้ามเนื้อเรียบสามารถส่งกระแสประสาทได้เพียงทิศทางเดียว",
+          "expHtml": "เพราะ electrical synapse ที่ผ่าน gap junction สามารถส่งสัญญาณได้ 2 ทิศทาง (chemical synapse จึงจะส่งได้ทิศทางเดียว)"
+        },
+        {
+          "label": "B",
+          "key": "F",
+          "html": "จากกราฟ เหตุการณ์ (ii) จัดเป็น spatial summation ขณะที่เหตุการณ์ (iii) จัดเป็น temporal summation",
+          "expHtml": "เพราะเหตุการณ์ (ii) ที่ E1 กระตุ้นถี่ติดต่อกันคือ temporal summation ส่วนเหตุการณ์ (iii) ที่ E1 และ E2 กระตุ้นพร้อมกันคือ spatial summation"
+        },
+        {
+          "label": "C",
+          "key": "F",
+          "html": "ใน chemical synapse การเกิด depolarization ที่ปลายแอกซอนจะเปิด voltage-gated K<sup>+</sup> channel เพื่อกระตุ้นให้ synaptic vesicles หลั่งสารสื่อประสาท",
+          "expHtml": "เพราะ depolarization ที่ปลายแอกซอนของ chemical synapse จะเปิด voltage-gated Ca<sup>2+</sup> channel ให้ Ca<sup>2+</sup> ไหลเข้าเซลล์"
+        },
+        {
+          "label": "D",
+          "key": "F",
+          "html": "จากเหตุการณ์ (iv) สรุปได้ว่า IPSP ที่เกิดจาก I1 อาศัยการเปิดช่อง Na<sup>+</sup> ให้ไหลเข้าเซลล์เพื่อลดความต่างศักย์ให้ต่ำกว่า threshold",
+          "expHtml": "เพราะ IPSP เกิดจากการเปิดประตู Cl<sup>-</sup> (ไหลเข้า) หรือประตู K<sup>+</sup> (ไหลออก) จนเกิด hyperpolarization ไม่ใช่การเปิดช่อง Na<sup>+</sup> ให้ไหลเข้าเซลล์"
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "stem": "พิจารณาชนิดของสารสื่อประสาท ตัวรับสัญญาณ และผลของสารเคมีบางชนิดต่อ synaptic transmission",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "T",
+          "html": "สารสื่อประสาทกลุ่ม amino acids เช่น glutamate, GABA และ glycine พบทำงานเฉพาะใน CNS",
+          "expHtml": "เพราะสารสื่อประสาทกลุ่ม amino acids พบทำงานเฉพาะใน CNS โดยมี glutamate กระตุ้น และ GABA กับ glycine ยับยั้ง"
+        },
+        {
+          "label": "B",
+          "key": "T",
+          "html": "nicotinic cholinergic receptor พบที่กล้ามเนื้อลายและเซลล์ประสาทใน ANS โดยมีฤทธิ์กระตุ้น ขณะที่ muscarinic cholinergic receptor พบใน CNS",
+          "expHtml": "เพราะ nicotinic cholinergic receptor พบที่กล้ามเนื้อลายและ ANS (ฤทธิ์กระตุ้น) ส่วน muscarinic cholinergic receptor พบใน CNS"
+        },
+        {
+          "label": "C",
+          "key": "F",
+          "html": "ยาฆ่าแมลงที่ยับยั้งเอนไซม์ acetylcholinesterase (AChE) จะทำให้ acetylcholine ใน synaptic cleft ถูกย่อยสลายเร็วขึ้น",
+          "expHtml": "เพราะการยับยั้งเอนไซม์ acetylcholinesterase (AChE) ทำให้ acetylcholine ไม่ถูกย่อยสลายและสะสมอยู่ใน synaptic cleft มากขึ้น"
+        },
+        {
+          "label": "D",
+          "key": "T",
+          "html": "nitric oxide (NO) และ carbon monoxide (CO) จัดเป็นสารสื่อประสาทกลุ่มก๊าซที่มักพบควบคุมการทำงานใน PNS",
+          "expHtml": "เพราะก๊าซ NO และ CO จัดเป็นสารสื่อประสาทที่มักพบควบคุมการทำงานใน PNS"
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "stem": "จากการศึกษาเปรียบเทียบวิวัฒนาการของระบบประสาทในสิ่งมีชีวิตกลุ่มต่าง ๆ ได้แก่ <i>Paramecium</i>, <i>Hydra</i>, <i>Planaria</i>, ดาวทะเล, อาร์โทรพอด, หมึก และสัตว์มีกระดูกสันหลัง",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "F",
+          "html": "สัตว์มีกระดูกสันหลังในไฟลัม Chordata มี ventral nerve cord และ segmental ganglia เรียงตัวตลอดลำตัวคล้ายกับอาร์โทรพอด",
+          "expHtml": "เพราะสัตว์มีกระดูกสันหลังมี dorsal hollow nerve cord ในระยะตัวอ่อนมาแทนที่ ventral nerve cord และไม่มี segmental ganglia"
+        },
+        {
+          "label": "B",
+          "key": "T",
+          "html": "<i>Paramecium</i> ไม่มีเซลล์ประสาทแต่ใช้ coordinating fiber ควบคุมซีเลีย ขณะที่ <i>Hydra</i> เป็นสัตว์กลุ่มแรกที่มีระบบประสาทแท้จริงแบบ nerve net",
+          "expHtml": "เพราะ <i>Paramecium</i> ใช้ coordinating fiber ควบคุมซีเลีย ส่วน <i>Hydra</i> ในไฟลัม Cnidaria เป็นสัตว์กลุ่มแรกที่มีระบบประสาทแท้จริงแบบ nerve net"
+        },
+        {
+          "label": "C",
+          "key": "T",
+          "html": "<i>Planaria</i> แสดงลักษณะ cephalization และมีเส้นประสาทเชื่อมกันแบบ ladder-like nervous system",
+          "expHtml": "เพราะ <i>Planaria</i> มีสมมาตรสองข้าง เกิด cephalization โดยมีสมองขนาดเล็ก 2 อันและเส้นประสาทเชื่อมกันคล้ายขั้นบันได (ladder-like nervous system)"
+        },
+        {
+          "label": "D",
+          "key": "F",
+          "html": "หมึก (cephalopods) จัดเป็นสัตว์ไม่มีกระดูกสันหลังที่มีระบบประสาทซับซ้อนน้อยกว่าหนอนปล้อง (annelids)",
+          "expHtml": "เพราะหมึก (cephalopods) จัดเป็นสัตว์ไม่มีกระดูกสันหลังที่มีระบบประสาทซับซ้อนที่สุด"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "stem": "พิจารณาโครงสร้างป้องกัน CNS, cerebrospinal fluid (CSF), blood-brain barrier (BBB) และองค์ประกอบของสมองมนุษย์",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "T",
+          "html": "CSF สร้างจาก ependymal cells โดยมีองค์ประกอบคล้ายพลาสมาแต่มีโปรตีน Ca<sup>2+</sup> และ K<sup>+</sup> น้อยกว่า",
+          "expHtml": "เพราะ CSF สร้างจาก ependymal cells โดยมีองค์ประกอบคล้ายพลาสมาแต่มีโปรตีน Ca<sup>2+</sup> และ K<sup>+</sup> น้อยกว่า และมี Na<sup>+</sup> กับ Cl<sup>-</sup> เป็นหลัก"
+        },
+        {
+          "label": "B",
+          "key": "F",
+          "html": "สมองทุกบริเวณมีโครงสร้าง BBB ที่เกิดจากเส้นเลือดฝอยร่วมกับ foot process ของ astrocytes อย่างสมบูรณ์รวมถึง hypothalamus และ pituitary gland",
+          "expHtml": "เพราะสมองบางบริเวณไม่มี BBB เช่น hypothalamus และต่อมใต้สมอง (pituitary gland)"
+        },
+        {
+          "label": "C",
+          "key": "F",
+          "html": "ภาพตัดตามขวางของสมองพบชั้นนอกเป็น white matter ที่อยู่ของตัวเซลล์ประสาท ขณะที่ชั้นในเป็น gray matter ที่อยู่ของ myelinated axon",
+          "expHtml": "เพราะสลับชั้นกัน ภาพตัดตามขวางของสมองพบชั้นนอกเป็น gray matter (ตัวเซลล์ประสาทและเดนไดรต์) ส่วนชั้นในเป็น white matter (myelinated axon)"
+        },
+        {
+          "label": "D",
+          "key": "F",
+          "html": "ก้านสมอง (brain stem) ประกอบด้วย cerebellum, pons และ medulla oblongata",
+          "expHtml": "เพราะก้านสมอง (brain stem) ประกอบด้วย midbrain, pons และ medulla oblongata (ไม่รวม cerebellum)"
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "stem": "พิจารณาการทำงานของ cerebrum, เส้นประสาทสมอง (cranial nerves) และระบบประสาทอัตโนวัติ (autonomic nervous system) ในมนุษย์",
+      "stmts": [
+        {
+          "label": "A",
+          "key": "F",
+          "html": "เส้นประสาทสมองคู่ที่ I (Olfactory), คู่ที่ II (Optic) และคู่ที่ X (Vagus) ล้วนเป็น sensory nerve เพียงอย่างเดียว",
+          "expHtml": "เพราะเส้นประสาทสมองคู่ที่ I และ II เป็น sensory nerve แต่คู่ที่ X (Vagus) เป็นเส้นประสาทผสม (mixed nerve)"
+        },
+        {
+          "label": "B",
+          "key": "T",
+          "html": "พื้นที่ของริมฝีปากและมือบน primary somatosensory cortex มีขนาดใหญ่กว่าส่วนอื่นของลำตัวเนื่องจากมีจำนวนเซลล์ประสาทประมวลผลข้อมูลมากกว่า",
+          "expHtml": "เพราะพื้นที่ริมฝีปากและมือบน primary somatosensory cortex มีจำนวนเซลล์ประสาทประมวลผลข้อมูลมากกว่าจึงมีพื้นที่ใหญ่กว่าส่วนอื่น"
+        },
+        {
+          "label": "C",
+          "key": "F",
+          "html": "ระบบประสาท sympathetic และ parasympathetic ทำงานเสริมฤทธิ์กัน โดย sympathetic กระตุ้นให้ทั้งอัตราการเต้นของหัวใจและการหลั่งน้ำลายเพิ่มขึ้น",
+          "expHtml": "เพราะระบบประสาท sympathetic และ parasympathetic ทำงานตรงข้ามกัน (antagonist) โดย sympathetic กระตุ้นหัวใจแต่ยับยั้งการหลั่งน้ำลาย"
+        },
+        {
+          "label": "D",
+          "key": "T",
+          "html": "corpus callosum ทำหน้าที่เชื่อมกระแสประสาทระหว่าง cerebral hemispheres ซ้ายและขวา ส่วนศูนย์ควบคุมหลักของระบบประสาทอัตโนวัติอยู่ที่ medulla oblongata และ hypothalamus",
+          "expHtml": "เพราะ corpus callosum เชื่อมประสานงานระหว่าง cerebral hemispheres ซ้ายและขวา ส่วนศูนย์ควบคุมหลักของระบบประสาทอัตโนวัติอยู่ที่ medulla oblongata และ hypothalamus"
+        }
+      ]
     }
-    const qPts = IBO_PTS[qCorrect] || 0;
-    totalScore += qPts;
-    totalCorrect += qCorrect;
+  ],
+  "part2": []
+};
+    /* EXAM_DATA_END */
 
-    const card = document.createElement("section");
-    card.className = "q-card";
+    const isEn = EXAM_DATA.lang === "en";
+    if (isEn) document.body.classList.add("lang-en");
 
-    const head = document.createElement("div");
-    head.className = "q-head";
-    const num = document.createElement("div");
-    num.className = "q-num";
-    num.textContent = "ข้อ " + q.id;
-    const sc = document.createElement("div");
-    sc.className = "q-score";
-    if (isGraded) {
-      sc.textContent = qPts + " / 10 คะแนน (" + qCorrect + "/4)";
-      if (qPts === 10) sc.classList.add("full");
-      else if (qPts > 0) sc.classList.add("partial");
-      else sc.classList.add("zero");
-    } else {
-      sc.textContent = "10 คะแนน";
-    }
-    head.appendChild(num);
-    head.appendChild(sc);
-    card.appendChild(head);
+    const UI = isEn ? {
+      back: "&larr; Back to Archive",
+      examPdf: "Exam PDF",
+      solPdf: "Solutions PDF",
+      check: "Check Answers",
+      reset: "Reset",
+      showAllSol: "Show all solutions",
+      hideAllSol: "Hide all solutions",
+      hideResults: "Hide results",
+      showSol: "View solution",
+      hideSol: "Hide solution",
+      confirmReset: "Clear all saved answers?",
+      ptsUnit: "pts",
+      answered: "Answered",
+      scoreLabel: "Total Score",
+      correctLabel: "Correct",
+      partialLabel: "Partial",
+      wrongLabel: "Incorrect",
+      unansweredLabel: "Unanswered",
+      keyPrefix: "Key"
+    } : {
+      back: "&larr; กลับหน้าคลังข้อสอบ",
+      examPdf: "ข้อสอบ PDF",
+      solPdf: "เฉลย PDF",
+      check: "ตรวจคำตอบ",
+      reset: "ล้างคำตอบ",
+      showAllSol: "แสดงเฉลยละเอียดทุกข้อ",
+      hideAllSol: "ซ่อนเฉลยละเอียดทุกข้อ",
+      hideResults: "ซ่อนผลตรวจ",
+      showSol: "ดูคำอธิบายเฉลย",
+      hideSol: "ซ่อนคำอธิบายเฉลย",
+      confirmReset: "ต้องการล้างคำตอบทั้งหมดหรือไม่?",
+      ptsUnit: "คะแนน",
+      answered: "ตอบแล้ว",
+      scoreLabel: "คะแนนรวม",
+      correctLabel: "ถูกต้อง",
+      partialLabel: "ได้คะแนนบางส่วน",
+      wrongLabel: "ผิด",
+      unansweredLabel: "ไม่ได้ตอบ",
+      keyPrefix: "เฉลย"
+    };
 
-    const stem = document.createElement("p");
-    stem.className = "q-stem";
-    stem.textContent = q.stem;
-    card.appendChild(stem);
+    document.title = EXAM_DATA.title;
+    document.getElementById("backLink").innerHTML = UI.back;
+    document.getElementById("examPdfLink").textContent = UI.examPdf;
+    document.getElementById("solPdfLink").textContent = UI.solPdf;
+    document.getElementById("examTitle").textContent = EXAM_DATA.title;
+    document.getElementById("examSubtitle").textContent = EXAM_DATA.subtitle || "";
+    document.getElementById("examSummary").textContent = EXAM_DATA.summary || "";
+    document.getElementById("examInstructions").innerHTML = EXAM_DATA.instructionsHtml || "";
+    document.getElementById("checkBtn").textContent = UI.check;
+    document.getElementById("resetBtn").textContent = UI.reset;
+    document.getElementById("toggleAllSolBtn").textContent = UI.showAllSol;
+    document.getElementById("hideResultsBtn").textContent = UI.hideResults;
 
-    if (q.svg) {
-      const dw = document.createElement("div");
-      dw.className = "diagram-wrap";
-      dw.innerHTML = q.svg;
-      card.appendChild(dw);
-    }
+    const STORAGE_KEY = "mobile_exam_" + EXAM_DATA.slug + "_v1";
+    let answers = {};
+    let graded = false;
+    let allSolutionsOpen = false;
 
-    for (const s of q.stmts) {
-      const id = q.id + "_" + s.l;
-      const chosen = answers[id] || "";
-      const row = document.createElement("div");
-      row.className = "stmt-row";
-      if (isGraded) {
-        row.classList.add(chosen === s.k ? "is-correct" : "is-wrong");
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) answers = JSON.parse(raw) || {};
+      } catch (e) {
+        answers = {};
       }
+    }
 
-      const txt = document.createElement("div");
-      txt.className = "stmt-text";
-      const tag = document.createElement("span");
-      tag.className = "stmt-tag";
-      tag.textContent = s.l + ".";
-      txt.appendChild(tag);
-      txt.appendChild(document.createTextNode(" " + s.text));
-      if (isGraded && chosen !== s.k) {
-        const fix = document.createElement("div");
-        fix.style.color = "var(--coral)";
-        fix.style.fontWeight = "700";
-        fix.style.fontSize = "15px";
-        fix.textContent = "เฉลย: " + (s.k === "T" ? "ถูก (T)" : "ผิด (F)");
-        txt.appendChild(fix);
-      }
-      row.appendChild(txt);
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      } catch (e) {}
+    }
 
-      const grp = document.createElement("div");
-      grp.className = "tf-group";
-      for (const opt of ["T", "F"]) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "tf-btn" + (chosen === opt ? " selected" : "");
-        b.textContent = opt;
-        b.addEventListener("click", () => {
-          answers[id] = chosen === opt ? "" : opt;
-          saveState();
-          render();
+    function getProgressCounts() {
+      if (EXAM_DATA.mode === "mtf") {
+        let total = 0;
+        let done = 0;
+        EXAM_DATA.questions.forEach((q) => {
+          q.stmts.forEach((s) => {
+            total++;
+            if (answers[q.num + "_" + s.label]) done++;
+          });
         });
-        grp.appendChild(b);
+        return { done, total, unit: isEn ? "items" : "ข้อย่อย" };
       }
-      row.appendChild(grp);
-      card.appendChild(row);
+      let total = EXAM_DATA.questions.length;
+      let done = EXAM_DATA.questions.filter((q) => Boolean(answers["q" + q.num])).length;
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          (p.fields || []).forEach((f) => {
+            total++;
+            if (String(answers[f.id] || "").trim()) done++;
+          });
+        });
+      }
+      return { done, total, unit: isEn ? "questions" : "ข้อ" };
     }
 
-    const det = document.createElement("details");
-    det.className = "sol-toggle";
-    const sum = document.createElement("summary");
-    sum.textContent = "ดูเฉลยละเอียดข้อ " + q.id;
-    det.appendChild(sum);
-    const body = document.createElement("div");
-    body.className = "sol-body";
-    for (const s of q.stmts) {
-      const p = document.createElement("p");
-      const b = document.createElement("span");
-      b.className = s.k === "T" ? "tag-t" : "tag-f";
-      b.textContent = s.l + ". " + (s.k === "T" ? "ถูก (T): " : "ผิด (F): ");
-      p.appendChild(b);
-      p.appendChild(document.createTextNode(s.exp));
-      body.appendChild(p);
+    function updateProgress() {
+      const p = getProgressCounts();
+      document.getElementById("progressText").textContent = `${UI.answered} ${p.done} / ${p.total} ${p.unit}`;
     }
-    det.appendChild(body);
-    card.appendChild(det);
 
-    root.appendChild(card);
-  }
+    function checkPart2Field(field, raw) {
+      const val = String(raw || "").trim();
+      if (!val) return false;
+      if (field.type === "num") {
+        const n = Number(val.replace(/,/g, ""));
+        if (!Number.isFinite(n)) return false;
+        const tol = field.tol != null ? field.tol : 1e-6;
+        return Math.abs(n - field.expected) <= tol;
+      }
+      const norm = val.toLowerCase().replace(/\s+/g, " ");
+      if (field.type === "select") {
+        return norm === String(field.expected).toLowerCase();
+      }
+      if (Array.isArray(field.accepted)) {
+        return field.accepted.some((a) => norm === String(a).toLowerCase().replace(/\s+/g, " "));
+      }
+      return false;
+    }
 
-  document.getElementById("progressBadge").textContent = "ตอบแล้ว " + totalAnswered + " / 40";
-  const readout = document.getElementById("scoreReadout");
-  const gradeBtn = document.getElementById("gradeBtn");
-  if (isGraded) {
-    readout.textContent = "คะแนน: " + totalScore + " / 100 (ถูก " + totalCorrect + "/40)";
-    gradeBtn.textContent = "ซ่อนผลตรวจ";
-  } else {
-    readout.textContent = "คะแนน: -- / 100";
-    gradeBtn.textContent = "ตรวจคำตอบ";
-  }
-}
+    function renderDiagram(q) {
+      const svg = q.svg || (q.diagram && EXAM_DATA.diagrams && EXAM_DATA.diagrams[q.diagram]);
+      if (!svg) return null;
+      const wrap = document.createElement("div");
+      wrap.className = "diagram-wrap";
+      wrap.innerHTML = svg;
+      return wrap;
+    }
 
-document.getElementById("gradeBtn").addEventListener("click", () => {
-  isGraded = !isGraded;
-  render();
-});
-document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("ต้องการล้างคำตอบทั้งหมดหรือไม่?")) return;
-  answers = {};
-  isGraded = false;
-  saveState();
-  render();
-});
+    function renderExam() {
+      const container = document.getElementById("examContainer");
+      container.innerHTML = "";
 
-loadState();
-render();
-</script>
+      if (EXAM_DATA.mode === "mixed" && EXAM_DATA.questions.length > 0) {
+        const ph = document.createElement("div");
+        ph.className = "part-header";
+        ph.innerHTML = `<span>${EXAM_DATA.part1Title || "Part 1"}</span><span>${EXAM_DATA.part1Meta || ""}</span>`;
+        container.appendChild(ph);
+      }
+
+      EXAM_DATA.questions.forEach((q) => {
+        const block = document.createElement("section");
+        block.className = "q-block";
+        block.id = "q-block-" + q.num;
+
+        const maxPts = EXAM_DATA.mode === "mtf"
+          ? (EXAM_DATA.iboPointsByCorrect ? EXAM_DATA.iboPointsByCorrect[4] : 10)
+          : (q.pts || EXAM_DATA.pointsEach || 10);
+
+        const head = document.createElement("div");
+        head.className = "q-head";
+        const numLabel = EXAM_DATA.questionPrefix === ")" ? `${q.num})` : `${isEn ? "Question" : "ข้อ"} ${q.num}`;
+        head.innerHTML = `<span class="q-num">${numLabel}</span><span class="q-status" id="q-status-${q.num}">${maxPts} ${UI.ptsUnit}</span>`;
+        block.appendChild(head);
+
+        const stem = document.createElement("p");
+        stem.className = "q-stem";
+        stem.innerHTML = q.stem;
+        block.appendChild(stem);
+
+        const dWrap = renderDiagram(q);
+        if (dWrap) block.appendChild(dWrap);
+
+        if (q.promptEnd) {
+          const endP = document.createElement("p");
+          endP.className = "q-stem";
+          endP.innerHTML = q.promptEnd;
+          block.appendChild(endP);
+        }
+
+        if (EXAM_DATA.mode === "mtf") {
+          const lead = document.createElement("p");
+          lead.className = "q-leadin";
+          lead.textContent = q.leadIn || EXAM_DATA.defaultLeadIn || "ข้อความต่อไปนี้ถูกหรือผิด";
+          block.appendChild(lead);
+
+          const mtfList = document.createElement("div");
+          mtfList.className = "mtf-list";
+
+          q.stmts.forEach((s) => {
+            const keyId = q.num + "_" + s.label;
+            const row = document.createElement("div");
+            row.className = "mtf-row";
+            row.id = "mtf-row-" + keyId;
+
+            const body = document.createElement("div");
+            body.className = "mtf-body";
+            body.innerHTML = `<span class="mtf-label">${s.label}.</span> ${s.html}`;
+            const note = document.createElement("div");
+            note.className = "mtf-key-note";
+            note.id = "mtf-note-" + keyId;
+            note.style.display = "none";
+            body.appendChild(note);
+            row.appendChild(body);
+
+            const grp = document.createElement("div");
+            grp.className = "tf-group";
+            ["T", "F"].forEach((opt) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "tf-btn" + (answers[keyId] === opt ? " selected" : "");
+              b.id = "tf-" + keyId + "-" + opt;
+              b.textContent = opt;
+              b.addEventListener("click", () => {
+                if (answers[keyId] === opt) delete answers[keyId];
+                else answers[keyId] = opt;
+                saveState();
+                ["T", "F"].forEach((o) => {
+                  document.getElementById("tf-" + keyId + "-" + o).classList.toggle("selected", answers[keyId] === o);
+                });
+                updateProgress();
+                if (graded) gradeExam(false);
+              });
+              grp.appendChild(b);
+            });
+            row.appendChild(grp);
+            mtfList.appendChild(row);
+          });
+          block.appendChild(mtfList);
+        } else {
+          const choicesWrap = document.createElement("div");
+          choicesWrap.className = "choices";
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => String(i + 1));
+
+          q.choices.forEach((txt, idx) => {
+            const badgeVal = labels[idx];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn" + (answers["q" + q.num] === badgeVal ? " selected" : "");
+            btn.id = `q${q.num}-c${idx}`;
+            btn.innerHTML = `<span class="choice-badge">${badgeVal}</span><span>${txt}</span>`;
+            btn.addEventListener("click", () => {
+              if (answers["q" + q.num] === badgeVal) delete answers["q" + q.num];
+              else answers["q" + q.num] = badgeVal;
+              saveState();
+              q.choices.forEach((_, i) => {
+                document.getElementById(`q${q.num}-c${i}`).classList.toggle("selected", answers["q" + q.num] === labels[i]);
+              });
+              updateProgress();
+              if (graded) gradeExam(false);
+            });
+            choicesWrap.appendChild(btn);
+          });
+          block.appendChild(choicesWrap);
+        }
+
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "text-btn sol-toggle";
+        solBtn.id = "sol-toggle-" + q.num;
+        solBtn.textContent = UI.showSol;
+        solBtn.addEventListener("click", () => {
+          const box = document.getElementById("sol-box-" + q.num);
+          const open = box.classList.toggle("visible");
+          solBtn.textContent = open ? UI.hideSol : UI.showSol;
+        });
+        block.appendChild(solBtn);
+
+        const solBox = document.createElement("div");
+        solBox.className = "sol-box";
+        solBox.id = "sol-box-" + q.num;
+        if (EXAM_DATA.mode === "mtf") {
+          const keyStr = q.stmts.map((s) => `${s.label}:${s.key}`).join("  ");
+          const itemsHtml = q.stmts.map((s) => {
+            const cls = s.key === "T" ? "tag-ok" : "tag-err";
+            const tag = s.key === "T" ? (isEn ? "True" : "ถูก") : (isEn ? "False" : "ผิด");
+            return `<li><span class="${cls}">${s.label}. ${tag}</span> ${s.expHtml}</li>`;
+          }).join("");
+          solBox.innerHTML = `<div class="sol-title">${isEn ? "Answer Key" : "เฉลยข้อ"} ${q.num}: ${keyStr}</div><ul>${itemsHtml}</ul>`;
+        } else {
+          solBox.innerHTML = `<div class="sol-title">${isEn ? "Solution" : "เฉลยข้อ"} ${q.num}: ${q.answer}</div>${q.solutionHtml || ""}`;
+        }
+        block.appendChild(solBox);
+
+        container.appendChild(block);
+      });
+
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2) && EXAM_DATA.part2.length > 0) {
+        const ph2 = document.createElement("div");
+        ph2.className = "part-header";
+        ph2.innerHTML = `<span>${EXAM_DATA.part2Title || "Part 2"}</span><span>${EXAM_DATA.part2Meta || ""}</span>`;
+        container.appendChild(ph2);
+
+        EXAM_DATA.part2.forEach((p) => {
+          const block = document.createElement("section");
+          block.className = "q-block";
+          block.id = "p2-block-" + p.id;
+
+          const head = document.createElement("div");
+          head.className = "q-head";
+          head.innerHTML = `<span class="q-num">${p.title}</span><span class="q-status" id="p2-status-${p.id}">${p.totalPts} ${UI.ptsUnit}</span>`;
+          block.appendChild(head);
+
+          const stem = document.createElement("p");
+          stem.className = "q-stem";
+          stem.innerHTML = p.stem;
+          block.appendChild(stem);
+
+          const dWrap = renderDiagram(p);
+          if (dWrap) block.appendChild(dWrap);
+
+          const fieldsWrap = document.createElement("div");
+          fieldsWrap.className = "p2-fields";
+          (p.fields || []).forEach((f) => {
+            const row = document.createElement("div");
+            row.className = "p2-field";
+            row.id = "p2-field-" + f.id;
+            const lbl = document.createElement("span");
+            lbl.innerHTML = `<strong>${f.label}</strong>`;
+            row.appendChild(lbl);
+
+            let inp;
+            if (f.type === "select" && Array.isArray(f.options)) {
+              inp = document.createElement("select");
+              inp.className = "p2-input";
+              const blank = document.createElement("option");
+              blank.value = "";
+              blank.textContent = isEn ? "-- Select --" : "-- เลือก --";
+              inp.appendChild(blank);
+              f.options.forEach((opt) => {
+                const o = document.createElement("option");
+                o.value = opt;
+                o.textContent = opt;
+                inp.appendChild(o);
+              });
+            } else {
+              inp = document.createElement("input");
+              inp.type = "text";
+              inp.className = "p2-input";
+              inp.placeholder = f.placeholder || "";
+            }
+            inp.value = answers[f.id] || "";
+            inp.addEventListener("input", () => {
+              answers[f.id] = inp.value;
+              saveState();
+              updateProgress();
+              if (graded) gradeExam(false);
+            });
+            row.appendChild(inp);
+
+            if (f.unit) {
+              const u = document.createElement("span");
+              u.textContent = f.unit;
+              row.appendChild(u);
+            }
+            const exp = document.createElement("span");
+            exp.className = "p2-expected";
+            exp.id = "p2-exp-" + f.id;
+            exp.style.display = "none";
+            row.appendChild(exp);
+
+            fieldsWrap.appendChild(row);
+          });
+          block.appendChild(fieldsWrap);
+
+          if (p.solutionHtml) {
+            const solBtn = document.createElement("button");
+            solBtn.type = "button";
+            solBtn.className = "text-btn sol-toggle";
+            solBtn.id = "p2-sol-toggle-" + p.id;
+            solBtn.textContent = UI.showSol;
+            solBtn.addEventListener("click", () => {
+              const box = document.getElementById("p2-sol-box-" + p.id);
+              const open = box.classList.toggle("visible");
+              solBtn.textContent = open ? UI.hideSol : UI.showSol;
+            });
+            block.appendChild(solBtn);
+
+            const solBox = document.createElement("div");
+            solBox.className = "sol-box";
+            solBox.id = "p2-sol-box-" + p.id;
+            solBox.innerHTML = `<div class="sol-title">${p.title}</div>${p.solutionHtml}`;
+            block.appendChild(solBox);
+          }
+
+          container.appendChild(block);
+        });
+      }
+    }
+
+    function gradeExam(scrollTop) {
+      graded = true;
+      let earnedTotal = 0;
+      let maxTotal = 0;
+      let correctStmtsTotal = 0;
+      let totalStmts = 0;
+      let fullQCount = 0;
+
+      EXAM_DATA.questions.forEach((q) => {
+        const block = document.getElementById("q-block-" + q.num);
+        const status = document.getElementById("q-status-" + q.num);
+        const solToggle = document.getElementById("sol-toggle-" + q.num);
+        block.classList.remove("is-correct", "is-partial", "is-wrong");
+
+        if (EXAM_DATA.mode === "mtf") {
+          const table = EXAM_DATA.iboPointsByCorrect || { 4: 10, 3: 6, 2: 2, 1: 0, 0: 0 };
+          const qMax = table[q.stmts.length] || 10;
+          maxTotal += qMax;
+          let qCorrect = 0;
+          let qAnswered = 0;
+
+          q.stmts.forEach((s) => {
+            totalStmts++;
+            const keyId = q.num + "_" + s.label;
+            const chosen = answers[keyId] || "";
+            if (chosen) qAnswered++;
+            const row = document.getElementById("mtf-row-" + keyId);
+            const note = document.getElementById("mtf-note-" + keyId);
+            row.classList.remove("reveal-correct", "reveal-wrong");
+
+            if (chosen === s.key) {
+              qCorrect++;
+              correctStmtsTotal++;
+              row.classList.add("reveal-correct");
+              note.style.display = "none";
+            } else {
+              row.classList.add("reveal-wrong");
+              const ansWord = s.key === "T" ? (isEn ? "True (T)" : "ถูก (T)") : (isEn ? "False (F)" : "ผิด (F)");
+              note.textContent = `${UI.keyPrefix}: ${ansWord}`;
+              note.style.display = "block";
+            }
+          });
+
+          const qPts = table[qCorrect] || 0;
+          earnedTotal += qPts;
+          if (qCorrect === q.stmts.length) {
+            fullQCount++;
+            block.classList.add("is-correct");
+            status.textContent = `${UI.correctLabel} (+${qPts}, ${qCorrect}/${q.stmts.length})`;
+          } else if (qPts > 0) {
+            block.classList.add("is-partial");
+            status.textContent = `${UI.partialLabel} (+${qPts}, ${qCorrect}/${q.stmts.length})`;
+          } else {
+            block.classList.add("is-wrong");
+            const lbl = qAnswered === 0 ? UI.unansweredLabel : UI.wrongLabel;
+            status.textContent = `${lbl} (+0, ${qCorrect}/${q.stmts.length})`;
+          }
+        } else {
+          const qPts = q.pts || EXAM_DATA.pointsEach || 10;
+          maxTotal += qPts;
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => String(i + 1));
+          const picked = answers["q" + q.num];
+          q.choices.forEach((_, i) => {
+            document.getElementById(`q${q.num}-c${i}`).classList.remove("reveal-correct", "reveal-wrong");
+          });
+          const ansIdx = labels.indexOf(String(q.answer));
+          if (String(picked) === String(q.answer)) {
+            earnedTotal += qPts;
+            fullQCount++;
+            block.classList.add("is-correct");
+            status.textContent = `${UI.correctLabel} (+${qPts})`;
+            if (ansIdx >= 0) document.getElementById(`q${q.num}-c${ansIdx}`).classList.add("reveal-correct");
+          } else {
+            block.classList.add("is-wrong");
+            status.textContent = picked ? `${UI.wrongLabel} (${UI.keyPrefix}: ${q.answer})` : `${UI.unansweredLabel} (${UI.keyPrefix}: ${q.answer})`;
+            if (ansIdx >= 0) document.getElementById(`q${q.num}-c${ansIdx}`).classList.add("reveal-correct");
+            const pIdx = labels.indexOf(String(picked));
+            if (pIdx >= 0) document.getElementById(`q${q.num}-c${pIdx}`).classList.add("reveal-wrong");
+          }
+        }
+
+        solToggle.classList.add("visible");
+      });
+
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          maxTotal += p.totalPts;
+          let pEarned = 0;
+          const block = document.getElementById("p2-block-" + p.id);
+          const status = document.getElementById("p2-status-" + p.id);
+          block.classList.remove("is-correct", "is-partial", "is-wrong");
+
+          (p.fields || []).forEach((f) => {
+            const row = document.getElementById("p2-field-" + f.id);
+            const exp = document.getElementById("p2-exp-" + f.id);
+            row.classList.remove("reveal-correct", "reveal-wrong");
+            if (checkPart2Field(f, answers[f.id])) {
+              pEarned += f.pts;
+              row.classList.add("reveal-correct");
+              exp.style.display = "none";
+            } else {
+              row.classList.add("reveal-wrong");
+              exp.textContent = `${UI.keyPrefix}: ${f.displayAnswer || f.expected}`;
+              exp.style.display = "inline";
+            }
+          });
+          earnedTotal += pEarned;
+          if (pEarned === p.totalPts) block.classList.add("is-correct");
+          else if (pEarned > 0) block.classList.add("is-partial");
+          else block.classList.add("is-wrong");
+          status.textContent = `${pEarned} / ${p.totalPts} ${UI.ptsUnit}`;
+
+          const p2Toggle = document.getElementById("p2-sol-toggle-" + p.id);
+          if (p2Toggle) p2Toggle.classList.add("visible");
+        });
+      }
+
+      const displayMax = EXAM_DATA.totalPoints || maxTotal;
+      document.getElementById("scoreTotal").textContent = `${UI.scoreLabel}: ${earnedTotal} / ${displayMax}`;
+      if (EXAM_DATA.mode === "mtf") {
+        document.getElementById("scoreSub").textContent = isEn
+          ? `${correctStmtsTotal} / ${totalStmts} statements correct (${fullQCount} / ${EXAM_DATA.questions.length} full-score questions)`
+          : `ถูก ${correctStmtsTotal} / ${totalStmts} ข้อย่อย (ได้คะแนนเต็ม ${fullQCount} / ${EXAM_DATA.questions.length} ข้อ)`;
+      } else {
+        document.getElementById("scoreSub").textContent = isEn
+          ? `${fullQCount} / ${EXAM_DATA.questions.length} correct`
+          : `ถูก ${fullQCount} / ${EXAM_DATA.questions.length} ข้อ`;
+      }
+      document.getElementById("scoreBanner").classList.add("visible");
+
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearFeedback() {
+      graded = false;
+      allSolutionsOpen = false;
+      document.getElementById("scoreBanner").classList.remove("visible");
+      document.getElementById("toggleAllSolBtn").textContent = UI.showAllSol;
+
+      EXAM_DATA.questions.forEach((q) => {
+        const block = document.getElementById("q-block-" + q.num);
+        block.classList.remove("is-correct", "is-partial", "is-wrong");
+        const maxPts = EXAM_DATA.mode === "mtf"
+          ? (EXAM_DATA.iboPointsByCorrect ? EXAM_DATA.iboPointsByCorrect[4] : 10)
+          : (q.pts || EXAM_DATA.pointsEach || 10);
+        document.getElementById("q-status-" + q.num).textContent = `${maxPts} ${UI.ptsUnit}`;
+        document.getElementById("sol-toggle-" + q.num).classList.remove("visible");
+        document.getElementById("sol-toggle-" + q.num).textContent = UI.showSol;
+        document.getElementById("sol-box-" + q.num).classList.remove("visible");
+
+        if (EXAM_DATA.mode === "mtf") {
+          q.stmts.forEach((s) => {
+            const keyId = q.num + "_" + s.label;
+            document.getElementById("mtf-row-" + keyId).classList.remove("reveal-correct", "reveal-wrong");
+            document.getElementById("mtf-note-" + keyId).style.display = "none";
+          });
+        } else {
+          q.choices.forEach((_, i) => {
+            document.getElementById(`q${q.num}-c${i}`).classList.remove("reveal-correct", "reveal-wrong");
+          });
+        }
+      });
+
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          const block = document.getElementById("p2-block-" + p.id);
+          block.classList.remove("is-correct", "is-partial", "is-wrong");
+          document.getElementById("p2-status-" + p.id).textContent = `${p.totalPts} ${UI.ptsUnit}`;
+          (p.fields || []).forEach((f) => {
+            document.getElementById("p2-field-" + f.id).classList.remove("reveal-correct", "reveal-wrong");
+            document.getElementById("p2-exp-" + f.id).style.display = "none";
+          });
+          const t = document.getElementById("p2-sol-toggle-" + p.id);
+          const b = document.getElementById("p2-sol-box-" + p.id);
+          if (t) { t.classList.remove("visible"); t.textContent = UI.showSol; }
+          if (b) b.classList.remove("visible");
+        });
+      }
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", () => gradeExam(true));
+    document.getElementById("hideResultsBtn").addEventListener("click", clearFeedback);
+
+    document.getElementById("toggleAllSolBtn").addEventListener("click", () => {
+      allSolutionsOpen = !allSolutionsOpen;
+      document.getElementById("toggleAllSolBtn").textContent = allSolutionsOpen ? UI.hideAllSol : UI.showAllSol;
+      EXAM_DATA.questions.forEach((q) => {
+        document.getElementById("sol-box-" + q.num).classList.toggle("visible", allSolutionsOpen);
+        document.getElementById("sol-toggle-" + q.num).textContent = allSolutionsOpen ? UI.hideSol : UI.showSol;
+      });
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          const b = document.getElementById("p2-sol-box-" + p.id);
+          const t = document.getElementById("p2-sol-toggle-" + p.id);
+          if (b) b.classList.toggle("visible", allSolutionsOpen);
+          if (t) t.textContent = allSolutionsOpen ? UI.hideSol : UI.showSol;
+        });
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm(UI.confirmReset)) return;
+      answers = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      clearFeedback();
+      renderExam();
+      updateProgress();
+    });
+
+    loadState();
+    renderExam();
+    updateProgress();
+  </script>
 </body>
 </html>

@@ -1,5 +1,32 @@
 [
     {
+        "slug":  "camp2-animal-ibo",
+        "title":  "ข้อสอบจำลอง สอวน. ค่าย 2 ชุดที่ 1: ชีววิทยาสัตว์ (Animal Biology)",
+        "subtitle":  "POSN Biology Camp 2 Paper 1 (11 Topics, TBO 23 Style)",
+        "subject":  "Biology",
+        "level":  "Olympiad / POSN Camp 2",
+        "formatSummary":  "50 MTF (200 T/F) | IBO Scoring (250 pts)",
+        "questionCount":  50,
+        "storageKey":  "camp2_animal_ibo_mobile_exam_v1",
+        "date":  "2026-12-14",
+        "tags":  [
+                     "POSN",
+                     "Camp 2",
+                     "Biology",
+                     "IBO",
+                     "MTF",
+                     "TBO",
+                     "Animal Physiology",
+                     "Animal Tissues",
+                     "Development",
+                     "Immunology",
+                     "Behavior"
+                 ],
+        "mobileUrl":  "exams/camp2-animal-ibo/index.html",
+        "examPdf":  "exams/camp2-animal-ibo/exam.pdf",
+        "solutionsPdf":  "exams/camp2-animal-ibo/solutions.pdf"
+    },
+    {
         "slug":  "camp2-plant-evo-eco-ibo",
         "title":  "ข้อสอบจำลอง สอวน. ค่าย 2 ชุดที่ 2: พืช ชีวโมเลกุล วิวัฒนาการ และนิเวศวิทยา",
         "subtitle":  "POSN Biology Camp 2 Paper 2 (12 Topics, TBO 23 Style)",

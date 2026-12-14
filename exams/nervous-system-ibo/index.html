@@ -4,11 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mock Exam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f7f9;
       --paper: #ffffff;
+      --surface: #f8fafc;
       --ink: #111827;
+      --body: #1f2937;
       --muted: #4b5563;
       --subtle: #6b7280;
       --border: #d1d5db;
@@ -19,6 +24,7 @@
       --ok-bg: #f0fdf4;
       --ok-border: #86efac;
       --warn: #b45309;
+      --warn-bg: #fffbeb;
       --err: #b91c1c;
       --err-bg: #fef2f2;
       --err-border: #fca5a5;
@@ -30,106 +36,153 @@
       margin: 0;
       padding: 0;
       background: var(--bg);
-      color: var(--ink);
-      font-family: "TH Sarabun New", "Sarabun", "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 18px;
-      line-height: 1.55;
+      color: var(--body);
+      font-family: "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
     body.lang-en {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 15.5px;
-      line-height: 1.55;
-    }
-
-    .page {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 14px 12px 96px;
-    }
-
-    .paper {
-      background: var(--paper);
-      border: 1px solid var(--border-soft);
-      padding: 20px 18px 24px;
+      font-family: "Inter", "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     @media (min-width: 600px) {
-      .page { padding: 22px 18px 104px; }
-      .paper { padding: 28px 32px 32px; }
+      html, body { font-size: 16px; }
     }
 
-    .top-nav {
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .top-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 16px;
+      gap: 12px;
     }
 
-    .top-nav-links {
-      display: flex;
-      gap: 14px;
-    }
-
-    .doc-header {
-      border-bottom: 1.5px solid var(--ink);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .doc-header h1 {
-      margin: 0 0 4px;
-      font-size: 23px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .doc-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 4px 12px;
-      font-size: 16px;
+    .back-link {
       color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.12s;
+    }
+
+    .back-link:hover { color: var(--accent); }
+
+    .pdf-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--body);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+
+    .pdf-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Page Container */
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 14px 104px;
+    }
+
+    @media (min-width: 600px) {
+      .page { padding: 28px 20px 112px; }
+    }
+
+    /* Intro Card */
+    .intro-card {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .intro-card { padding: 26px 28px; }
+    }
+
+    .intro-card h1 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    @media (min-width: 600px) {
+      .intro-card h1 { font-size: 23px; }
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-weight: 500;
     }
 
     .instructions {
-      font-size: 16px;
-      color: var(--muted);
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 14px;
-    }
-
-    .part-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 4px 12px;
-      margin: 18px 0 6px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--ink);
-      font-size: 18.5px;
-      font-weight: 700;
-    }
-
-    .part-header span:last-child {
-      font-size: 15.5px;
-      font-weight: 400;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
       color: var(--muted);
     }
 
+    .instructions strong { color: var(--ink); }
+
+    /* Score Banner */
     .score-banner {
       display: none;
-      margin: 0 0 18px;
-      padding: 12px 14px;
+      margin-bottom: 16px;
+      padding: 18px 22px;
       border: 1px solid var(--border);
-      background: #fafafa;
+      border-radius: 12px;
+      background: var(--paper);
     }
 
     .score-banner.visible { display: block; }
@@ -143,22 +196,22 @@
     }
 
     .score-total {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
 
     .score-sub {
-      font-size: 16.5px;
+      font-size: 14.5px;
       color: var(--muted);
     }
 
     .score-actions {
-      margin-top: 8px;
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .text-btn {
@@ -166,63 +219,122 @@
       border: none;
       padding: 0;
       font-family: inherit;
-      font-size: 16.5px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--accent);
       cursor: pointer;
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
     }
 
-    .q-block {
-      padding: 16px 0 18px;
-      border-bottom: 1px solid var(--border-soft);
+    /* Part Header (Mixed Mode) */
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin: 22px 4px 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .q-block:last-child { border-bottom: none; padding-bottom: 4px; }
+    .part-header span:last-child {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .q-card { padding: 24px 28px; }
+    }
 
     .q-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .q-num {
-      font-size: 19px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .q-status {
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .q-block.is-correct .q-status { color: var(--ok); }
-    .q-block.is-partial .q-status { color: var(--warn); }
-    .q-block.is-wrong .q-status { color: var(--err); }
+    .q-card.is-correct .q-status {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .q-card.is-partial .q-status {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .q-card.is-wrong .q-status {
+      background: var(--err-bg);
+      color: var(--err);
+    }
 
     .q-stem {
-      margin: 0 0 10px;
-      font-size: 18px;
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--body);
     }
 
-    .q-leadin {
-      margin: 8px 0 8px;
-      font-size: 17.5px;
-      font-weight: 700;
-      color: var(--ink);
+    @media (min-width: 600px) {
+      .q-stem { font-size: 16px; }
+    }
+
+    .q-statements {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-statements li {
+      padding-left: 28px;
+      text-indent: -28px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--body);
     }
 
     .diagram-wrap {
-      margin: 10px 0 12px;
-      padding: 8px 6px;
+      margin: 14px 0 16px;
+      padding: 16px 12px;
       border: 1px solid var(--border-soft);
-      background: #ffffff;
+      border-radius: 8px;
+      background: #fbfcfd;
       text-align: center;
       overflow-x: auto;
     }
@@ -234,45 +346,56 @@
       margin: 0 auto;
     }
 
+    .diagram-wrap svg text {
+      font-family: inherit;
+    }
+
+    .q-leadin {
+      margin: 14px 0 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     /* MCQ Choices */
     .choices {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 10px;
     }
 
     .choice-btn {
       width: 100%;
       text-align: left;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      column-gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
       background: var(--paper);
-      color: var(--ink);
+      color: var(--body);
       font-family: inherit;
-      font-size: 17.5px;
-      line-height: 1.45;
+      font-size: 15.5px;
+      line-height: 1.7;
       cursor: pointer;
       transition: border-color 0.12s, background 0.12s;
     }
 
-    .choice-btn:active { background: var(--accent-soft); }
+    .choice-btn:hover { border-color: var(--border); background: var(--surface); }
 
     .choice-badge {
-      flex-shrink: 0;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       margin-top: 1px;
       border-radius: 50%;
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--muted);
       background: var(--paper);
@@ -290,7 +413,7 @@
     }
 
     .choice-btn.reveal-correct {
-      border-color: var(--ok);
+      border-color: var(--ok-border);
       background: var(--ok-bg);
     }
 
@@ -301,7 +424,7 @@
     }
 
     .choice-btn.reveal-wrong {
-      border-color: var(--err);
+      border-color: var(--err-border);
       background: var(--err-bg);
     }
 
@@ -315,18 +438,17 @@
     .mtf-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 6px;
+      gap: 10px;
     }
 
     .mtf-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      column-gap: 10px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
       background: var(--paper);
       transition: border-color 0.12s, background 0.12s;
     }
@@ -341,77 +463,95 @@
       background: var(--err-bg);
     }
 
-    .mtf-body {
-      flex: 1;
-      min-width: 0;
-      font-size: 17.5px;
-      line-height: 1.45;
-    }
-
     .mtf-label {
       font-weight: 700;
-      margin-right: 4px;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .mtf-body {
+      min-width: 0;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--body);
     }
 
     .mtf-key-note {
-      margin-top: 3px;
-      font-size: 15.5px;
-      font-weight: 700;
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--err);
     }
 
     .tf-group {
-      display: flex;
-      gap: 5px;
+      display: inline-flex;
+      margin-left: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
       flex-shrink: 0;
-      padding-top: 1px;
     }
 
     .tf-btn {
-      width: 38px;
-      height: 32px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: var(--paper);
-      color: var(--ink);
+      width: 44px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 600;
       cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .tf-btn + .tf-btn {
+      border-left: 1px solid var(--border);
     }
 
     .tf-btn.selected {
-      border-color: var(--accent);
       background: var(--accent);
       color: #ffffff;
     }
 
     .mtf-row.reveal-correct .tf-btn.selected {
-      border-color: var(--ok);
       background: var(--ok);
+      color: #ffffff;
     }
 
     .mtf-row.reveal-wrong .tf-btn.selected {
-      border-color: var(--err);
       background: var(--err);
+      color: #ffffff;
+    }
+
+    @media (max-width: 460px) {
+      .mtf-row {
+        grid-template-columns: 22px 1fr;
+      }
+      .tf-group {
+        grid-column: 2;
+        justify-self: start;
+        margin: 8px 0 0;
+      }
     }
 
     /* Mixed Part 2 Fields */
     .p2-fields {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 10px;
     }
 
     .p2-field {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      gap: 8px 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
       background: var(--paper);
     }
 
@@ -428,37 +568,39 @@
     .p2-input {
       flex: 1;
       min-width: 140px;
-      padding: 5px 9px;
+      padding: 6px 10px;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 6px;
       font-family: inherit;
-      font-size: 17px;
+      font-size: 15px;
       color: var(--ink);
       background: var(--paper);
     }
 
     .p2-expected {
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--err);
     }
 
     /* Solutions */
     .sol-toggle {
       display: none;
-      margin-top: 8px;
+      margin-top: 14px;
     }
 
     .sol-toggle.visible { display: inline-block; }
 
     .sol-box {
       display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-left: 2px solid var(--accent);
-      background: #f8fafc;
-      font-size: 17px;
-      line-height: 1.5;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--surface);
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--body);
     }
 
     .sol-box.visible { display: block; }
@@ -466,7 +608,7 @@
     .sol-title {
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
 
     .sol-box ul {
@@ -474,26 +616,62 @@
       padding-left: 18px;
     }
 
-    .sol-box li { margin-bottom: 4px; }
+    .sol-box li { margin-bottom: 6px; }
 
-    .tag-ok { color: var(--ok); font-weight: 700; }
-    .tag-err { color: var(--err); font-weight: 700; }
+    .sol-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-    /* Fixed Bottom Bar */
+    .sol-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .sol-chip {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sol-chip.ok { background: var(--ok-bg); color: var(--ok); }
+    .sol-chip.err { background: var(--err-bg); color: var(--err); }
+
+    /* Fixed Bottom Bar with Slim Progress */
     .bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: var(--paper);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-soft);
+      z-index: 30;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
     }
 
     .bottom-inner {
       max-width: 760px;
       margin: 0 auto;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -501,7 +679,8 @@
     }
 
     .progress-text {
-      font-size: 16.5px;
+      font-size: 14px;
+      font-weight: 500;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -515,57 +694,57 @@
 
     .btn {
       font-family: inherit;
-      font-size: 17px;
-      font-weight: 700;
-      padding: 7px 15px;
-      border-radius: 4px;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
       cursor: pointer;
       border: 1px solid transparent;
+      transition: opacity 0.12s, background 0.12s;
     }
 
     .btn-primary { background: var(--ink); color: #ffffff; }
-    .btn-secondary { background: var(--paper); color: var(--muted); border-color: var(--border); }
+    .btn-primary:hover { background: #1f2937; }
+    .btn-secondary { background: var(--paper); color: var(--muted); border-color: var(--border); padding: 8px 14px; }
+    .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
 
     sup, sub { font-size: 0.72em; line-height: 0; }
   </style>
 </head>
 <body>
-  <main class="page">
-    <article class="paper">
-      <div class="top-nav">
-        <a href="../../index.html" class="text-btn" id="backLink">&larr; กลับหน้าคลังข้อสอบ</a>
-        <div class="top-nav-links">
-          <a href="exam.pdf" target="_blank" rel="noopener" class="text-btn" id="examPdfLink">ข้อสอบ PDF</a>
-          <a href="solutions.pdf" target="_blank" rel="noopener" class="text-btn" id="solPdfLink">เฉลย PDF</a>
-        </div>
+  <nav class="top-bar">
+    <div class="top-bar-inner">
+      <a href="../../index.html" class="back-link" id="backLink">&larr; คลังข้อสอบ</a>
+      <div class="pdf-chips">
+        <a href="exam.pdf" target="_blank" rel="noopener" class="pdf-chip" id="examPdfLink">ข้อสอบ PDF</a>
+        <a href="solutions.pdf" target="_blank" rel="noopener" class="pdf-chip" id="solPdfLink">เฉลย PDF</a>
       </div>
+    </div>
+  </nav>
 
-      <header class="doc-header">
-        <h1 id="examTitle">ข้อสอบจำลอง</h1>
-        <div class="doc-meta">
-          <span id="examSubtitle"></span>
-          <span id="examSummary"></span>
-        </div>
-      </header>
-
+  <main class="page">
+    <header class="intro-card">
+      <h1 id="examTitle">ข้อสอบจำลอง</h1>
+      <div class="meta-row" id="metaRow"></div>
       <div class="instructions" id="examInstructions"></div>
+    </header>
 
-      <section id="scoreBanner" class="score-banner" aria-live="polite">
-        <div class="score-top">
-          <div id="scoreTotal" class="score-total">คะแนนรวม: 0 / 100</div>
-          <div id="scoreSub" class="score-sub"></div>
-        </div>
-        <div class="score-actions">
-          <button type="button" id="toggleAllSolBtn" class="text-btn">แสดงเฉลยละเอียดทุกข้อ</button>
-          <button type="button" id="hideResultsBtn" class="text-btn">ซ่อนผลตรวจ</button>
-        </div>
-      </section>
+    <section id="scoreBanner" class="score-banner" aria-live="polite">
+      <div class="score-top">
+        <div id="scoreTotal" class="score-total">คะแนนรวม: 0 / 100</div>
+        <div id="scoreSub" class="score-sub"></div>
+      </div>
+      <div class="score-actions">
+        <button type="button" id="toggleAllSolBtn" class="text-btn">แสดงเฉลยละเอียดทุกข้อ</button>
+        <button type="button" id="hideResultsBtn" class="text-btn">ซ่อนผลตรวจ</button>
+      </div>
+    </section>
 
-      <div id="examContainer"></div>
-    </article>
+    <div id="examContainer"></div>
   </main>
 
   <footer class="bottom-bar">
+    <div class="progress-track"><div class="progress-fill" id="progressBarFill"></div></div>
     <div class="bottom-inner">
       <div id="progressText" class="progress-text"></div>
       <div class="bar-actions">
@@ -579,6 +758,7 @@
     /* EXAM_DATA_START */
     const EXAM_DATA = {
   "slug": "nervous_system_ibo",
+  "storageKey": "nervous_system_ibo_mobile_exam_v1",
   "lang": "th",
   "mode": "mtf",
   "questionPrefix": ")",
@@ -913,7 +1093,7 @@
     if (isEn) document.body.classList.add("lang-en");
 
     const UI = isEn ? {
-      back: "&larr; Back to Archive",
+      back: "&larr; Archive",
       examPdf: "Exam PDF",
       solPdf: "Solutions PDF",
       check: "Check Answers",
@@ -933,7 +1113,7 @@
       unansweredLabel: "Unanswered",
       keyPrefix: "Key"
     } : {
-      back: "&larr; กลับหน้าคลังข้อสอบ",
+      back: "&larr; คลังข้อสอบ",
       examPdf: "ข้อสอบ PDF",
       solPdf: "เฉลย PDF",
       check: "ตรวจคำตอบ",
@@ -948,7 +1128,7 @@
       answered: "ตอบแล้ว",
       scoreLabel: "คะแนนรวม",
       correctLabel: "ถูกต้อง",
-      partialLabel: "ได้คะแนนบางส่วน",
+      partialLabel: "ได้บางส่วน",
       wrongLabel: "ผิด",
       unansweredLabel: "ไม่ได้ตอบ",
       keyPrefix: "เฉลย"
@@ -959,15 +1139,22 @@
     document.getElementById("examPdfLink").textContent = UI.examPdf;
     document.getElementById("solPdfLink").textContent = UI.solPdf;
     document.getElementById("examTitle").textContent = EXAM_DATA.title;
-    document.getElementById("examSubtitle").textContent = EXAM_DATA.subtitle || "";
-    document.getElementById("examSummary").textContent = EXAM_DATA.summary || "";
+
+    const metaRow = document.getElementById("metaRow");
+    [EXAM_DATA.subtitle, EXAM_DATA.summary].filter(Boolean).forEach((m) => {
+      const span = document.createElement("span");
+      span.className = "meta-pill";
+      span.textContent = m;
+      metaRow.appendChild(span);
+    });
+
     document.getElementById("examInstructions").innerHTML = EXAM_DATA.instructionsHtml || "";
     document.getElementById("checkBtn").textContent = UI.check;
     document.getElementById("resetBtn").textContent = UI.reset;
     document.getElementById("toggleAllSolBtn").textContent = UI.showAllSol;
     document.getElementById("hideResultsBtn").textContent = UI.hideResults;
 
-    const STORAGE_KEY = "mobile_exam_" + EXAM_DATA.slug + "_v1";
+    const STORAGE_KEY = EXAM_DATA.storageKey || (EXAM_DATA.slug + "_mobile_exam_v1");
     let answers = {};
     let graded = false;
     let allSolutionsOpen = false;
@@ -1000,7 +1187,7 @@
         return { done, total, unit: isEn ? "items" : "ข้อย่อย" };
       }
       let total = EXAM_DATA.questions.length;
-      let done = EXAM_DATA.questions.filter((q) => Boolean(answers["q" + q.num])).length;
+      let done = EXAM_DATA.questions.filter((q) => Boolean(answers[q.num] || answers["q" + q.num])).length;
       if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
         EXAM_DATA.part2.forEach((p) => {
           (p.fields || []).forEach((f) => {
@@ -1015,6 +1202,8 @@
     function updateProgress() {
       const p = getProgressCounts();
       document.getElementById("progressText").textContent = `${UI.answered} ${p.done} / ${p.total} ${p.unit}`;
+      const pct = p.total > 0 ? Math.round((p.done / p.total) * 100) : 0;
+      document.getElementById("progressBarFill").style.width = pct + "%";
     }
 
     function checkPart2Field(field, raw) {
@@ -1045,6 +1234,16 @@
       return wrap;
     }
 
+    function getMcqAnswer(q) {
+      return answers[q.num] !== undefined ? answers[q.num] : answers["q" + q.num];
+    }
+
+    function setMcqAnswer(q, val) {
+      delete answers["q" + q.num];
+      if (val === undefined) delete answers[q.num];
+      else answers[q.num] = val;
+    }
+
     function renderExam() {
       const container = document.getElementById("examContainer");
       container.innerHTML = "";
@@ -1057,9 +1256,9 @@
       }
 
       EXAM_DATA.questions.forEach((q) => {
-        const block = document.createElement("section");
-        block.className = "q-block";
-        block.id = "q-block-" + q.num;
+        const card = document.createElement("section");
+        card.className = "q-card";
+        card.id = "q-block-" + q.num;
 
         const maxPts = EXAM_DATA.mode === "mtf"
           ? (EXAM_DATA.iboPointsByCorrect ? EXAM_DATA.iboPointsByCorrect[4] : 10)
@@ -1069,28 +1268,39 @@
         head.className = "q-head";
         const numLabel = EXAM_DATA.questionPrefix === ")" ? `${q.num})` : `${isEn ? "Question" : "ข้อ"} ${q.num}`;
         head.innerHTML = `<span class="q-num">${numLabel}</span><span class="q-status" id="q-status-${q.num}">${maxPts} ${UI.ptsUnit}</span>`;
-        block.appendChild(head);
+        card.appendChild(head);
 
         const stem = document.createElement("p");
         stem.className = "q-stem";
         stem.innerHTML = q.stem;
-        block.appendChild(stem);
+        card.appendChild(stem);
+
+        if (Array.isArray(q.statements) && q.statements.length > 0) {
+          const ul = document.createElement("ul");
+          ul.className = "q-statements";
+          q.statements.forEach((st) => {
+            const li = document.createElement("li");
+            li.innerHTML = st;
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
 
         const dWrap = renderDiagram(q);
-        if (dWrap) block.appendChild(dWrap);
+        if (dWrap) card.appendChild(dWrap);
 
         if (q.promptEnd) {
           const endP = document.createElement("p");
           endP.className = "q-stem";
           endP.innerHTML = q.promptEnd;
-          block.appendChild(endP);
+          card.appendChild(endP);
         }
 
         if (EXAM_DATA.mode === "mtf") {
           const lead = document.createElement("p");
           lead.className = "q-leadin";
           lead.textContent = q.leadIn || EXAM_DATA.defaultLeadIn || "ข้อความต่อไปนี้ถูกหรือผิด";
-          block.appendChild(lead);
+          card.appendChild(lead);
 
           const mtfList = document.createElement("div");
           mtfList.className = "mtf-list";
@@ -1101,9 +1311,14 @@
             row.className = "mtf-row";
             row.id = "mtf-row-" + keyId;
 
+            const lbl = document.createElement("span");
+            lbl.className = "mtf-label";
+            lbl.textContent = s.label + ".";
+            row.appendChild(lbl);
+
             const body = document.createElement("div");
             body.className = "mtf-body";
-            body.innerHTML = `<span class="mtf-label">${s.label}.</span> ${s.html}`;
+            body.innerHTML = s.html;
             const note = document.createElement("div");
             note.className = "mtf-key-note";
             note.id = "mtf-note-" + keyId;
@@ -1134,32 +1349,34 @@
             row.appendChild(grp);
             mtfList.appendChild(row);
           });
-          block.appendChild(mtfList);
+          card.appendChild(mtfList);
         } else {
           const choicesWrap = document.createElement("div");
           choicesWrap.className = "choices";
-          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => String(i + 1));
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => i + 1);
+          const picked = getMcqAnswer(q);
 
           q.choices.forEach((txt, idx) => {
             const badgeVal = labels[idx];
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "choice-btn" + (answers["q" + q.num] === badgeVal ? " selected" : "");
+            btn.className = "choice-btn" + (String(picked) === String(badgeVal) ? " selected" : "");
             btn.id = `q${q.num}-c${idx}`;
             btn.innerHTML = `<span class="choice-badge">${badgeVal}</span><span>${txt}</span>`;
             btn.addEventListener("click", () => {
-              if (answers["q" + q.num] === badgeVal) delete answers["q" + q.num];
-              else answers["q" + q.num] = badgeVal;
+              const cur = getMcqAnswer(q);
+              setMcqAnswer(q, String(cur) === String(badgeVal) ? undefined : badgeVal);
               saveState();
+              const nextVal = getMcqAnswer(q);
               q.choices.forEach((_, i) => {
-                document.getElementById(`q${q.num}-c${i}`).classList.toggle("selected", answers["q" + q.num] === labels[i]);
+                document.getElementById(`q${q.num}-c${i}`).classList.toggle("selected", String(nextVal) === String(labels[i]));
               });
               updateProgress();
               if (graded) gradeExam(false);
             });
             choicesWrap.appendChild(btn);
           });
-          block.appendChild(choicesWrap);
+          card.appendChild(choicesWrap);
         }
 
         const solBtn = document.createElement("button");
@@ -1172,7 +1389,7 @@
           const open = box.classList.toggle("visible");
           solBtn.textContent = open ? UI.hideSol : UI.showSol;
         });
-        block.appendChild(solBtn);
+        card.appendChild(solBtn);
 
         const solBox = document.createElement("div");
         solBox.className = "sol-box";
@@ -1180,17 +1397,17 @@
         if (EXAM_DATA.mode === "mtf") {
           const keyStr = q.stmts.map((s) => `${s.label}:${s.key}`).join("  ");
           const itemsHtml = q.stmts.map((s) => {
-            const cls = s.key === "T" ? "tag-ok" : "tag-err";
+            const cls = s.key === "T" ? "ok" : "err";
             const tag = s.key === "T" ? (isEn ? "True" : "ถูก") : (isEn ? "False" : "ผิด");
-            return `<li><span class="${cls}">${s.label}. ${tag}</span> ${s.expHtml}</li>`;
+            return `<div class="sol-item"><span class="sol-chip ${cls}">${s.label}. ${tag}</span><div>${s.expHtml}</div></div>`;
           }).join("");
-          solBox.innerHTML = `<div class="sol-title">${isEn ? "Answer Key" : "เฉลยข้อ"} ${q.num}: ${keyStr}</div><ul>${itemsHtml}</ul>`;
+          solBox.innerHTML = `<div class="sol-title">${isEn ? "Answer Key" : "เฉลยข้อ"} ${q.num}: ${keyStr}</div><div class="sol-items">${itemsHtml}</div>`;
         } else {
-          solBox.innerHTML = `<div class="sol-title">${isEn ? "Solution" : "เฉลยข้อ"} ${q.num}: ${q.answer}</div>${q.solutionHtml || ""}`;
+          solBox.innerHTML = `<div class="sol-title">${isEn ? "Solution" : "เฉลยข้อ"} ${q.num}: ${isEn ? "Choice" : "คำตอบ"} ${q.answer}</div>${q.solutionHtml || q.solution || ""}`;
         }
-        block.appendChild(solBox);
+        card.appendChild(solBox);
 
-        container.appendChild(block);
+        container.appendChild(card);
       });
 
       if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2) && EXAM_DATA.part2.length > 0) {
@@ -1200,22 +1417,22 @@
         container.appendChild(ph2);
 
         EXAM_DATA.part2.forEach((p) => {
-          const block = document.createElement("section");
-          block.className = "q-block";
-          block.id = "p2-block-" + p.id;
+          const card = document.createElement("section");
+          card.className = "q-card";
+          card.id = "p2-block-" + p.id;
 
           const head = document.createElement("div");
           head.className = "q-head";
           head.innerHTML = `<span class="q-num">${p.title}</span><span class="q-status" id="p2-status-${p.id}">${p.totalPts} ${UI.ptsUnit}</span>`;
-          block.appendChild(head);
+          card.appendChild(head);
 
           const stem = document.createElement("p");
           stem.className = "q-stem";
           stem.innerHTML = p.stem;
-          block.appendChild(stem);
+          card.appendChild(stem);
 
           const dWrap = renderDiagram(p);
-          if (dWrap) block.appendChild(dWrap);
+          if (dWrap) card.appendChild(dWrap);
 
           const fieldsWrap = document.createElement("div");
           fieldsWrap.className = "p2-fields";
@@ -1269,7 +1486,7 @@
 
             fieldsWrap.appendChild(row);
           });
-          block.appendChild(fieldsWrap);
+          card.appendChild(fieldsWrap);
 
           if (p.solutionHtml) {
             const solBtn = document.createElement("button");
@@ -1282,16 +1499,16 @@
               const open = box.classList.toggle("visible");
               solBtn.textContent = open ? UI.hideSol : UI.showSol;
             });
-            block.appendChild(solBtn);
+            card.appendChild(solBtn);
 
             const solBox = document.createElement("div");
             solBox.className = "sol-box";
             solBox.id = "p2-sol-box-" + p.id;
             solBox.innerHTML = `<div class="sol-title">${p.title}</div>${p.solutionHtml}`;
-            block.appendChild(solBox);
+            card.appendChild(solBox);
           }
 
-          container.appendChild(block);
+          container.appendChild(card);
         });
       }
     }
@@ -1305,10 +1522,10 @@
       let fullQCount = 0;
 
       EXAM_DATA.questions.forEach((q) => {
-        const block = document.getElementById("q-block-" + q.num);
+        const card = document.getElementById("q-block-" + q.num);
         const status = document.getElementById("q-status-" + q.num);
         const solToggle = document.getElementById("sol-toggle-" + q.num);
-        block.classList.remove("is-correct", "is-partial", "is-wrong");
+        card.classList.remove("is-correct", "is-partial", "is-wrong");
 
         if (EXAM_DATA.mode === "mtf") {
           const table = EXAM_DATA.iboPointsByCorrect || { 4: 10, 3: 6, 2: 2, 1: 0, 0: 0 };
@@ -1343,36 +1560,36 @@
           earnedTotal += qPts;
           if (qCorrect === q.stmts.length) {
             fullQCount++;
-            block.classList.add("is-correct");
-            status.textContent = `${UI.correctLabel} (+${qPts}, ${qCorrect}/${q.stmts.length})`;
+            card.classList.add("is-correct");
+            status.textContent = `${UI.correctLabel} +${qPts} (${qCorrect}/${q.stmts.length})`;
           } else if (qPts > 0) {
-            block.classList.add("is-partial");
-            status.textContent = `${UI.partialLabel} (+${qPts}, ${qCorrect}/${q.stmts.length})`;
+            card.classList.add("is-partial");
+            status.textContent = `${UI.partialLabel} +${qPts} (${qCorrect}/${q.stmts.length})`;
           } else {
-            block.classList.add("is-wrong");
+            card.classList.add("is-wrong");
             const lbl = qAnswered === 0 ? UI.unansweredLabel : UI.wrongLabel;
-            status.textContent = `${lbl} (+0, ${qCorrect}/${q.stmts.length})`;
+            status.textContent = `${lbl} +0 (${qCorrect}/${q.stmts.length})`;
           }
         } else {
           const qPts = q.pts || EXAM_DATA.pointsEach || 10;
           maxTotal += qPts;
-          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => String(i + 1));
-          const picked = answers["q" + q.num];
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => i + 1);
+          const picked = getMcqAnswer(q);
           q.choices.forEach((_, i) => {
             document.getElementById(`q${q.num}-c${i}`).classList.remove("reveal-correct", "reveal-wrong");
           });
-          const ansIdx = labels.indexOf(String(q.answer));
+          const ansIdx = labels.map(String).indexOf(String(q.answer));
           if (String(picked) === String(q.answer)) {
             earnedTotal += qPts;
             fullQCount++;
-            block.classList.add("is-correct");
+            card.classList.add("is-correct");
             status.textContent = `${UI.correctLabel} (+${qPts})`;
             if (ansIdx >= 0) document.getElementById(`q${q.num}-c${ansIdx}`).classList.add("reveal-correct");
           } else {
-            block.classList.add("is-wrong");
-            status.textContent = picked ? `${UI.wrongLabel} (${UI.keyPrefix}: ${q.answer})` : `${UI.unansweredLabel} (${UI.keyPrefix}: ${q.answer})`;
+            card.classList.add("is-wrong");
+            status.textContent = picked !== undefined ? `${UI.wrongLabel} (${UI.keyPrefix}: ${q.answer})` : `${UI.unansweredLabel} (${UI.keyPrefix}: ${q.answer})`;
             if (ansIdx >= 0) document.getElementById(`q${q.num}-c${ansIdx}`).classList.add("reveal-correct");
-            const pIdx = labels.indexOf(String(picked));
+            const pIdx = labels.map(String).indexOf(String(picked));
             if (pIdx >= 0) document.getElementById(`q${q.num}-c${pIdx}`).classList.add("reveal-wrong");
           }
         }
@@ -1384,9 +1601,9 @@
         EXAM_DATA.part2.forEach((p) => {
           maxTotal += p.totalPts;
           let pEarned = 0;
-          const block = document.getElementById("p2-block-" + p.id);
+          const card = document.getElementById("p2-block-" + p.id);
           const status = document.getElementById("p2-status-" + p.id);
-          block.classList.remove("is-correct", "is-partial", "is-wrong");
+          card.classList.remove("is-correct", "is-partial", "is-wrong");
 
           (p.fields || []).forEach((f) => {
             const row = document.getElementById("p2-field-" + f.id);
@@ -1403,9 +1620,9 @@
             }
           });
           earnedTotal += pEarned;
-          if (pEarned === p.totalPts) block.classList.add("is-correct");
-          else if (pEarned > 0) block.classList.add("is-partial");
-          else block.classList.add("is-wrong");
+          if (pEarned === p.totalPts) card.classList.add("is-correct");
+          else if (pEarned > 0) card.classList.add("is-partial");
+          else card.classList.add("is-wrong");
           status.textContent = `${pEarned} / ${p.totalPts} ${UI.ptsUnit}`;
 
           const p2Toggle = document.getElementById("p2-sol-toggle-" + p.id);
@@ -1436,8 +1653,8 @@
       document.getElementById("toggleAllSolBtn").textContent = UI.showAllSol;
 
       EXAM_DATA.questions.forEach((q) => {
-        const block = document.getElementById("q-block-" + q.num);
-        block.classList.remove("is-correct", "is-partial", "is-wrong");
+        const card = document.getElementById("q-block-" + q.num);
+        card.classList.remove("is-correct", "is-partial", "is-wrong");
         const maxPts = EXAM_DATA.mode === "mtf"
           ? (EXAM_DATA.iboPointsByCorrect ? EXAM_DATA.iboPointsByCorrect[4] : 10)
           : (q.pts || EXAM_DATA.pointsEach || 10);
@@ -1461,8 +1678,8 @@
 
       if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
         EXAM_DATA.part2.forEach((p) => {
-          const block = document.getElementById("p2-block-" + p.id);
-          block.classList.remove("is-correct", "is-partial", "is-wrong");
+          const card = document.getElementById("p2-block-" + p.id);
+          card.classList.remove("is-correct", "is-partial", "is-wrong");
           document.getElementById("p2-status-" + p.id).textContent = `${p.totalPts} ${UI.ptsUnit}`;
           (p.fields || []).forEach((f) => {
             document.getElementById("p2-field-" + f.id).classList.remove("reveal-correct", "reveal-wrong");

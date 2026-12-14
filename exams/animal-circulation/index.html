@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ข้อสอบจำลอง สอวน. ค่าย 2: ระบบหมุนเวียนเลือดของสัตว์</title>
+  <title>Mock Exam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f7f9;
       --paper: #ffffff;
+      --surface: #f8fafc;
       --ink: #111827;
+      --body: #1f2937;
       --muted: #4b5563;
       --subtle: #6b7280;
       --border: #d1d5db;
@@ -18,6 +23,8 @@
       --ok: #15803d;
       --ok-bg: #f0fdf4;
       --ok-border: #86efac;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
       --err: #b91c1c;
       --err-bg: #fef2f2;
       --err-border: #fca5a5;
@@ -29,66 +36,153 @@
       margin: 0;
       padding: 0;
       background: var(--bg);
-      color: var(--ink);
-      font-family: "TH Sarabun New", "Sarabun", "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 18px;
-      line-height: 1.55;
+      color: var(--body);
+      font-family: "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
-    .page {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 14px 12px 96px;
-    }
-
-    .paper {
-      background: var(--paper);
-      border: 1px solid var(--border-soft);
-      padding: 20px 18px 24px;
+    body.lang-en {
+      font-family: "Inter", "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     @media (min-width: 600px) {
-      .page { padding: 22px 18px 104px; }
-      .paper { padding: 28px 32px 32px; }
+      html, body { font-size: 16px; }
     }
 
-    .doc-header {
-      border-bottom: 1.5px solid var(--ink);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
     }
 
-    .doc-header h1 {
-      margin: 0 0 4px;
-      font-size: 23px;
+    .top-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.12s;
+    }
+
+    .back-link:hover { color: var(--accent); }
+
+    .pdf-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--body);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+
+    .pdf-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Page Container */
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 14px 104px;
+    }
+
+    @media (min-width: 600px) {
+      .page { padding: 28px 20px 112px; }
+    }
+
+    /* Intro Card */
+    .intro-card {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .intro-card { padding: 26px 28px; }
+    }
+
+    .intro-card h1 {
+      margin: 0 0 8px;
+      font-size: 21px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
+      color: var(--ink);
     }
 
-    .doc-meta {
+    @media (min-width: 600px) {
+      .intro-card h1 { font-size: 23px; }
+    }
+
+    .meta-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 4px 12px;
-      font-size: 16px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
       color: var(--muted);
+    }
+
+    .meta-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-weight: 500;
     }
 
     .instructions {
-      font-size: 16px;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
       color: var(--muted);
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 14px;
     }
 
+    .instructions strong { color: var(--ink); }
+
+    /* Score Banner */
     .score-banner {
       display: none;
-      margin: 0 0 18px;
-      padding: 12px 14px;
+      margin-bottom: 16px;
+      padding: 18px 22px;
       border: 1px solid var(--border);
-      background: #fafafa;
+      border-radius: 12px;
+      background: var(--paper);
     }
 
     .score-banner.visible { display: block; }
@@ -102,22 +196,22 @@
     }
 
     .score-total {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
 
     .score-sub {
-      font-size: 16.5px;
+      font-size: 14.5px;
       color: var(--muted);
     }
 
     .score-actions {
-      margin-top: 8px;
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .text-btn {
@@ -125,66 +219,122 @@
       border: none;
       padding: 0;
       font-family: inherit;
-      font-size: 16.5px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--accent);
       cursor: pointer;
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
     }
 
-    .q-block {
-      padding: 16px 0 18px;
-      border-bottom: 1px solid var(--border-soft);
+    /* Part Header (Mixed Mode) */
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin: 22px 4px 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .q-block:last-child { border-bottom: none; padding-bottom: 4px; }
+    .part-header span:last-child {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .q-card { padding: 24px 28px; }
+    }
 
     .q-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .q-num {
-      font-size: 19px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .q-status {
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .q-block.is-correct .q-status { color: var(--ok); }
-    .q-block.is-wrong .q-status { color: var(--err); }
+    .q-card.is-correct .q-status {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .q-card.is-partial .q-status {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .q-card.is-wrong .q-status {
+      background: var(--err-bg);
+      color: var(--err);
+    }
 
     .q-stem {
-      margin: 0 0 10px;
-      font-size: 18px;
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--body);
+    }
+
+    @media (min-width: 600px) {
+      .q-stem { font-size: 16px; }
     }
 
     .q-statements {
-      margin: 6px 0 10px;
-      padding-left: 0;
+      margin: 0 0 14px;
+      padding: 0;
       list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .q-statements li {
-      margin-bottom: 5px;
-      padding-left: 24px;
-      text-indent: -24px;
+      padding-left: 28px;
+      text-indent: -28px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--body);
     }
 
     .diagram-wrap {
-      margin: 10px 0 12px;
-      padding: 8px 6px;
+      margin: 14px 0 16px;
+      padding: 16px 12px;
       border: 1px solid var(--border-soft);
-      background: #ffffff;
+      border-radius: 8px;
+      background: #fbfcfd;
       text-align: center;
       overflow-x: auto;
     }
@@ -196,44 +346,56 @@
       margin: 0 auto;
     }
 
+    .diagram-wrap svg text {
+      font-family: inherit;
+    }
+
+    .q-leadin {
+      margin: 14px 0 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* MCQ Choices */
     .choices {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 10px;
     }
 
     .choice-btn {
       width: 100%;
       text-align: left;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      column-gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
       background: var(--paper);
-      color: var(--ink);
+      color: var(--body);
       font-family: inherit;
-      font-size: 17.5px;
-      line-height: 1.45;
+      font-size: 15.5px;
+      line-height: 1.7;
       cursor: pointer;
       transition: border-color 0.12s, background 0.12s;
     }
 
-    .choice-btn:active { background: var(--accent-soft); }
+    .choice-btn:hover { border-color: var(--border); background: var(--surface); }
 
     .choice-badge {
-      flex-shrink: 0;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       margin-top: 1px;
       border-radius: 50%;
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--muted);
       background: var(--paper);
@@ -251,7 +413,7 @@
     }
 
     .choice-btn.reveal-correct {
-      border-color: var(--ok);
+      border-color: var(--ok-border);
       background: var(--ok-bg);
     }
 
@@ -262,7 +424,7 @@
     }
 
     .choice-btn.reveal-wrong {
-      border-color: var(--err);
+      border-color: var(--err-border);
       background: var(--err-bg);
     }
 
@@ -272,14 +434,173 @@
       color: #ffffff;
     }
 
+    /* Multiple True/False Rows */
+    .mtf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mtf-row {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      column-gap: 10px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--paper);
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .mtf-row.reveal-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .mtf-row.reveal-wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .mtf-label {
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .mtf-body {
+      min-width: 0;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--body);
+    }
+
+    .mtf-key-note {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--err);
+    }
+
+    .tf-group {
+      display: inline-flex;
+      margin-left: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      width: 44px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .tf-btn + .tf-btn {
+      border-left: 1px solid var(--border);
+    }
+
+    .tf-btn.selected {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .mtf-row.reveal-correct .tf-btn.selected {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .mtf-row.reveal-wrong .tf-btn.selected {
+      background: var(--err);
+      color: #ffffff;
+    }
+
+    @media (max-width: 460px) {
+      .mtf-row {
+        grid-template-columns: 22px 1fr;
+      }
+      .tf-group {
+        grid-column: 2;
+        justify-self: start;
+        margin: 8px 0 0;
+      }
+    }
+
+    /* Mixed Part 2 Fields */
+    .p2-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .p2-field {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .p2-field.reveal-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .p2-field.reveal-wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .p2-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .p2-expected {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--err);
+    }
+
+    /* Solutions */
+    .sol-toggle {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .sol-toggle.visible { display: inline-block; }
+
     .sol-box {
       display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-left: 2px solid var(--accent);
-      background: #f8fafc;
-      font-size: 17px;
-      line-height: 1.5;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--surface);
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--body);
     }
 
     .sol-box.visible { display: block; }
@@ -287,7 +608,7 @@
     .sol-title {
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
 
     .sol-box ul {
@@ -295,30 +616,62 @@
       padding-left: 18px;
     }
 
-    .sol-box li { margin-bottom: 4px; }
+    .sol-box li { margin-bottom: 6px; }
 
-    .sol-toggle {
-      display: none;
-      margin-top: 8px;
+    .sol-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .sol-toggle.visible { display: inline-block; }
+    .sol-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
 
-    /* Fixed Bottom Bar for Thumb Access on Phone */
+    .sol-chip {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sol-chip.ok { background: var(--ok-bg); color: var(--ok); }
+    .sol-chip.err { background: var(--err-bg); color: var(--err); }
+
+    /* Fixed Bottom Bar with Slim Progress */
     .bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: var(--paper);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-soft);
+      z-index: 30;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
     }
 
     .bottom-inner {
       max-width: 760px;
       margin: 0 auto;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -326,7 +679,8 @@
     }
 
     .progress-text {
-      font-size: 16.5px;
+      font-size: 14px;
+      font-weight: 500;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -340,60 +694,59 @@
 
     .btn {
       font-family: inherit;
-      font-size: 17px;
-      font-weight: 700;
-      padding: 7px 15px;
-      border-radius: 4px;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
       cursor: pointer;
       border: 1px solid transparent;
+      transition: opacity 0.12s, background 0.12s;
     }
 
     .btn-primary { background: var(--ink); color: #ffffff; }
-    .btn-secondary { background: var(--paper); color: var(--muted); border-color: var(--border); }
+    .btn-primary:hover { background: #1f2937; }
+    .btn-secondary { background: var(--paper); color: var(--muted); border-color: var(--border); padding: 8px 14px; }
+    .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
 
     sup, sub { font-size: 0.72em; line-height: 0; }
   </style>
 </head>
 <body>
+  <nav class="top-bar">
+    <div class="top-bar-inner">
+      <a href="../../index.html" class="back-link" id="backLink">&larr; คลังข้อสอบ</a>
+      <div class="pdf-chips">
+        <a href="exam.pdf" target="_blank" rel="noopener" class="pdf-chip" id="examPdfLink">ข้อสอบ PDF</a>
+        <a href="solutions.pdf" target="_blank" rel="noopener" class="pdf-chip" id="solPdfLink">เฉลย PDF</a>
+      </div>
+    </div>
+  </nav>
+
   <main class="page">
-    <article class="paper">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:16px;">
-        <a href="../../index.html" class="text-btn">&larr; กลับหน้าคลังข้อสอบ</a>
-        <div style="display:flex;gap:14px;">
-          <a href="exam.pdf" target="_blank" rel="noopener" class="text-btn">ข้อสอบ PDF</a>
-          <a href="solutions.pdf" target="_blank" rel="noopener" class="text-btn">เฉลย PDF</a>
-        </div>
+    <header class="intro-card">
+      <h1 id="examTitle">ข้อสอบจำลอง</h1>
+      <div class="meta-row" id="metaRow"></div>
+      <div class="instructions" id="examInstructions"></div>
+    </header>
+
+    <section id="scoreBanner" class="score-banner" aria-live="polite">
+      <div class="score-top">
+        <div id="scoreTotal" class="score-total">คะแนนรวม: 0 / 100</div>
+        <div id="scoreSub" class="score-sub"></div>
       </div>
-      <header class="doc-header">
-        <h1>ข้อสอบจำลองชีววิทยาโอลิมปิก (สอวน. ค่าย 2): ระบบหมุนเวียนเลือดของสัตว์</h1>
-        <div class="doc-meta">
-          <span>Animal Circulation (BUU 68)</span>
-          <span>10 ข้อ ข้อละ 10 คะแนน | คะแนนเต็ม 100 คะแนน</span>
-        </div>
-      </header>
-
-      <div class="instructions">
-        <strong>คำชี้แจง:</strong> ข้อสอบแบบปรนัย 5 ตัวเลือก จำนวน 10 ข้อ เน้นการวิเคราะห์กลไกทางสรีรวิทยาและระบบหมุนเวียนเลือดเปรียบเทียบโดยไม่มีการคำนวณ แตะเลือกคำตอบในแต่ละข้อแล้วกด <strong>ตรวจคำตอบ</strong> ที่แถบด้านล่าง
+      <div class="score-actions">
+        <button type="button" id="toggleAllSolBtn" class="text-btn">แสดงเฉลยละเอียดทุกข้อ</button>
+        <button type="button" id="hideResultsBtn" class="text-btn">ซ่อนผลตรวจ</button>
       </div>
+    </section>
 
-      <section id="scoreBanner" class="score-banner" aria-live="polite">
-        <div class="score-top">
-          <div id="scoreTotal" class="score-total">คะแนนรวม: 0 / 100</div>
-          <div id="scoreSub" class="score-sub">ถูก 0 / 10 ข้อ</div>
-        </div>
-        <div class="score-actions">
-          <button type="button" id="toggleAllSolBtn" class="text-btn">แสดงเฉลยละเอียดทุกข้อ</button>
-          <button type="button" id="hideResultsBtn" class="text-btn">ซ่อนผลตรวจ</button>
-        </div>
-      </section>
-
-      <div id="examContainer"></div>
-    </article>
+    <div id="examContainer"></div>
   </main>
 
   <footer class="bottom-bar">
+    <div class="progress-track"><div class="progress-fill" id="progressBarFill"></div></div>
     <div class="bottom-inner">
-      <div id="progressText" class="progress-text">เลือกแล้ว 0 / 10 ข้อ</div>
+      <div id="progressText" class="progress-text"></div>
       <div class="bar-actions">
         <button type="button" id="resetBtn" class="btn btn-secondary">ล้างคำตอบ</button>
         <button type="button" id="checkBtn" class="btn btn-primary">ตรวจคำตอบ</button>
@@ -402,426 +755,250 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "animal_circulation_mobile_exam_v1";
+    /* EXAM_DATA_START */
+    const EXAM_DATA = {
+  "slug": "animal_circulation",
+  "storageKey": "animal_circulation_mobile_exam_v1",
+  "lang": "th",
+  "mode": "mcq",
+  "title": "ข้อสอบจำลองชีววิทยาโอลิมปิก (สอวน. ค่าย 2): ระบบหมุนเวียนเลือดของสัตว์",
+  "subtitle": "Animal Circulation (POSN Bio BUU 68)",
+  "summary": "10 ข้อ ข้อละ 10 คะแนน | คะแนนเต็ม 100 คะแนน",
+  "totalPoints": 100,
+  "pointsEach": 10,
+  "instructionsHtml": "<strong>คำชี้แจง:</strong> ข้อสอบแบบปรนัย 5 ตัวเลือก จำนวน 10 ข้อ เน้นการวิเคราะห์กลไกทางสรีรวิทยาและระบบหมุนเวียนเลือดเปรียบเทียบโดยไม่มีการคำนวณ แตะเลือกคำตอบในแต่ละข้อแล้วกด <strong>ตรวจคำตอบ</strong> ที่แถบด้านล่าง",
+  "diagrams": {
+    "q2": "<svg viewBox=\"0 0 420 130\" width=\"420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fish heart inside rigid pericardial cavity\">\n        <rect x=\"48\" y=\"24\" width=\"318\" height=\"92\" fill=\"#f8fafc\" stroke=\"#111827\" stroke-width=\"1.6\"/>\n        <text x=\"207\" y=\"16\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e3a5f\">Rigid pericardial cavity</text>\n        <text x=\"22\" y=\"66\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">Central</text>\n        <text x=\"22\" y=\"77\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">veins</text>\n        <line x1=\"26\" y1=\"50\" x2=\"58\" y2=\"62\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <line x1=\"26\" y1=\"90\" x2=\"58\" y2=\"78\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <polygon points=\"58,62 51,57 50,63\" fill=\"#1e3a5f\"/>\n        <polygon points=\"58,78 50,77 51,83\" fill=\"#1e3a5f\"/>\n\n        <line x1=\"58\" y1=\"63\" x2=\"72\" y2=\"63\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <line x1=\"58\" y1=\"77\" x2=\"72\" y2=\"77\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <ellipse cx=\"98\" cy=\"70\" rx=\"28\" ry=\"22\" fill=\"#ffffff\" stroke=\"#1e3a5f\" stroke-width=\"1.4\"/>\n        <text x=\"98\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#111827\">Sinus</text>\n        <text x=\"98\" y=\"79\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#111827\">venosus</text>\n\n        <line x1=\"125\" y1=\"64\" x2=\"148\" y2=\"64\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <line x1=\"125\" y1=\"76\" x2=\"148\" y2=\"76\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n\n        <ellipse cx=\"178\" cy=\"70\" rx=\"38\" ry=\"34\" fill=\"#ffedd5\" fill-opacity=\"0.6\" stroke=\"#c2410c\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n        <ellipse cx=\"178\" cy=\"70\" rx=\"30\" ry=\"23\" fill=\"#ffffff\" stroke=\"#1e3a5f\" stroke-width=\"1.4\"/>\n        <text x=\"178\" y=\"73\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">Atrium</text>\n        <line x1=\"178\" y1=\"47\" x2=\"178\" y2=\"33\" stroke=\"#c2410c\" stroke-width=\"1.3\"/>\n        <polygon points=\"178,31 174,38 182,38\" fill=\"#c2410c\"/>\n        <line x1=\"178\" y1=\"93\" x2=\"178\" y2=\"107\" stroke=\"#c2410c\" stroke-width=\"1.3\"/>\n        <polygon points=\"178,109 174,102 182,102\" fill=\"#c2410c\"/>\n\n        <line x1=\"208\" y1=\"64\" x2=\"230\" y2=\"64\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <line x1=\"208\" y1=\"76\" x2=\"230\" y2=\"76\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n\n        <ellipse cx=\"264\" cy=\"70\" rx=\"34\" ry=\"30\" fill=\"#e0e7ff\" fill-opacity=\"0.6\" stroke=\"#1e3a5f\" stroke-width=\"1.4\"/>\n        <ellipse cx=\"264\" cy=\"70\" rx=\"25\" ry=\"18\" fill=\"#ffffff\" stroke=\"#1e3a5f\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n        <text x=\"264\" y=\"73\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">Ventricle</text>\n        <line x1=\"264\" y1=\"36\" x2=\"264\" y2=\"51\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <polygon points=\"264,53 260,46 268,46\" fill=\"#1e3a5f\"/>\n        <line x1=\"264\" y1=\"104\" x2=\"264\" y2=\"89\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <polygon points=\"264,87 260,94 268,94\" fill=\"#1e3a5f\"/>\n\n        <line x1=\"298\" y1=\"65\" x2=\"310\" y2=\"65\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <line x1=\"298\" y1=\"75\" x2=\"310\" y2=\"75\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <ellipse cx=\"332\" cy=\"70\" rx=\"23\" ry=\"15\" fill=\"#ffffff\" stroke=\"#1e3a5f\" stroke-width=\"1.4\"/>\n        <text x=\"332\" y=\"68\" text-anchor=\"middle\" font-size=\"9\" fill=\"#111827\">Outflow</text>\n        <text x=\"332\" y=\"78\" text-anchor=\"middle\" font-size=\"9\" fill=\"#111827\">tract</text>\n\n        <line x1=\"355\" y1=\"70\" x2=\"386\" y2=\"70\" stroke=\"#1e3a5f\" stroke-width=\"1.4\"/>\n        <polygon points=\"389,70 382,66 382,74\" fill=\"#1e3a5f\"/>\n        <text x=\"404\" y=\"67\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">Ventral</text>\n        <text x=\"404\" y=\"78\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">aorta</text>\n      </svg>",
+    "q3": "<svg viewBox=\"0 0 360 220\" width=\"360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Crocodilian heart and Foramen of Panizza\">\n        <path d=\"M108,112 C95,155 122,195 178,202 L178,112 Z\" fill=\"#e0e7ff\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/>\n        <rect x=\"104\" y=\"74\" width=\"64\" height=\"38\" fill=\"#eef2ff\" stroke=\"#1e3a5f\" stroke-width=\"1.4\"/>\n        <path d=\"M248,112 C261,155 234,195 178,202 L178,112 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.5\"/>\n        <rect x=\"188\" y=\"74\" width=\"64\" height=\"38\" fill=\"#fff7ed\" stroke=\"#c2410c\" stroke-width=\"1.4\"/>\n        <line x1=\"178\" y1=\"112\" x2=\"178\" y2=\"202\" stroke=\"#111827\" stroke-width=\"2.4\"/>\n\n        <text x=\"126\" y=\"97\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a5f\">RA</text>\n        <text x=\"230\" y=\"97\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\">LA</text>\n        <text x=\"142\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a5f\">RV</text>\n        <text x=\"214\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\">LV</text>\n\n        <path d=\"M144,126 L144,48 L108,32\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n        <path d=\"M144,126 L144,48 L108,32\" fill=\"none\" stroke=\"#e0e7ff\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n        <path d=\"M166,124 L166,42 C166,22 214,20 248,32\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n        <path d=\"M166,124 L166,42 C166,22 214,20 248,32\" fill=\"none\" stroke=\"#e0e7ff\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n        <path d=\"M196,124 L196,46 C196,18 142,16 120,13\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n        <path d=\"M196,124 L196,46 C196,18 142,16 120,13\" fill=\"none\" stroke=\"#ffedd5\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n        <line x1=\"168\" y1=\"60\" x2=\"194\" y2=\"60\" stroke=\"#111827\" stroke-width=\"6.5\"/>\n        <line x1=\"168\" y1=\"60\" x2=\"194\" y2=\"60\" stroke=\"#ffffff\" stroke-width=\"3.6\"/>\n\n        <polyline points=\"159,108 166,99 173,108\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.9\"/>\n\n        <text x=\"114\" y=\"16\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#c2410c\">Right aorta (from LV)</text>\n        <text x=\"102\" y=\"34\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#1e3a5f\">Pulmonary</text>\n        <text x=\"102\" y=\"45\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#1e3a5f\">artery</text>\n        <text x=\"256\" y=\"31\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#1e3a5f\">Left aorta</text>\n        <text x=\"256\" y=\"42\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#1e3a5f\">(from RV)</text>\n\n        <text x=\"72\" y=\"132\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#111827\">X</text>\n        <line x1=\"76\" y1=\"127\" x2=\"156\" y2=\"106\" stroke=\"#111827\" stroke-width=\"1.2\"/>\n        <polygon points=\"159,105 151,103 153,110\" fill=\"#111827\"/>\n\n        <text x=\"276\" y=\"64\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"#111827\">Y</text>\n        <line x1=\"272\" y1=\"60\" x2=\"201\" y2=\"60\" stroke=\"#111827\" stroke-width=\"1.2\"/>\n        <polygon points=\"198,60 205,56 205,64\" fill=\"#111827\"/>\n      </svg>",
+    "q4": "<svg viewBox=\"0 0 420 140\" width=\"420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SA node vs cardiac contractile cell action potentials\">\n        <g transform=\"translate(34,20)\">\n          <text x=\"82\" y=\"-6\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e3a5f\">I: SA node</text>\n          <line x1=\"0\" y1=\"100\" x2=\"165\" y2=\"100\" stroke=\"#111827\" stroke-width=\"1.2\"/>\n          <line x1=\"0\" y1=\"100\" x2=\"0\" y2=\"4\" stroke=\"#111827\" stroke-width=\"1.2\"/>\n          <text x=\"-6\" y=\"14\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">mV</text>\n          <text x=\"-5\" y=\"25\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">+20</text>\n          <text x=\"-5\" y=\"64\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">-40</text>\n          <text x=\"-5\" y=\"86\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">-60</text>\n          <text x=\"163\" y=\"113\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">Time</text>\n          <line x1=\"0\" y1=\"61\" x2=\"160\" y2=\"61\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/>\n          <line x1=\"5\" y1=\"84\" x2=\"45\" y2=\"61\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n          <path d=\"M45,61 C51,38 53,20 59,20\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/>\n          <path d=\"M59,20 C66,20 71,82 82,84\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <line x1=\"82\" y1=\"84\" x2=\"122\" y2=\"61\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n          <path d=\"M122,61 C128,38 130,20 136,20\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/>\n          <path d=\"M136,20 C143,20 148,82 159,84\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <text x=\"114\" y=\"95\" text-anchor=\"middle\" font-size=\"9\" fill=\"#c2410c\">Prepotential</text>\n          <line x1=\"108\" y1=\"86\" x2=\"101\" y2=\"75\" stroke=\"#c2410c\" stroke-width=\"1\"/>\n        </g>\n\n        <g transform=\"translate(242,20)\">\n          <text x=\"82\" y=\"-6\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e3a5f\">II: Contractile cell</text>\n          <line x1=\"0\" y1=\"100\" x2=\"165\" y2=\"100\" stroke=\"#111827\" stroke-width=\"1.2\"/>\n          <line x1=\"0\" y1=\"100\" x2=\"0\" y2=\"4\" stroke=\"#111827\" stroke-width=\"1.2\"/>\n          <text x=\"-6\" y=\"14\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">mV</text>\n          <text x=\"-5\" y=\"21\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">+30</text>\n          <text x=\"-5\" y=\"40\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">0</text>\n          <text x=\"-5\" y=\"88\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">-90</text>\n          <text x=\"163\" y=\"113\" text-anchor=\"end\" font-size=\"9\" fill=\"#4b5563\">Time</text>\n          <line x1=\"3\" y1=\"86\" x2=\"26\" y2=\"86\" stroke=\"#111827\" stroke-width=\"1.8\"/>\n          <line x1=\"26\" y1=\"86\" x2=\"34\" y2=\"17\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n          <line x1=\"34\" y1=\"17\" x2=\"40\" y2=\"28\" stroke=\"#1e3a5f\" stroke-width=\"2\"/>\n          <path d=\"M40,28 C64,30 86,34 98,42\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"2.2\"/>\n          <path d=\"M98,42 C112,56 120,82 130,86\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <line x1=\"130\" y1=\"86\" x2=\"160\" y2=\"86\" stroke=\"#111827\" stroke-width=\"1.8\"/>\n          <text x=\"23\" y=\"54\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#c2410c\">0</text>\n          <text x=\"41\" y=\"21\" text-anchor=\"start\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a5f\">1</text>\n          <text x=\"72\" y=\"26\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#4338ca\">2 (Plateau)</text>\n          <text x=\"118\" y=\"62\" text-anchor=\"start\" font-size=\"10\" font-weight=\"700\" fill=\"#0f766e\">3</text>\n          <text x=\"146\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#111827\">4</text>\n          <line x1=\"30\" y1=\"95\" x2=\"122\" y2=\"95\" stroke=\"#4b5563\" stroke-width=\"1\"/>\n          <text x=\"76\" y=\"93\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#4b5563\">Refractory</text>\n        </g>\n      </svg>",
+    "q5": "<svg viewBox=\"0 0 400 120\" width=\"400\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Normal human ECG waveform\">\n        <line x1=\"10\" y1=\"74\" x2=\"390\" y2=\"74\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/>\n        <text x=\"386\" y=\"68\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#4b5563\">Isoelectric line</text>\n        <path d=\"M16,74 L52,74 C62,53 78,53 88,74 L132,74 L140,86 L152,18 L164,92 L171,74 L234,74 C254,46 280,46 300,74 L384,74\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n        <text x=\"70\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a5f\">P</text>\n        <text x=\"137\" y=\"100\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#c2410c\">Q</text>\n        <text x=\"152\" y=\"13\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#c2410c\">R</text>\n        <text x=\"166\" y=\"105\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#c2410c\">S</text>\n        <text x=\"267\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">T</text>\n        <polyline points=\"88,100 88,106 132,106 132,100\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.1\"/>\n        <text x=\"110\" y=\"117\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1e3a5f\">PR seg.</text>\n        <polyline points=\"175,100 175,106 234,106 234,100\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.1\"/>\n        <text x=\"204\" y=\"117\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#0f766e\">ST segment</text>\n      </svg>",
+    "q7": "<svg viewBox=\"0 0 400 175\" width=\"400\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Vascular tree cross-sectional area, velocity, and pressure profiles\">\n        <rect x=\"184\" y=\"8\" width=\"54\" height=\"145\" fill=\"#e0e7ff\" fill-opacity=\"0.65\"/>\n\n        <line x1=\"34\" y1=\"50\" x2=\"386\" y2=\"50\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n        <line x1=\"34\" y1=\"8\" x2=\"34\" y2=\"50\" stroke=\"#111827\" stroke-width=\"1.1\"/>\n        <text x=\"24\" y=\"33\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a5f\">X</text>\n        <path d=\"M36,48 L138,48 C164,47 188,12 211,12 C234,12 258,47 284,48 L382,48\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/>\n\n        <line x1=\"34\" y1=\"100\" x2=\"386\" y2=\"100\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n        <line x1=\"34\" y1=\"58\" x2=\"34\" y2=\"100\" stroke=\"#111827\" stroke-width=\"1.1\"/>\n        <text x=\"24\" y=\"83\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">Y</text>\n        <path d=\"M36,64 C88,64 118,66 142,72 C164,80 178,96 202,97 L224,97 C254,96 278,79 320,77 L382,77\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n\n        <line x1=\"34\" y1=\"152\" x2=\"386\" y2=\"152\" stroke=\"#111827\" stroke-width=\"1.1\"/>\n        <line x1=\"34\" y1=\"108\" x2=\"34\" y2=\"152\" stroke=\"#111827\" stroke-width=\"1.1\"/>\n        <text x=\"24\" y=\"134\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#c2410c\">Z</text>\n        <path d=\"M36,114 L45,127 L54,113 L63,126 L72,114 L81,127 L90,115 L99,127 L108,116 L117,128 L126,120 L135,130 C155,138 172,143 190,145 C225,148 286,150 382,151\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.9\"/>\n\n        <text x=\"56\" y=\"166\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">Aorta</text>\n        <text x=\"106\" y=\"166\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">Arteries</text>\n        <text x=\"156\" y=\"166\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">Arterioles</text>\n        <text x=\"211\" y=\"166\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e3a5f\">Capillaries</text>\n        <text x=\"266\" y=\"166\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">Venules</text>\n        <text x=\"316\" y=\"166\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">Veins</text>\n        <text x=\"366\" y=\"166\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#4b5563\">V. cavae</text>\n      </svg>",
+    "q8": "<svg viewBox=\"0 0 380 142\" width=\"380\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Pressure-flow relationship laminar vs turbulent\">\n        <rect x=\"46\" y=\"14\" width=\"154\" height=\"104\" fill=\"#e0e7ff\" fill-opacity=\"0.4\"/>\n        <rect x=\"200\" y=\"14\" width=\"160\" height=\"104\" fill=\"#ffedd5\" fill-opacity=\"0.45\"/>\n        <line x1=\"46\" y1=\"118\" x2=\"366\" y2=\"118\" stroke=\"#111827\" stroke-width=\"1.3\"/>\n        <line x1=\"46\" y1=\"118\" x2=\"46\" y2=\"10\" stroke=\"#111827\" stroke-width=\"1.3\"/>\n        <text x=\"364\" y=\"135\" text-anchor=\"end\" font-size=\"11\" fill=\"#111827\">Driving pressure</text>\n        <text x=\"40\" y=\"24\" text-anchor=\"end\" font-size=\"11\" fill=\"#111827\">Blood</text>\n        <text x=\"40\" y=\"36\" text-anchor=\"end\" font-size=\"11\" fill=\"#111827\">flow</text>\n\n        <line x1=\"200\" y1=\"14\" x2=\"200\" y2=\"118\" stroke=\"#4b5563\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/>\n        <line x1=\"46\" y1=\"118\" x2=\"200\" y2=\"54\" stroke=\"#1e3a5f\" stroke-width=\"2.4\"/>\n        <path d=\"M200,54 C252,33 308,26 354,23\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.4\"/>\n        <circle cx=\"200\" cy=\"54\" r=\"3.6\" fill=\"#111827\"/>\n        <text x=\"193\" y=\"48\" text-anchor=\"end\" font-size=\"12\" font-weight=\"700\" fill=\"#111827\">P</text>\n        <text x=\"123\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e3a5f\">ช่วง A</text>\n        <text x=\"280\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#c2410c\">ช่วง B</text>\n      </svg>",
+    "q9": "<svg viewBox=\"0 0 380 138\" width=\"380\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Capillary Starling fluid exchange profile\">\n        <line x1=\"52\" y1=\"114\" x2=\"364\" y2=\"114\" stroke=\"#111827\" stroke-width=\"1.3\"/>\n        <line x1=\"52\" y1=\"114\" x2=\"52\" y2=\"12\" stroke=\"#111827\" stroke-width=\"1.3\"/>\n        <text x=\"46\" y=\"22\" text-anchor=\"end\" font-size=\"11\" fill=\"#111827\">Pressure</text>\n        <text x=\"98\" y=\"130\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#4b5563\">Arterial end</text>\n        <text x=\"314\" y=\"130\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#4b5563\">Venous end</text>\n\n        <line x1=\"68\" y1=\"62\" x2=\"348\" y2=\"62\" stroke=\"#1e3a5f\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n        <text x=\"346\" y=\"55\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e3a5f\">Colloid osmotic pressure</text>\n\n        <line x1=\"68\" y1=\"22\" x2=\"348\" y2=\"91\" stroke=\"#c2410c\" stroke-width=\"2.2\"/>\n        <text x=\"122\" y=\"29\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#c2410c\">Hydrostatic pressure</text>\n\n        <line x1=\"230\" y1=\"62\" x2=\"230\" y2=\"114\" stroke=\"#9ca3af\" stroke-width=\"1.1\" stroke-dasharray=\"3,3\"/>\n        <circle cx=\"230\" cy=\"62\" r=\"3.6\" fill=\"#111827\"/>\n        <text x=\"223\" y=\"75\" text-anchor=\"end\" font-size=\"12\" font-weight=\"700\" fill=\"#111827\">M</text>\n\n        <line x1=\"112\" y1=\"60\" x2=\"112\" y2=\"36\" stroke=\"#c2410c\" stroke-width=\"1.3\"/>\n        <polygon points=\"112,33 108,40 116,40\" fill=\"#c2410c\"/>\n        <line x1=\"162\" y1=\"60\" x2=\"162\" y2=\"47\" stroke=\"#c2410c\" stroke-width=\"1.3\"/>\n        <polygon points=\"162,44 158,51 166,51\" fill=\"#c2410c\"/>\n\n        <line x1=\"286\" y1=\"64\" x2=\"286\" y2=\"74\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <polygon points=\"286,77 282,70 290,70\" fill=\"#1e3a5f\"/>\n        <line x1=\"326\" y1=\"64\" x2=\"326\" y2=\"83\" stroke=\"#1e3a5f\" stroke-width=\"1.3\"/>\n        <polygon points=\"326,86 322,79 330,79\" fill=\"#1e3a5f\"/>\n\n        <text x=\"140\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Filtration</text>\n        <text x=\"304\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Reabsorption</text>\n      </svg>"
+  },
+  "questions": [
+    {
+      "num": 1,
+      "answer": 3,
+      "stem": "นักสรีรวิทยาเปรียบเทียบระบบหมุนเวียนเลือดของสัตว์ไม่มีกระดูกสันหลัง 4 ชนิด ได้แก่ ตั๊กแตน (insect), กุ้งทะเล (crustacean), ไส้เดือนดิน (earthworm) และหมึกกล้วย (cephalopod) พิจารณาข้อความต่อไปนี้",
+      "statements": [
+        "(ก) หากทำลายปมประสาทหัวใจ (cardiac ganglion) ซึ่งประกอบด้วยกลุ่มเซลล์ประสาทขนาดเล็ก (SCs) และขนาดใหญ่ (LCs) บนด้าน dorsal ของหัวใจกุ้งทะเล หัวใจจะไม่สามารถสร้างจังหวะการเต้นได้เองเหมือนหัวใจแบบ myogenic ของหมึกกล้วย",
+        "(ข) ในกุ้งทะเล hemolymph ที่ฟอกแก๊สจากเหงือกแล้วจะไหลรวมที่ pericardial sinus ก่อนเข้าสู่หัวใจผ่านทาง ostium ส่วนในตั๊กแตนระบบหมุนเวียนเลือดแบบเปิดไม่ได้ทำหน้าที่หลักในการลำเลียงแก๊ส O<sub>2</sub> ไปยังเซลล์",
+        "(ค) หมึกกล้วยมีระบบหมุนเวียนเลือดแบบปิดโดยมี branchial heart 2 ดวงทำหน้าที่รับเลือดที่มี O<sub>2</sub> สูงจากเหงือกแล้วส่งไปยัง systemic heart ซึ่งมี 2 auricles และ 1 ventricle",
+        "(ง) ในไส้เดือนดิน เลือดไหลอยู่ภายในหลอดเลือดตลอดเวลา โดยมี lateral hearts สูบฉีดเลือดจาก dorsal vessel ลงสู่ ventral vessel และแลกเปลี่ยนแก๊สผ่านผิวหนัง"
+      ],
+      "promptEnd": "ข้อใดสรุปถูกต้องทั้งหมด",
+      "choices": [
+        "(ก) และ (ข) เท่านั้น",
+        "(ข) และ (ง) เท่านั้น",
+        "(ก), (ข) และ (ง) เท่านั้น",
+        "(ก), (ค) และ (ง) เท่านั้น",
+        "(ก), (ข), (ค) และ (ง)"
+      ],
+      "solution": "<ul>\n          <li><strong>(ก) ถูกต้อง:</strong> กุ้งทะเล (Arthropoda) มีหัวใจแบบ neurogenic heart ต้องอาศัย cardiac ganglion ทางด้าน dorsal (4 SCs ส่งสัญญาณสู่ 5 LCs) เพื่อกระตุ้นกล้ามเนื้อหัวใจ ต่างจากหมึกกล้วยที่เป็น myogenic heart</li>\n          <li><strong>(ข) ถูกต้อง:</strong> ในกุ้ง hemolymph จากเหงือกไหลรวมที่ pericardial sinus ก่อนเข้าหัวใจทาง ostium ส่วนในแมลงการลำเลียง O<sub>2</sub> เป็นหน้าที่ของระบบท่อลม (tracheal system) โดยตรง</li>\n          <li><strong>(ค) ผิด:</strong> ในหมึกกล้วย branchial heart 2 ดวงรับเลือดที่มี O<sub>2</sub> ต่ำจากร่างกายแล้วสูบฉีดส่ง<strong>เข้าสู่เหงือก</strong> จากนั้นเลือดที่มี O<sub>2</sub> สูงจากเหงือกจึงเข้าสู่ 2 auricles และ 1 ventricle ของ systemic heart</li>\n          <li><strong>(ง) ถูกต้อง:</strong> ไส้เดือนดินเป็นระบบปิด มี lateral hearts สูบฉีดเลือดจาก dorsal vessel ลงสู่ ventral vessel และแลกเปลี่ยนแก๊สผ่านผิวหนัง</li>\n        </ul>"
+    },
+    {
+      "num": 2,
+      "answer": 1,
+      "stem": "แผนภาพแสดงหัวใจปลาภายในถุงหุ้มหัวใจที่มีผนังแข็งเกร็ง (rigid pericardium) ขณะห้อง ventricle หดตัว (ลูกศรทึบ) ทำให้ผนัง atrium ขยายออก (เส้นประ)",
+      "diagram": "q2",
+      "promptEnd": "หากเจาะเปิดผนัง rigid pericardium ให้สัมผัสความดันภายนอกโดยไม่ทำอันตรายกล้ามเนื้อหัวใจ ข้อใดอธิบายผลที่เกิดขึ้นและโครงสร้าง outflow tract ของปลาได้ถูกต้องที่สุด",
+      "choices": [
+        "ไม่สามารถสร้างความดันติดลบ (negative pressure) ใน pericardial cavity ขณะ ventricle หดตัวได้ แรงดูดเลือดความดันต่ำเข้าสู่ atrium จึงลดลงมาก ทั้งนี้ใน Actinopterygii ห้องส่งออกคือ bulbus arteriosus ส่วน Chondrichthyes คือ conus arteriosus",
+        "ความดันเลือดหลังผ่าน gill capillaries จะสูงขึ้นทันทีเพราะไม่ถูกบีบอัดโดยถุงหุ้มหัวใจ และใน Chondrichthyes จะมี bulbus arteriosus ที่ยืดหยุ่นเพื่อคงความดัน",
+        "ไม่กระทบต่อการเติมเลือดเข้าสู่ atrium เพราะเลือดหลังผ่าน gill และ systemic capillaries ยังมีความดันสูงพอที่จะดันเข้า sinus venosus ได้เอง และ Actinopterygii มี conus arteriosus",
+        "ความดันใน pericardial cavity จะติดลบมากขึ้นจนเลือดจาก ventral aorta ไหลย้อนเข้าสู่ ventricle และปลาทั้งสองกลุ่มมีเฉพาะ conus arteriosus เหมือนกัน",
+        "ขัดขวางการบีบตัวของ ventricle เท่านั้นแต่ช่วยให้ atrium รับเลือดได้มากขึ้น และในปลาทุกกลุ่มเลือดที่มี O<sub>2</sub> สูงจะไหลเข้าสู่หัวใจเป็นอันดับแรก"
+      ],
+      "solution": "<ul>\n          <li><strong>กลไก rigid pericardium:</strong> ปลาเป็นระบบ single circulation เลือดผ่าน gill capillaries และ systemic capillaries ต่อเนื่องกันทำให้เลือดดำที่กลับเข้าหัวใจมีความดันต่ำมาก ถุงหุ้มหัวใจที่แข็งคงปริมาตร pericardial cavity ไว้ เมื่อ ventricle หดตัวจึงเกิดความดันติดลบ (negative pressure) ดูดผนัง atrium ให้ขยายและดึงเลือดเข้าหัวใจ การเจาะเปิดถุงหุ้มหัวใจจะทำลายแรงดูดนี้</li>\n          <li><strong>Outflow tract:</strong> ปลากระดูกแข็ง (Actinopterygii) มี <strong>bulbus arteriosus</strong> ส่วนปลากระดูกอ่อน (Chondrichthyes) มี <strong>conus arteriosus</strong></li>\n        </ul>"
+    },
+    {
+      "num": 3,
+      "answer": 5,
+      "stem": "แผนภาพแสดงโครงสร้างหัวใจและหลอดเลือดหลักของจระเข้ (crocodilian) โดยมีลิ้น <strong>X</strong> อยู่ที่โคน left aorta และช่องเชื่อม <strong>Y</strong> ระหว่าง left aorta กับ right aorta",
+      "diagram": "q3",
+      "promptEnd": "ข้อใดอธิบายการทำงานของโครงสร้าง <strong>X</strong> และ <strong>Y</strong> ขณะจระเข้หายใจบนบกเทียบกับขณะดำน้ำ รวมถึงเปรียบเทียบกับสัตว์เลื้อยคลานกลุ่มอื่นและสัตว์สะเทินน้ำสะเทินบกได้ถูกต้อง",
+      "choices": [
+        "ขณะหายใจบนบก ความดันใน RV สูงกว่าใน left aorta ทำให้ลิ้น X เปิดออก และเลือดที่มี O<sub>2</sub> ต่ำไหลผ่านช่อง Y เข้าสู่ right aorta",
+        "ขณะดำน้ำ (diving) ลิ้น X ปิดสนิทเพื่อให้เลือดทั้งหมดจาก RV ไปยังปอด ส่วนเลือดที่มี O<sub>2</sub> สูงจาก LV ไหลผ่านช่อง Y เข้าสู่ left aorta",
+        "หัวใจจระเข้มีผนังกั้น ventricle ไม่สมบูรณ์เช่นเดียวกับงูและเต่า จึงต้องใช้ช่อง Y แยกเลือดระหว่าง cavum arteriosum กับ cavum pulmonale",
+        "ในกบ การแยกเลือดใน truncus arteriosus อาศัยช่อง Y ส่วนในงูและกิ้งก่า เลือดที่มี O<sub>2</sub> สูงจาก LA จะเข้าสู่ cavum pulmonale ก่อนออกทาง aorta",
+        "ขณะหายใจบนบก ลิ้น X จะปิดเพราะความดันใน aorta สูงกว่าใน RV ทำให้ left aorta รับเลือดที่มี O<sub>2</sub> สูงจาก right aorta ผ่านช่อง Y (Foramen of Panizza) แต่ขณะดำน้ำ ความดันใน RV สูงขึ้นจนดันลิ้น X เปิดให้เลือด O<sub>2</sub> ต่ำบางส่วนลัดเข้าสู่ left aorta ซึ่งต่างจาก non-crocodiles ที่แยกเลือดใน ventricle เดียวผ่าน cavum arteriosum, cavum venosum และ cavum pulmonale"
+      ],
+      "solution": "<ul>\n          <li><strong>ขณะหายใจบนบก:</strong> ความดันใน aorta สูงกว่า RV ทำให้ลิ้น left aortic semilunar valve (X) ปิด เลือด O<sub>2</sub> สูงจาก right aorta จึงไหลผ่าน Foramen of Panizza (Y) เข้าสู่ left aorta</li>\n          <li><strong>ขณะดำน้ำ (diving):</strong> ความดันใน RV เพิ่มสูงขึ้นจนดันลิ้น X เปิด ทำให้เลือด O<sub>2</sub> ต่ำบางส่วนลัดเข้าสู่ left aorta (right-to-left shunt)</li>\n          <li><strong>กลุ่มอื่น:</strong> สัตว์เลื้อยคลานกลุ่ม non-crocodiles (งู กิ้งก่า เต่า) แยกทิศทางเลือดใน ventricle เดียวผ่าน cavum arteriosum, cavum venosum และ cavum pulmonale ส่วนกบใช้ spiral valve ภายใน conus arteriosus</li>\n        </ul>"
+    },
+    {
+      "num": 4,
+      "answer": 2,
+      "stem": "กราฟเปรียบเทียบศักย์ไฟฟ้าเยื่อหุ้มเซลล์ของ SA node (กราฟ I) และเซลล์กล้ามเนื้อหัวใจที่ทำหน้าที่หดตัว (กราฟ II)",
+      "diagram": "q4",
+      "promptEnd": "หากให้สารยับยั้ง L-type voltage-gated Ca<sup>2+</sup> channel แบบจำเพาะ ข้อใดทำนายผลต่อกราฟทั้งสองและกลไกการหดตัวได้ถูกต้องที่สุด",
+      "choices": [
+        "กราฟ I ไม่เปลี่ยนแปลงเพราะ SA node ใช้เฉพาะ Na<sup>+</sup> channel ในการเกิด depolarization ส่วนระยะ Phase 0 ของกราฟ II จะหายไปทั้งหมด",
+        "ระยะ depolarization อย่างรวดเร็วในกราฟ I ลดช้าลง ส่วนในกราฟ II ระยะ Phase 2 (plateau) จะสั้นลง ทำให้ระยะดื้อ (refractory period) สั้นลง และแรงบีบตัวลดลงเพราะกระบวนการ Calcium-Induced Calcium Release (CICR) จาก SR ลดลง",
+        "ระยะ repolarization ของทั้งสองกราฟยาวนานขึ้นเพราะ K<sup>+</sup> ไหลออกไม่ได้ จนกล้ามเนื้อหัวใจเกิดการหดตัวค้างต่อเนื่อง (tetanus) ทันที",
+        "กราฟ I จะเกิดระยะพัก (resting state) คงที่ ส่วนระยะ Phase 2 ในกราฟ II จะยาวขึ้น ทำให้แรงบีบตัวเพิ่มขึ้นจากการสะสม Ca<sup>2+</sup> นอกเซลล์",
+        "กราฟ II สูญเสียระยะ Phase 4 เพราะ Na<sup>+</sup>/K<sup>+</sup>-ATPase หยุดทำงาน แต่แรงหดตัวยังปกติเพราะ SR ปล่อย Ca<sup>2+</sup> ได้เองโดยไม่อาศัย Ca<sup>2+</sup> จากภายนอก"
+      ],
+      "solution": "<ul>\n          <li><strong>SA node (กราฟ I):</strong> ระยะ prepotential เกิดจากการไหลเข้าช้าของ Na<sup>+</sup> แต่ระยะ <strong>depolarization อย่างรวดเร็ว</strong> เกิดจากการเปิดของ Ca<sup>2+</sup> channel ดังนั้นการยับยั้งจะทำให้ระยะนี้ช้าลง</li>\n          <li><strong>Contractile cell (กราฟ II):</strong> Phase 0 ใช้ Na<sup>+</sup> channel (ไม่หายไป) แต่ <strong>Phase 2 (plateau)</strong> อาศัย L-type Ca<sup>2+</sup> channel ซึ่งสร้างระยะดื้อ (refractory period) และกระตุ้น <strong>CICR</strong> จาก SR เมื่อยับยั้งช่องนี้ Phase 2 และระยะดื้อจึงสั้นลง พร้อมทั้งแรงบีบตัวลดลง</li>\n        </ul>"
+    },
+    {
+      "num": 5,
+      "answer": 4,
+      "stem": "จากคลื่นไฟฟ้าหัวใจ (ECG) ปกติของมนุษย์ดังรูป",
+      "diagram": "q5",
+      "promptEnd": "ข้อใดอธิบายความสัมพันธ์ระหว่างคลื่นหรือช่วงของ ECG กับกิจกรรมทางไฟฟ้าและการทำงานของลิ้นหัวใจได้ถูกต้องทั้งหมด",
+      "choices": [
+        "ช่วง PR segment อยู่บนเส้น isoelectric line เพราะผนัง atrium ทั้งหมดอยู่ใน Phase 2 พร้อมกัน และลิ้น semilunar กำลังเปิดส่งเลือดออกจากหัวใจ",
+        "คลื่น QRS complex เกิดจากการ depolarization ของ ventricle โดยสัญญาณแผ่จากฝั่ง epicardium เข้าสู่ endocardium และเกิดหลังลิ้น semilunar ปิดลงแล้ว",
+        "ช่วง ST segment อยู่บนเส้น isoelectric line เพราะเซลล์กล้ามเนื้อ ventricle ทุกเซลล์กลับเข้าสู่ Phase 4 (resting state) พร้อมกัน",
+        "คลื่น T wave เป็นคลื่นบวกแม้เกิดจากการ repolarization ของ ventricle เนื่องจากฝั่ง epicardium ซึ่งเกิด depolarization หลังสุดจะเข้าสู่ Phase 3 (repolarization) ก่อนฝั่ง endocardium ทำให้เวกเตอร์ไฟฟ้ายังชี้เข้าหาขั้วบวกของ lead",
+        "ระยะคลายตัวพร้อมกันของห้องบนและห้องล่าง (atrial and ventricular diastole) เริ่มทันทีที่จุดเริ่มคลื่น QRS โดยมีทั้งลิ้น AV และลิ้น semilunar เปิดพร้อมกัน"
+      ],
+      "solution": "<ul>\n          <li><strong>เหตุผลที่ตัวเลือก 4 ถูกต้อง:</strong> QRS แผ่จาก endocardium สู่ epicardium แต่ตอน repolarization (T wave) ฝั่ง <strong>epicardium</strong> เข้าสู่ Phase 3 (กลับเป็นลบ) ก่อนฝั่ง endocardium ที่ยังอยู่ใน Phase 2 (เป็นบวก) เวกเตอร์ไฟฟ้าจึงยังคงชี้เข้าหาขั้วบวกของ lead ให้คลื่นบวก</li>\n          <li><strong>ตัวเลือกอื่นผิด:</strong> (1) PR segment เป็นช่วงที่สัญญาณผ่าน AV node/Bundle of His/Purkinje fibers (มวลเซลล์น้อย) และลิ้น semilunar ยังปิด; (2) QRS แผ่จาก endocardium ไป epicardium และเกิดก่อน ventricle บีบตัว; (3) ST segment คือช่วงที่ ventricle อยู่ใน <strong>Phase 2</strong> พร้อมกัน; (5) ลิ้น AV และ semilunar ไม่เปิดพร้อมกัน</li>\n        </ul>"
+    },
+    {
+      "num": 6,
+      "answer": 1,
+      "stem": "ผู้ป่วยรายหนึ่งประสบอุบัติเหตุเสียเลือดเฉียบพลันในปริมาณมาก (acute hemorrhage) ทำให้ปริมาตรเลือดและความดันเลือดแดงลดลงอย่างรวดเร็ว เมื่อพิจารณาจากกลไกควบคุม cardiac output ข้อใดอธิบายผลเริ่มต้นจากภาวะเสียเลือดและการตอบสนองชดเชยของร่างกายได้ถูกต้องที่สุด",
+      "choices": [
+        "การไหลกลับของเลือดดำเข้าหัวใจ (venous return) ลดลงทำให้ stroke volume มีแนวโน้มลดลง ความดันเลือดที่ต่ำลงจะกระตุ้นระบบประสาท sympathetic (และการหลั่ง epinephrine) เพื่อเพิ่มทั้ง heart rate และแรงบีบตัวของกล้ามเนื้อหัวใจ ขณะที่ลดการทำงานของเส้นประสาท vagus",
+        "venous return ที่ลดลงจะกระตุ้นระบบประสาท parasympathetic ผ่านเส้นประสาท vagus เพื่อชะลอ heart rate ให้เลือดไหลเติมหัวใจมากขึ้น ส่งผลให้ cardiac output สูงขึ้นทันที",
+        "ภาวะเสียเลือดยับยั้งระบบประสาท sympathetic และลดการหลั่งฮอร์โมน thyroxine เพื่อลดแรงบีบตัวของกล้ามเนื้อหัวใจและสงวนพลังงาน",
+        "ความดันเลือดที่ต่ำลงจะยับยั้งระบบประสาท sympathetic และกระตุ้น vasodilation ทั่วร่างกายเพื่อให้เลือดไหลผ่านหลอดเลือดแดงได้สะดวกขึ้น",
+        "ภาวะเสียเลือดทำให้ stroke volume เพิ่มขึ้นโดยอัตโนมัติเพราะแรงต้านในหลอดเลือดดำลดลง ร่างกายจึงเพิ่มการทำงานของเส้นประสาท vagus เพื่อคุม heart rate"
+      ],
+      "solution": "<ul>\n          <li><strong>ผลเริ่มต้น:</strong> การเสียเลือดลดปริมาตรเลือดทำให้ <strong>venous return ลดลง</strong> ส่งผลโดยตรงให้ <strong>stroke volume</strong> มีแนวโน้มลดลงและความดันเลือดตก</li>\n          <li><strong>การตอบสนองชดเชย:</strong> ความดันเลือดต่ำกระตุ้นระบบประสาท <strong>sympathetic</strong> และหลั่ง <strong>epinephrine</strong> เพื่อเพิ่มทั้ง heart rate และ contractile force ขณะที่ลดการทำงานของ parasympathetic (vagus nerve)</li>\n        </ul>"
+    },
+    {
+      "num": 7,
+      "answer": 3,
+      "stem": "กราฟแสดงการเปลี่ยนแปลงของพารามิเตอร์ทางพลศาสตร์เลือด 3 ชนิด (X, Y และ Z) ตลอดระบบหลอดเลือดของสัตว์เลี้ยงลูกด้วยนม",
+      "diagram": "q7",
+      "promptEnd": "ข้อใดระบุความหมายของเส้นกราฟ X, Y, Z และอธิบายการควบคุมการไหลของเลือดขณะออกกำลังกายได้ถูกต้องที่สุด",
+      "choices": [
+        "X คือความดันเลือดซึ่งสูงสุดที่ capillaries เพื่อผลักสารอาหารออกสู่เซลล์ และขณะออกกำลังกาย precapillary sphincters ที่ทางเดินอาหารจะคลายตัว",
+        "Y คือความดันเลือดซึ่งต่ำสุดที่ capillaries แล้วสูงขึ้นอีกใน venae cavae เพราะลิ้นในหลอดเลือดดำสร้างแรงดันเลือดกลับสู่ระดับเดียวกับหลอดเลือดแดง",
+        "X, Y และ Z แทนพื้นที่หน้าตัดรวม, ความเร็วการไหลของเลือด และความดันเลือด ตามลำดับ โดยความดันเลือดลดลงมากที่สุดที่ arterioles และขณะออกกำลังกาย precapillary sphincters ของทางเดินอาหารจะหดตัวทำให้เลือดไหลลัดผ่าน thoroughfare channel มากขึ้น",
+        "X, Y และ Z แทนความเร็วการไหล, พื้นที่หน้าตัดรวม และความดันเลือด ตามลำดับ โดย vasoconstriction ที่ arterioles ทำให้ความต้านทานลดลงและเลือดเข้าสู่ capillary bed มากขึ้น",
+        "Y และ Z แทนความดันเลือดและความเร็วการไหล ตามลำดับ โดยความเร็วการไหลที่ capillaries ต่ำที่สุดเพราะความดันเลือดลดลงจนเป็นศูนย์แล้ว"
+      ],
+      "solution": "<ul>\n          <li><strong>X = พื้นที่หน้าตัดรวม</strong> (สูงสุดที่ capillaries), <strong>Y = ความเร็วการไหล</strong> (ต่ำสุดที่ capillaries แล้วเพิ่มขึ้นอีกใน veins/venae cavae), <strong>Z = ความดันเลือด</strong> (แกว่งใน aorta/arteries และลดลงชันที่สุดที่ arterioles)</li>\n          <li><strong>ขณะออกกำลังกาย:</strong> arterioles ที่ทางเดินอาหารหดตัว (เพิ่ม resistance ลด flow) และ <strong>precapillary sphincters</strong> หดตัวให้เลือดไหลลัดผ่าน <strong>thoroughfare channel</strong></li>\n        </ul>"
+    },
+    {
+      "num": 8,
+      "answer": 5,
+      "stem": "กราฟแสดงความสัมพันธ์ระหว่างความดันขับเคลื่อน (driving pressure) กับปริมาตรการไหลของเลือด (blood flow) ผ่านหลอดเลือด โดยจุด <strong>P</strong> แบ่งรูปแบบการไหลออกเป็นช่วง A และช่วง B",
+      "diagram": "q8",
+      "promptEnd": "ข้อใดอธิบายรูปแบบการไหลของเลือดและปัจจัยที่ชักนำให้เกิดภาวะในช่วง B ได้ถูกต้องทั้งหมด",
+      "choices": [
+        "ช่วง A เป็น laminar flow ที่โมเลกุลชิดผนังหลอดเลือดเคลื่อนที่เร็วที่สุด และให้เสียงชัดเจนเมื่อฟังด้วย stethoscope",
+        "ช่วง B มีความต้านทานการไหลลดลงกว่าช่วง A เพราะกระแสไหลวน (eddy current) ช่วยเร่งการไหลของเลือดเมื่อความดันขับเคลื่อนเพิ่มสูงขึ้น",
+        "ผู้ป่วยภาวะเลือดจางรุนแรง (anemia) มีความหนืดเลือดสูงขึ้น ทำให้ค่า Reynolds number (Re) ลดลงและไม่เปลี่ยนเข้าสู่ช่วง B",
+        "ขณะวัดความดันด้วย sphygmomanometer เสียงที่ได้ยินที่ systolic pressure เกิดจาก laminar flow และเสียงหายไปเมื่อต่ำกว่า diastolic pressure เพราะเปลี่ยนเป็น turbulent flow",
+        "ช่วง A เป็น laminar flow ที่มีความเร็วสูงสุดบริเวณแกนกลางหลอดเลือดและไม่มีเสียง ส่วนเมื่อเลยจุด P (critical velocity) เข้าสู่ช่วง B จะเกิด turbulent flow ที่มีความต้านทานเพิ่มขึ้นมากและมีเสียง โดยภาวะเลือดจาง (ความหนืดลดลง) หรือภาวะลิ้นหัวใจตีบและ coarctation of aorta ล้วนเพิ่มโอกาสเกิดช่วง B"
+      ],
+      "solution": "<ul>\n          <li><strong>ช่วง A (Laminar flow):</strong> ความเร็วต่ำสุดที่ผนังหลอดเลือดและ<strong>สูงสุดที่แกนกลาง</strong> (Poiseuille's law), ไม่มีเสียง, ความชันคงที่</li>\n          <li><strong>ช่วง B (Turbulent flow):</strong> เกิดเมื่อเกิน critical velocity / Reynolds number สูง มีความต้านทานเพิ่มขึ้นมาก (กราฟโค้งลาดลง) และมีเสียง (เสียง Korotkoff เกิดจาก turbulent flow ระหว่าง systolic และ diastolic แล้วเงียบเมื่อกลับมาเป็น laminar)</li>\n          <li><strong>ปัจจัยส่งเสริม:</strong> ความเร็วสูงขึ้น, ความหนืดลดลง (เช่น <strong>ภาวะเลือดจาง</strong>) หรือการตีบแคบ (valve stenosis, coarctation of aorta)</li>\n        </ul>"
+    },
+    {
+      "num": 9,
+      "answer": 2,
+      "stem": "กราฟแสดงความดันอุทกสถิตของเลือด (hydrostatic pressure) และความดันออสโมติกจากโปรตีนในเลือด (blood colloid osmotic pressure) ตลอดความยาวหลอดเลือดฝอยในภาวะปกติ โดยจุด <strong>M</strong> คือตำแหน่งที่ไม่มีการเคลื่อนที่สุทธิของของเหลว",
+      "diagram": "q9",
+      "promptEnd": "หากผู้ป่วยมีภาวะขาดโปรตีนในพลาสมาอย่างรุนแรงทำให้ระดับ <strong>albumin</strong> ในเลือดลดต่ำลงมาก ข้อใดทำนายการเปลี่ยนแปลงของกราฟและภาวะของร่างกายได้ถูกต้องที่สุด",
+      "choices": [
+        "เส้น colloid osmotic pressure เลื่อนสูงขึ้น ทำให้จุด M เลื่อนเข้าใกล้ arterial end ส่งผลให้เกิดการดูดกลับมากขึ้นและขาดน้ำใน interstitial fluid",
+        "เส้น colloid osmotic pressure เลื่อนต่ำลง ทำให้จุด M เลื่อนเข้าใกล้ venous end (หรือหายไป) ส่งผลให้การกรองออกเพิ่มขึ้นและการดูดกลับลดลง จนของเหลวคั่งใน interstitial fluid เกินกำลังที่ระบบน้ำเหลืองจะนำกลับเข้าสู่หลอดเลือดดำบริเวณคอได้ทัน",
+        "เส้น hydrostatic pressure เลื่อนต่ำลงอย่างมากเพราะ albumin สร้างแรงดันจากการบีบตัวของหัวใจ ทำให้การกรองออกหยุดลงทันที",
+        "เส้นทั้งสองไม่เปลี่ยนแปลงเพราะความดันออสโมติกในเลือดอาศัยโปรตีน fibrinogen และ globulin เป็นหลัก ส่วน albumin ใช้เฉพาะการแข็งตัวของเลือด",
+        "เส้น colloid osmotic pressure ลดลงเฉพาะที่ arterial end แต่กลับคงเดิมที่ venous end เพราะหลอดน้ำเหลืองจะปั๊มโปรตีนเข้าสู่หลอดเลือดฝอยโดยตรง"
+      ],
+      "solution": "<ul>\n          <li>โปรตีน <strong>albumin</strong> เป็นตัวหลักที่รักษา blood colloid osmotic pressure ในพลาสมา เมื่อ albumin ลดลงมาก เส้นแนวนอนจะ<strong>เลื่อนต่ำลงทั้งแนว</strong></li>\n          <li>จุดสมดุล <strong>M</strong> จึงเลื่อนไปทาง venous end (หรือหายไป) ทำให้การกรองออก (filtration) เพิ่มขึ้นและการดูดกลับ (reabsorption) ลดลง เกิดการคั่งของของเหลวใน interstitial fluid จนเกินกำลังระบบน้ำเหลืองที่จะเก็บกลับเข้าสู่หลอดเลือดดำบริเวณคอ</li>\n        </ul>"
+    },
+    {
+      "num": 10,
+      "answer": 4,
+      "stem": "พิจารณาความผิดปกติของกระบวนการสร้างเม็ดเลือด การห้ามเลือด (hemostasis) และการสลายลิ่มเลือดในสัตว์เลี้ยงลูกด้วยนม ข้อใดวิเคราะห์กลไกได้อย่างถูกต้องที่สุด",
+      "choices": [
+        "ผู้ป่วยที่ขาด von Willebrand factor (vWF) จะไม่สามารถเกิด fibrinolysis ได้ เพราะ vWF ทำหน้าที่กระตุ้น plasminogen ให้เปลี่ยนเป็น plasmin",
+        "หากเซลล์ต้นกำเนิดสาย lymphoid progenitor ในไขกระดูกถูกทำลายทั้งหมด ผู้ป่วยจะขาดทั้งเกล็ดเลือดและเม็ดเลือดแดงจนไม่สามารถสร้าง platelet plug ได้",
+        "ใน secondary hemostasis โปรตีน thrombin ทำหน้าที่เป็น negative feedback loop เพื่อยับยั้ง intrinsic pathway ทันทีที่ extrinsic pathway เริ่มทำงาน",
+        "เมื่อผนัง endothelium เสียหาย การเกิด primary hemostasis อาศัย vWF เชื่อม subendothelial collagen กับ GP Ib ของเกล็ดเลือด ตามด้วยการหลั่ง TXA<sub>2</sub>, ADP และ Ca<sup>2+</sup> เพื่อเกิด aggregation ผ่าน fibrinogen ควบคู่กับ secondary hemostasis ที่ thrombin เป็น positive feedback loop ขยายสัญญาณฝั่ง intrinsic pathway และเปลี่ยน fibrinogen เป็น fibrin ที่เชื่อมขวางด้วย Factor XIII<sub>a</sub> ก่อนถูกย่อยในภายหลังโดย plasmin จากการกระตุ้นของ tPA",
+        "หากนำส่วน serum ที่ได้จากการปั่นแยกเลือดมาเติม Ca<sup>2+</sup> และ Tissue factor (TF) จะสร้างตาข่าย stable fibrin ได้อย่างรวดเร็วเพราะ serum ยังคงมี fibrinogen และ clotting factors ครบถ้วน"
+      ],
+      "solution": "<ul>\n          <li><strong>ตัวเลือก 4 ถูกต้อง:</strong> สรุปครบทั้ง Primary hemostasis (vWF เชื่อม collagen กับ GP Ib -> หลั่ง TXA<sub>2</sub>/ADP/Ca<sup>2+</sup> -> aggregation ผ่าน fibrinogen), Secondary hemostasis (thrombin เป็น positive feedback loop ขยาย intrinsic pathway -> สร้าง fibrin ที่เชื่อมขวางด้วย Factor XIII<sub>a</sub>) และ Fibrinolysis (tPA -> plasmin ย่อย fibrin เป็น FDP)</li>\n          <li><strong>ตัวเลือกอื่นผิด:</strong> (1) vWF ใช้ใน platelet adhesion; (2) เกล็ดเลือดและ RBC มาจากสาย <strong>myeloid progenitor</strong>; (3) thrombin เป็น <strong>positive feedback loop</strong>; (5) <strong>serum</strong> ไม่มี fibrinogen และ clotting factors แล้ว</li>\n        </ul>"
+    }
+  ],
+  "part2": []
+};
+    /* EXAM_DATA_END */
 
-    const DIAGRAMS = {
-      q2: `<svg viewBox="0 0 420 130" width="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fish heart inside rigid pericardial cavity">
-        <rect x="48" y="24" width="318" height="92" fill="#f8fafc" stroke="#111827" stroke-width="1.6"/>
-        <text x="207" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a5f">Rigid pericardial cavity</text>
-        <text x="22" y="66" text-anchor="middle" font-size="9.5" fill="#4b5563">Central</text>
-        <text x="22" y="77" text-anchor="middle" font-size="9.5" fill="#4b5563">veins</text>
-        <line x1="26" y1="50" x2="58" y2="62" stroke="#1e3a5f" stroke-width="1.3"/>
-        <line x1="26" y1="90" x2="58" y2="78" stroke="#1e3a5f" stroke-width="1.3"/>
-        <polygon points="58,62 51,57 50,63" fill="#1e3a5f"/>
-        <polygon points="58,78 50,77 51,83" fill="#1e3a5f"/>
+    const isEn = EXAM_DATA.lang === "en";
+    if (isEn) document.body.classList.add("lang-en");
 
-        <line x1="58" y1="63" x2="72" y2="63" stroke="#1e3a5f" stroke-width="1.3"/>
-        <line x1="58" y1="77" x2="72" y2="77" stroke="#1e3a5f" stroke-width="1.3"/>
-        <ellipse cx="98" cy="70" rx="28" ry="22" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.4"/>
-        <text x="98" y="68" text-anchor="middle" font-size="9.5" fill="#111827">Sinus</text>
-        <text x="98" y="79" text-anchor="middle" font-size="9.5" fill="#111827">venosus</text>
-
-        <line x1="125" y1="64" x2="148" y2="64" stroke="#1e3a5f" stroke-width="1.3"/>
-        <line x1="125" y1="76" x2="148" y2="76" stroke="#1e3a5f" stroke-width="1.3"/>
-
-        <ellipse cx="178" cy="70" rx="38" ry="34" fill="#ffedd5" fill-opacity="0.6" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="4,3"/>
-        <ellipse cx="178" cy="70" rx="30" ry="23" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.4"/>
-        <text x="178" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">Atrium</text>
-        <line x1="178" y1="47" x2="178" y2="33" stroke="#c2410c" stroke-width="1.3"/>
-        <polygon points="178,31 174,38 182,38" fill="#c2410c"/>
-        <line x1="178" y1="93" x2="178" y2="107" stroke="#c2410c" stroke-width="1.3"/>
-        <polygon points="178,109 174,102 182,102" fill="#c2410c"/>
-
-        <line x1="208" y1="64" x2="230" y2="64" stroke="#1e3a5f" stroke-width="1.3"/>
-        <line x1="208" y1="76" x2="230" y2="76" stroke="#1e3a5f" stroke-width="1.3"/>
-
-        <ellipse cx="264" cy="70" rx="34" ry="30" fill="#e0e7ff" fill-opacity="0.6" stroke="#1e3a5f" stroke-width="1.4"/>
-        <ellipse cx="264" cy="70" rx="25" ry="18" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.4" stroke-dasharray="4,3"/>
-        <text x="264" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">Ventricle</text>
-        <line x1="264" y1="36" x2="264" y2="51" stroke="#1e3a5f" stroke-width="1.3"/>
-        <polygon points="264,53 260,46 268,46" fill="#1e3a5f"/>
-        <line x1="264" y1="104" x2="264" y2="89" stroke="#1e3a5f" stroke-width="1.3"/>
-        <polygon points="264,87 260,94 268,94" fill="#1e3a5f"/>
-
-        <line x1="298" y1="65" x2="310" y2="65" stroke="#1e3a5f" stroke-width="1.3"/>
-        <line x1="298" y1="75" x2="310" y2="75" stroke="#1e3a5f" stroke-width="1.3"/>
-        <ellipse cx="332" cy="70" rx="23" ry="15" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.4"/>
-        <text x="332" y="68" text-anchor="middle" font-size="9" fill="#111827">Outflow</text>
-        <text x="332" y="78" text-anchor="middle" font-size="9" fill="#111827">tract</text>
-
-        <line x1="355" y1="70" x2="386" y2="70" stroke="#1e3a5f" stroke-width="1.4"/>
-        <polygon points="389,70 382,66 382,74" fill="#1e3a5f"/>
-        <text x="404" y="67" text-anchor="middle" font-size="9.5" fill="#4b5563">Ventral</text>
-        <text x="404" y="78" text-anchor="middle" font-size="9.5" fill="#4b5563">aorta</text>
-      </svg>`,
-
-      q3: `<svg viewBox="0 0 360 220" width="360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crocodilian heart and Foramen of Panizza">
-        <path d="M108,112 C95,155 122,195 178,202 L178,112 Z" fill="#e0e7ff" stroke="#1e3a5f" stroke-width="1.5"/>
-        <rect x="104" y="74" width="64" height="38" fill="#eef2ff" stroke="#1e3a5f" stroke-width="1.4"/>
-        <path d="M248,112 C261,155 234,195 178,202 L178,112 Z" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
-        <rect x="188" y="74" width="64" height="38" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
-        <line x1="178" y1="112" x2="178" y2="202" stroke="#111827" stroke-width="2.4"/>
-
-        <text x="126" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a5f">RA</text>
-        <text x="230" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">LA</text>
-        <text x="142" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a5f">RV</text>
-        <text x="214" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">LV</text>
-
-        <path d="M144,126 L144,48 L108,32" fill="none" stroke="#1e3a5f" stroke-width="9" stroke-linecap="round"/>
-        <path d="M144,126 L144,48 L108,32" fill="none" stroke="#e0e7ff" stroke-width="6" stroke-linecap="round"/>
-
-        <path d="M166,124 L166,42 C166,22 214,20 248,32" fill="none" stroke="#1e3a5f" stroke-width="9" stroke-linecap="round"/>
-        <path d="M166,124 L166,42 C166,22 214,20 248,32" fill="none" stroke="#e0e7ff" stroke-width="6" stroke-linecap="round"/>
-
-        <path d="M196,124 L196,46 C196,18 142,16 120,13" fill="none" stroke="#c2410c" stroke-width="9" stroke-linecap="round"/>
-        <path d="M196,124 L196,46 C196,18 142,16 120,13" fill="none" stroke="#ffedd5" stroke-width="6" stroke-linecap="round"/>
-
-        <line x1="168" y1="60" x2="194" y2="60" stroke="#111827" stroke-width="6.5"/>
-        <line x1="168" y1="60" x2="194" y2="60" stroke="#ffffff" stroke-width="3.6"/>
-
-        <polyline points="159,108 166,99 173,108" fill="none" stroke="#111827" stroke-width="1.9"/>
-
-        <text x="114" y="16" text-anchor="end" font-size="10.5" font-weight="700" fill="#c2410c">Right aorta (from LV)</text>
-        <text x="102" y="34" text-anchor="end" font-size="10.5" fill="#1e3a5f">Pulmonary</text>
-        <text x="102" y="45" text-anchor="end" font-size="10.5" fill="#1e3a5f">artery</text>
-        <text x="256" y="31" text-anchor="start" font-size="10.5" fill="#1e3a5f">Left aorta</text>
-        <text x="256" y="42" text-anchor="start" font-size="10.5" fill="#1e3a5f">(from RV)</text>
-
-        <text x="72" y="132" text-anchor="end" font-size="13" font-weight="700" fill="#111827">X</text>
-        <line x1="76" y1="127" x2="156" y2="106" stroke="#111827" stroke-width="1.2"/>
-        <polygon points="159,105 151,103 153,110" fill="#111827"/>
-
-        <text x="276" y="64" text-anchor="start" font-size="13" font-weight="700" fill="#111827">Y</text>
-        <line x1="272" y1="60" x2="201" y2="60" stroke="#111827" stroke-width="1.2"/>
-        <polygon points="198,60 205,56 205,64" fill="#111827"/>
-      </svg>`,
-
-      q4: `<svg viewBox="0 0 420 140" width="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SA node vs cardiac contractile cell action potentials">
-        <g transform="translate(34,20)">
-          <text x="82" y="-6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a5f">I: SA node</text>
-          <line x1="0" y1="100" x2="165" y2="100" stroke="#111827" stroke-width="1.2"/>
-          <line x1="0" y1="100" x2="0" y2="4" stroke="#111827" stroke-width="1.2"/>
-          <text x="-6" y="14" text-anchor="end" font-size="9" fill="#4b5563">mV</text>
-          <text x="-5" y="25" text-anchor="end" font-size="9" fill="#4b5563">+20</text>
-          <text x="-5" y="64" text-anchor="end" font-size="9" fill="#4b5563">-40</text>
-          <text x="-5" y="86" text-anchor="end" font-size="9" fill="#4b5563">-60</text>
-          <text x="163" y="113" text-anchor="end" font-size="9" fill="#4b5563">Time</text>
-          <line x1="0" y1="61" x2="160" y2="61" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
-          <line x1="5" y1="84" x2="45" y2="61" stroke="#c2410c" stroke-width="2"/>
-          <path d="M45,61 C51,38 53,20 59,20" fill="none" stroke="#1e3a5f" stroke-width="2"/>
-          <path d="M59,20 C66,20 71,82 82,84" fill="none" stroke="#0f766e" stroke-width="2"/>
-          <line x1="82" y1="84" x2="122" y2="61" stroke="#c2410c" stroke-width="2"/>
-          <path d="M122,61 C128,38 130,20 136,20" fill="none" stroke="#1e3a5f" stroke-width="2"/>
-          <path d="M136,20 C143,20 148,82 159,84" fill="none" stroke="#0f766e" stroke-width="2"/>
-          <text x="114" y="95" text-anchor="middle" font-size="9" fill="#c2410c">Prepotential</text>
-          <line x1="108" y1="86" x2="101" y2="75" stroke="#c2410c" stroke-width="1"/>
-        </g>
-
-        <g transform="translate(242,20)">
-          <text x="82" y="-6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a5f">II: Contractile cell</text>
-          <line x1="0" y1="100" x2="165" y2="100" stroke="#111827" stroke-width="1.2"/>
-          <line x1="0" y1="100" x2="0" y2="4" stroke="#111827" stroke-width="1.2"/>
-          <text x="-6" y="14" text-anchor="end" font-size="9" fill="#4b5563">mV</text>
-          <text x="-5" y="21" text-anchor="end" font-size="9" fill="#4b5563">+30</text>
-          <text x="-5" y="40" text-anchor="end" font-size="9" fill="#4b5563">0</text>
-          <text x="-5" y="88" text-anchor="end" font-size="9" fill="#4b5563">-90</text>
-          <text x="163" y="113" text-anchor="end" font-size="9" fill="#4b5563">Time</text>
-          <line x1="3" y1="86" x2="26" y2="86" stroke="#111827" stroke-width="1.8"/>
-          <line x1="26" y1="86" x2="34" y2="17" stroke="#c2410c" stroke-width="2"/>
-          <line x1="34" y1="17" x2="40" y2="28" stroke="#1e3a5f" stroke-width="2"/>
-          <path d="M40,28 C64,30 86,34 98,42" fill="none" stroke="#4338ca" stroke-width="2.2"/>
-          <path d="M98,42 C112,56 120,82 130,86" fill="none" stroke="#0f766e" stroke-width="2"/>
-          <line x1="130" y1="86" x2="160" y2="86" stroke="#111827" stroke-width="1.8"/>
-          <text x="23" y="54" text-anchor="end" font-size="10" font-weight="700" fill="#c2410c">0</text>
-          <text x="41" y="21" text-anchor="start" font-size="10" font-weight="700" fill="#1e3a5f">1</text>
-          <text x="72" y="26" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">2 (Plateau)</text>
-          <text x="118" y="62" text-anchor="start" font-size="10" font-weight="700" fill="#0f766e">3</text>
-          <text x="146" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#111827">4</text>
-          <line x1="30" y1="95" x2="122" y2="95" stroke="#4b5563" stroke-width="1"/>
-          <text x="76" y="93" text-anchor="middle" font-size="8.5" fill="#4b5563">Refractory</text>
-        </g>
-      </svg>`,
-
-      q5: `<svg viewBox="0 0 400 120" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normal human ECG waveform">
-        <line x1="10" y1="74" x2="390" y2="74" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4,3"/>
-        <text x="386" y="68" text-anchor="end" font-size="9.5" fill="#4b5563">Isoelectric line</text>
-        <path d="M16,74 L52,74 C62,53 78,53 88,74 L132,74 L140,86 L152,18 L164,92 L171,74 L234,74 C254,46 280,46 300,74 L384,74" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
-        <text x="70" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">P</text>
-        <text x="137" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">Q</text>
-        <text x="152" y="13" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">R</text>
-        <text x="166" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">S</text>
-        <text x="267" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">T</text>
-        <polyline points="88,100 88,106 132,106 132,100" fill="none" stroke="#1e3a5f" stroke-width="1.1"/>
-        <text x="110" y="117" text-anchor="middle" font-size="9.5" fill="#1e3a5f">PR seg.</text>
-        <polyline points="175,100 175,106 234,106 234,100" fill="none" stroke="#0f766e" stroke-width="1.1"/>
-        <text x="204" y="117" text-anchor="middle" font-size="9.5" fill="#0f766e">ST segment</text>
-      </svg>`,
-
-      q7: `<svg viewBox="0 0 400 175" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vascular tree cross-sectional area, velocity, and pressure profiles">
-        <rect x="184" y="8" width="54" height="145" fill="#e0e7ff" fill-opacity="0.65"/>
-
-        <line x1="34" y1="50" x2="386" y2="50" stroke="#cbd5e1" stroke-width="1"/>
-        <line x1="34" y1="8" x2="34" y2="50" stroke="#111827" stroke-width="1.1"/>
-        <text x="24" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">X</text>
-        <path d="M36,48 L138,48 C164,47 188,12 211,12 C234,12 258,47 284,48 L382,48" fill="none" stroke="#1e3a5f" stroke-width="2"/>
-
-        <line x1="34" y1="100" x2="386" y2="100" stroke="#cbd5e1" stroke-width="1"/>
-        <line x1="34" y1="58" x2="34" y2="100" stroke="#111827" stroke-width="1.1"/>
-        <text x="24" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Y</text>
-        <path d="M36,64 C88,64 118,66 142,72 C164,80 178,96 202,97 L224,97 C254,96 278,79 320,77 L382,77" fill="none" stroke="#0f766e" stroke-width="2"/>
-
-        <line x1="34" y1="152" x2="386" y2="152" stroke="#111827" stroke-width="1.1"/>
-        <line x1="34" y1="108" x2="34" y2="152" stroke="#111827" stroke-width="1.1"/>
-        <text x="24" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">Z</text>
-        <path d="M36,114 L45,127 L54,113 L63,126 L72,114 L81,127 L90,115 L99,127 L108,116 L117,128 L126,120 L135,130 C155,138 172,143 190,145 C225,148 286,150 382,151" fill="none" stroke="#c2410c" stroke-width="1.9"/>
-
-        <text x="56" y="166" text-anchor="middle" font-size="9.5" fill="#4b5563">Aorta</text>
-        <text x="106" y="166" text-anchor="middle" font-size="9.5" fill="#4b5563">Arteries</text>
-        <text x="156" y="166" text-anchor="middle" font-size="9.5" fill="#4b5563">Arterioles</text>
-        <text x="211" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a5f">Capillaries</text>
-        <text x="266" y="166" text-anchor="middle" font-size="9.5" fill="#4b5563">Venules</text>
-        <text x="316" y="166" text-anchor="middle" font-size="9.5" fill="#4b5563">Veins</text>
-        <text x="366" y="166" text-anchor="middle" font-size="9.5" fill="#4b5563">V. cavae</text>
-      </svg>`,
-
-      q8: `<svg viewBox="0 0 380 142" width="380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pressure-flow relationship laminar vs turbulent">
-        <rect x="46" y="14" width="154" height="104" fill="#e0e7ff" fill-opacity="0.4"/>
-        <rect x="200" y="14" width="160" height="104" fill="#ffedd5" fill-opacity="0.45"/>
-        <line x1="46" y1="118" x2="366" y2="118" stroke="#111827" stroke-width="1.3"/>
-        <line x1="46" y1="118" x2="46" y2="10" stroke="#111827" stroke-width="1.3"/>
-        <text x="364" y="135" text-anchor="end" font-size="11" fill="#111827">Driving pressure</text>
-        <text x="40" y="24" text-anchor="end" font-size="11" fill="#111827">Blood</text>
-        <text x="40" y="36" text-anchor="end" font-size="11" fill="#111827">flow</text>
-
-        <line x1="200" y1="14" x2="200" y2="118" stroke="#4b5563" stroke-width="1.1" stroke-dasharray="4,3"/>
-        <line x1="46" y1="118" x2="200" y2="54" stroke="#1e3a5f" stroke-width="2.4"/>
-        <path d="M200,54 C252,33 308,26 354,23" fill="none" stroke="#c2410c" stroke-width="2.4"/>
-        <circle cx="200" cy="54" r="3.6" fill="#111827"/>
-        <text x="193" y="48" text-anchor="end" font-size="12" font-weight="700" fill="#111827">P</text>
-        <text x="123" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">ช่วง A</text>
-        <text x="280" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">ช่วง B</text>
-      </svg>`,
-
-      q9: `<svg viewBox="0 0 380 138" width="380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Capillary Starling fluid exchange profile">
-        <line x1="52" y1="114" x2="364" y2="114" stroke="#111827" stroke-width="1.3"/>
-        <line x1="52" y1="114" x2="52" y2="12" stroke="#111827" stroke-width="1.3"/>
-        <text x="46" y="22" text-anchor="end" font-size="11" fill="#111827">Pressure</text>
-        <text x="98" y="130" text-anchor="middle" font-size="10.5" fill="#4b5563">Arterial end</text>
-        <text x="314" y="130" text-anchor="middle" font-size="10.5" fill="#4b5563">Venous end</text>
-
-        <line x1="68" y1="62" x2="348" y2="62" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="5,3"/>
-        <text x="346" y="55" text-anchor="end" font-size="10.5" font-weight="700" fill="#1e3a5f">Colloid osmotic pressure</text>
-
-        <line x1="68" y1="22" x2="348" y2="91" stroke="#c2410c" stroke-width="2.2"/>
-        <text x="122" y="29" text-anchor="start" font-size="10.5" font-weight="700" fill="#c2410c">Hydrostatic pressure</text>
-
-        <line x1="230" y1="62" x2="230" y2="114" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="3,3"/>
-        <circle cx="230" cy="62" r="3.6" fill="#111827"/>
-        <text x="223" y="75" text-anchor="end" font-size="12" font-weight="700" fill="#111827">M</text>
-
-        <line x1="112" y1="60" x2="112" y2="36" stroke="#c2410c" stroke-width="1.3"/>
-        <polygon points="112,33 108,40 116,40" fill="#c2410c"/>
-        <line x1="162" y1="60" x2="162" y2="47" stroke="#c2410c" stroke-width="1.3"/>
-        <polygon points="162,44 158,51 166,51" fill="#c2410c"/>
-
-        <line x1="286" y1="64" x2="286" y2="74" stroke="#1e3a5f" stroke-width="1.3"/>
-        <polygon points="286,77 282,70 290,70" fill="#1e3a5f"/>
-        <line x1="326" y1="64" x2="326" y2="83" stroke="#1e3a5f" stroke-width="1.3"/>
-        <polygon points="326,86 322,79 330,79" fill="#1e3a5f"/>
-
-        <text x="140" y="103" text-anchor="middle" font-size="10" fill="#4b5563">Filtration</text>
-        <text x="304" y="103" text-anchor="middle" font-size="10" fill="#4b5563">Reabsorption</text>
-      </svg>`
+    const UI = isEn ? {
+      back: "&larr; Archive",
+      examPdf: "Exam PDF",
+      solPdf: "Solutions PDF",
+      check: "Check Answers",
+      reset: "Reset",
+      showAllSol: "Show all solutions",
+      hideAllSol: "Hide all solutions",
+      hideResults: "Hide results",
+      showSol: "View solution",
+      hideSol: "Hide solution",
+      confirmReset: "Clear all saved answers?",
+      ptsUnit: "pts",
+      answered: "Answered",
+      scoreLabel: "Total Score",
+      correctLabel: "Correct",
+      partialLabel: "Partial",
+      wrongLabel: "Incorrect",
+      unansweredLabel: "Unanswered",
+      keyPrefix: "Key"
+    } : {
+      back: "&larr; คลังข้อสอบ",
+      examPdf: "ข้อสอบ PDF",
+      solPdf: "เฉลย PDF",
+      check: "ตรวจคำตอบ",
+      reset: "ล้างคำตอบ",
+      showAllSol: "แสดงเฉลยละเอียดทุกข้อ",
+      hideAllSol: "ซ่อนเฉลยละเอียดทุกข้อ",
+      hideResults: "ซ่อนผลตรวจ",
+      showSol: "ดูคำอธิบายเฉลย",
+      hideSol: "ซ่อนคำอธิบายเฉลย",
+      confirmReset: "ต้องการล้างคำตอบทั้งหมดหรือไม่?",
+      ptsUnit: "คะแนน",
+      answered: "ตอบแล้ว",
+      scoreLabel: "คะแนนรวม",
+      correctLabel: "ถูกต้อง",
+      partialLabel: "ได้บางส่วน",
+      wrongLabel: "ผิด",
+      unansweredLabel: "ไม่ได้ตอบ",
+      keyPrefix: "เฉลย"
     };
 
-    const QUESTIONS = [
-      {
-        num: 1,
-        answer: 3,
-        stem: "นักสรีรวิทยาเปรียบเทียบระบบหมุนเวียนเลือดของสัตว์ไม่มีกระดูกสันหลัง 4 ชนิด ได้แก่ ตั๊กแตน (insect), กุ้งทะเล (crustacean), ไส้เดือนดิน (earthworm) และหมึกกล้วย (cephalopod) พิจารณาข้อความต่อไปนี้",
-        statements: [
-          "(ก) หากทำลายปมประสาทหัวใจ (cardiac ganglion) ซึ่งประกอบด้วยกลุ่มเซลล์ประสาทขนาดเล็ก (SCs) และขนาดใหญ่ (LCs) บนด้าน dorsal ของหัวใจกุ้งทะเล หัวใจจะไม่สามารถสร้างจังหวะการเต้นได้เองเหมือนหัวใจแบบ myogenic ของหมึกกล้วย",
-          "(ข) ในกุ้งทะเล hemolymph ที่ฟอกแก๊สจากเหงือกแล้วจะไหลรวมที่ pericardial sinus ก่อนเข้าสู่หัวใจผ่านทาง ostium ส่วนในตั๊กแตนระบบหมุนเวียนเลือดแบบเปิดไม่ได้ทำหน้าที่หลักในการลำเลียงแก๊ส O<sub>2</sub> ไปยังเซลล์",
-          "(ค) หมึกกล้วยมีระบบหมุนเวียนเลือดแบบปิดโดยมี branchial heart 2 ดวงทำหน้าที่รับเลือดที่มี O<sub>2</sub> สูงจากเหงือกแล้วส่งไปยัง systemic heart ซึ่งมี 2 auricles และ 1 ventricle",
-          "(ง) ในไส้เดือนดิน เลือดไหลอยู่ภายในหลอดเลือดตลอดเวลา โดยมี lateral hearts สูบฉีดเลือดจาก dorsal vessel ลงสู่ ventral vessel และแลกเปลี่ยนแก๊สผ่านผิวหนัง"
-        ],
-        promptEnd: "ข้อใดสรุปถูกต้องทั้งหมด",
-        choices: [
-          "(ก) และ (ข) เท่านั้น",
-          "(ข) และ (ง) เท่านั้น",
-          "(ก), (ข) และ (ง) เท่านั้น",
-          "(ก), (ค) และ (ง) เท่านั้น",
-          "(ก), (ข), (ค) และ (ง)"
-        ],
-        solution: `<ul>
-          <li><strong>(ก) ถูกต้อง:</strong> กุ้งทะเล (Arthropoda) มีหัวใจแบบ neurogenic heart ต้องอาศัย cardiac ganglion ทางด้าน dorsal (4 SCs ส่งสัญญาณสู่ 5 LCs) เพื่อกระตุ้นกล้ามเนื้อหัวใจ ต่างจากหมึกกล้วยที่เป็น myogenic heart</li>
-          <li><strong>(ข) ถูกต้อง:</strong> ในกุ้ง hemolymph จากเหงือกไหลรวมที่ pericardial sinus ก่อนเข้าหัวใจทาง ostium ส่วนในแมลงการลำเลียง O<sub>2</sub> เป็นหน้าที่ของระบบท่อลม (tracheal system) โดยตรง</li>
-          <li><strong>(ค) ผิด:</strong> ในหมึกกล้วย branchial heart 2 ดวงรับเลือดที่มี O<sub>2</sub> ต่ำจากร่างกายแล้วสูบฉีดส่ง<strong>เข้าสู่เหงือก</strong> จากนั้นเลือดที่มี O<sub>2</sub> สูงจากเหงือกจึงเข้าสู่ 2 auricles และ 1 ventricle ของ systemic heart</li>
-          <li><strong>(ง) ถูกต้อง:</strong> ไส้เดือนดินเป็นระบบปิด มี lateral hearts สูบฉีดเลือดจาก dorsal vessel ลงสู่ ventral vessel และแลกเปลี่ยนแก๊สผ่านผิวหนัง</li>
-        </ul>`
-      },
-      {
-        num: 2,
-        answer: 1,
-        stem: "แผนภาพแสดงหัวใจปลาภายในถุงหุ้มหัวใจที่มีผนังแข็งเกร็ง (rigid pericardium) ขณะห้อง ventricle หดตัว (ลูกศรทึบ) ทำให้ผนัง atrium ขยายออก (เส้นประ)",
-        diagram: "q2",
-        promptEnd: "หากเจาะเปิดผนัง rigid pericardium ให้สัมผัสความดันภายนอกโดยไม่ทำอันตรายกล้ามเนื้อหัวใจ ข้อใดอธิบายผลที่เกิดขึ้นและโครงสร้าง outflow tract ของปลาได้ถูกต้องที่สุด",
-        choices: [
-          "ไม่สามารถสร้างความดันติดลบ (negative pressure) ใน pericardial cavity ขณะ ventricle หดตัวได้ แรงดูดเลือดความดันต่ำเข้าสู่ atrium จึงลดลงมาก ทั้งนี้ใน Actinopterygii ห้องส่งออกคือ bulbus arteriosus ส่วน Chondrichthyes คือ conus arteriosus",
-          "ความดันเลือดหลังผ่าน gill capillaries จะสูงขึ้นทันทีเพราะไม่ถูกบีบอัดโดยถุงหุ้มหัวใจ และใน Chondrichthyes จะมี bulbus arteriosus ที่ยืดหยุ่นเพื่อคงความดัน",
-          "ไม่กระทบต่อการเติมเลือดเข้าสู่ atrium เพราะเลือดหลังผ่าน gill และ systemic capillaries ยังมีความดันสูงพอที่จะดันเข้า sinus venosus ได้เอง และ Actinopterygii มี conus arteriosus",
-          "ความดันใน pericardial cavity จะติดลบมากขึ้นจนเลือดจาก ventral aorta ไหลย้อนเข้าสู่ ventricle และปลาทั้งสองกลุ่มมีเฉพาะ conus arteriosus เหมือนกัน",
-          "ขัดขวางการบีบตัวของ ventricle เท่านั้นแต่ช่วยให้ atrium รับเลือดได้มากขึ้น และในปลาทุกกลุ่มเลือดที่มี O<sub>2</sub> สูงจะไหลเข้าสู่หัวใจเป็นอันดับแรก"
-        ],
-        solution: `<ul>
-          <li><strong>กลไก rigid pericardium:</strong> ปลาเป็นระบบ single circulation เลือดผ่าน gill capillaries และ systemic capillaries ต่อเนื่องกันทำให้เลือดดำที่กลับเข้าหัวใจมีความดันต่ำมาก ถุงหุ้มหัวใจที่แข็งคงปริมาตร pericardial cavity ไว้ เมื่อ ventricle หดตัวจึงเกิดความดันติดลบ (negative pressure) ดูดผนัง atrium ให้ขยายและดึงเลือดเข้าหัวใจ การเจาะเปิดถุงหุ้มหัวใจจะทำลายแรงดูดนี้</li>
-          <li><strong>Outflow tract:</strong> ปลากระดูกแข็ง (Actinopterygii) มี <strong>bulbus arteriosus</strong> ส่วนปลากระดูกอ่อน (Chondrichthyes) มี <strong>conus arteriosus</strong></li>
-        </ul>`
-      },
-      {
-        num: 3,
-        answer: 5,
-        stem: "แผนภาพแสดงโครงสร้างหัวใจและหลอดเลือดหลักของจระเข้ (crocodilian) โดยมีลิ้น <strong>X</strong> อยู่ที่โคน left aorta และช่องเชื่อม <strong>Y</strong> ระหว่าง left aorta กับ right aorta",
-        diagram: "q3",
-        promptEnd: "ข้อใดอธิบายการทำงานของโครงสร้าง <strong>X</strong> และ <strong>Y</strong> ขณะจระเข้หายใจบนบกเทียบกับขณะดำน้ำ รวมถึงเปรียบเทียบกับสัตว์เลื้อยคลานกลุ่มอื่นและสัตว์สะเทินน้ำสะเทินบกได้ถูกต้อง",
-        choices: [
-          "ขณะหายใจบนบก ความดันใน RV สูงกว่าใน left aorta ทำให้ลิ้น X เปิดออก และเลือดที่มี O<sub>2</sub> ต่ำไหลผ่านช่อง Y เข้าสู่ right aorta",
-          "ขณะดำน้ำ (diving) ลิ้น X ปิดสนิทเพื่อให้เลือดทั้งหมดจาก RV ไปยังปอด ส่วนเลือดที่มี O<sub>2</sub> สูงจาก LV ไหลผ่านช่อง Y เข้าสู่ left aorta",
-          "หัวใจจระเข้มีผนังกั้น ventricle ไม่สมบูรณ์เช่นเดียวกับงูและเต่า จึงต้องใช้ช่อง Y แยกเลือดระหว่าง cavum arteriosum กับ cavum pulmonale",
-          "ในกบ การแยกเลือดใน truncus arteriosus อาศัยช่อง Y ส่วนในงูและกิ้งก่า เลือดที่มี O<sub>2</sub> สูงจาก LA จะเข้าสู่ cavum pulmonale ก่อนออกทาง aorta",
-          "ขณะหายใจบนบก ลิ้น X จะปิดเพราะความดันใน aorta สูงกว่าใน RV ทำให้ left aorta รับเลือดที่มี O<sub>2</sub> สูงจาก right aorta ผ่านช่อง Y (Foramen of Panizza) แต่ขณะดำน้ำ ความดันใน RV สูงขึ้นจนดันลิ้น X เปิดให้เลือด O<sub>2</sub> ต่ำบางส่วนลัดเข้าสู่ left aorta ซึ่งต่างจาก non-crocodiles ที่แยกเลือดใน ventricle เดียวผ่าน cavum arteriosum, cavum venosum และ cavum pulmonale"
-        ],
-        solution: `<ul>
-          <li><strong>ขณะหายใจบนบก:</strong> ความดันใน aorta สูงกว่า RV ทำให้ลิ้น left aortic semilunar valve (X) ปิด เลือด O<sub>2</sub> สูงจาก right aorta จึงไหลผ่าน Foramen of Panizza (Y) เข้าสู่ left aorta</li>
-          <li><strong>ขณะดำน้ำ (diving):</strong> ความดันใน RV เพิ่มสูงขึ้นจนดันลิ้น X เปิด ทำให้เลือด O<sub>2</sub> ต่ำบางส่วนลัดเข้าสู่ left aorta (right-to-left shunt)</li>
-          <li><strong>กลุ่มอื่น:</strong> สัตว์เลื้อยคลานกลุ่ม non-crocodiles (งู กิ้งก่า เต่า) แยกทิศทางเลือดใน ventricle เดียวผ่าน cavum arteriosum, cavum venosum และ cavum pulmonale ส่วนกบใช้ spiral valve ภายใน conus arteriosus</li>
-        </ul>`
-      },
-      {
-        num: 4,
-        answer: 2,
-        stem: "กราฟเปรียบเทียบศักย์ไฟฟ้าเยื่อหุ้มเซลล์ของ SA node (กราฟ I) และเซลล์กล้ามเนื้อหัวใจที่ทำหน้าที่หดตัว (กราฟ II)",
-        diagram: "q4",
-        promptEnd: "หากให้สารยับยั้ง L-type voltage-gated Ca<sup>2+</sup> channel แบบจำเพาะ ข้อใดทำนายผลต่อกราฟทั้งสองและกลไกการหดตัวได้ถูกต้องที่สุด",
-        choices: [
-          "กราฟ I ไม่เปลี่ยนแปลงเพราะ SA node ใช้เฉพาะ Na<sup>+</sup> channel ในการเกิด depolarization ส่วนระยะ Phase 0 ของกราฟ II จะหายไปทั้งหมด",
-          "ระยะ depolarization อย่างรวดเร็วในกราฟ I ลดช้าลง ส่วนในกราฟ II ระยะ Phase 2 (plateau) จะสั้นลง ทำให้ระยะดื้อ (refractory period) สั้นลง และแรงบีบตัวลดลงเพราะกระบวนการ Calcium-Induced Calcium Release (CICR) จาก SR ลดลง",
-          "ระยะ repolarization ของทั้งสองกราฟยาวนานขึ้นเพราะ K<sup>+</sup> ไหลออกไม่ได้ จนกล้ามเนื้อหัวใจเกิดการหดตัวค้างต่อเนื่อง (tetanus) ทันที",
-          "กราฟ I จะเกิดระยะพัก (resting state) คงที่ ส่วนระยะ Phase 2 ในกราฟ II จะยาวขึ้น ทำให้แรงบีบตัวเพิ่มขึ้นจากการสะสม Ca<sup>2+</sup> นอกเซลล์",
-          "กราฟ II สูญเสียระยะ Phase 4 เพราะ Na<sup>+</sup>/K<sup>+</sup>-ATPase หยุดทำงาน แต่แรงหดตัวยังปกติเพราะ SR ปล่อย Ca<sup>2+</sup> ได้เองโดยไม่อาศัย Ca<sup>2+</sup> จากภายนอก"
-        ],
-        solution: `<ul>
-          <li><strong>SA node (กราฟ I):</strong> ระยะ prepotential เกิดจากการไหลเข้าช้าของ Na<sup>+</sup> แต่ระยะ <strong>depolarization อย่างรวดเร็ว</strong> เกิดจากการเปิดของ Ca<sup>2+</sup> channel ดังนั้นการยับยั้งจะทำให้ระยะนี้ช้าลง</li>
-          <li><strong>Contractile cell (กราฟ II):</strong> Phase 0 ใช้ Na<sup>+</sup> channel (ไม่หายไป) แต่ <strong>Phase 2 (plateau)</strong> อาศัย L-type Ca<sup>2+</sup> channel ซึ่งสร้างระยะดื้อ (refractory period) และกระตุ้น <strong>CICR</strong> จาก SR เมื่อยับยั้งช่องนี้ Phase 2 และระยะดื้อจึงสั้นลง พร้อมทั้งแรงบีบตัวลดลง</li>
-        </ul>`
-      },
-      {
-        num: 5,
-        answer: 4,
-        stem: "จากคลื่นไฟฟ้าหัวใจ (ECG) ปกติของมนุษย์ดังรูป",
-        diagram: "q5",
-        promptEnd: "ข้อใดอธิบายความสัมพันธ์ระหว่างคลื่นหรือช่วงของ ECG กับกิจกรรมทางไฟฟ้าและการทำงานของลิ้นหัวใจได้ถูกต้องทั้งหมด",
-        choices: [
-          "ช่วง PR segment อยู่บนเส้น isoelectric line เพราะผนัง atrium ทั้งหมดอยู่ใน Phase 2 พร้อมกัน และลิ้น semilunar กำลังเปิดส่งเลือดออกจากหัวใจ",
-          "คลื่น QRS complex เกิดจากการ depolarization ของ ventricle โดยสัญญาณแผ่จากฝั่ง epicardium เข้าสู่ endocardium และเกิดหลังลิ้น semilunar ปิดลงแล้ว",
-          "ช่วง ST segment อยู่บนเส้น isoelectric line เพราะเซลล์กล้ามเนื้อ ventricle ทุกเซลล์กลับเข้าสู่ Phase 4 (resting state) พร้อมกัน",
-          "คลื่น T wave เป็นคลื่นบวกแม้เกิดจากการ repolarization ของ ventricle เนื่องจากฝั่ง epicardium ซึ่งเกิด depolarization หลังสุดจะเข้าสู่ Phase 3 (repolarization) ก่อนฝั่ง endocardium ทำให้เวกเตอร์ไฟฟ้ายังชี้เข้าหาขั้วบวกของ lead",
-          "ระยะคลายตัวพร้อมกันของห้องบนและห้องล่าง (atrial and ventricular diastole) เริ่มทันทีที่จุดเริ่มคลื่น QRS โดยมีทั้งลิ้น AV และลิ้น semilunar เปิดพร้อมกัน"
-        ],
-        solution: `<ul>
-          <li><strong>เหตุผลที่ตัวเลือก 4 ถูกต้อง:</strong> QRS แผ่จาก endocardium สู่ epicardium แต่ตอน repolarization (T wave) ฝั่ง <strong>epicardium</strong> เข้าสู่ Phase 3 (กลับเป็นลบ) ก่อนฝั่ง endocardium ที่ยังอยู่ใน Phase 2 (เป็นบวก) เวกเตอร์ไฟฟ้าจึงยังคงชี้เข้าหาขั้วบวกของ lead ให้คลื่นบวก</li>
-          <li><strong>ตัวเลือกอื่นผิด:</strong> (1) PR segment เป็นช่วงที่สัญญาณผ่าน AV node/Bundle of His/Purkinje fibers (มวลเซลล์น้อย) และลิ้น semilunar ยังปิด; (2) QRS แผ่จาก endocardium ไป epicardium และเกิดก่อน ventricle บีบตัว; (3) ST segment คือช่วงที่ ventricle อยู่ใน <strong>Phase 2</strong> พร้อมกัน; (5) ลิ้น AV และ semilunar ไม่เปิดพร้อมกัน</li>
-        </ul>`
-      },
-      {
-        num: 6,
-        answer: 1,
-        stem: "ผู้ป่วยรายหนึ่งประสบอุบัติเหตุเสียเลือดเฉียบพลันในปริมาณมาก (acute hemorrhage) ทำให้ปริมาตรเลือดและความดันเลือดแดงลดลงอย่างรวดเร็ว เมื่อพิจารณาจากกลไกควบคุม cardiac output ข้อใดอธิบายผลเริ่มต้นจากภาวะเสียเลือดและการตอบสนองชดเชยของร่างกายได้ถูกต้องที่สุด",
-        choices: [
-          "การไหลกลับของเลือดดำเข้าหัวใจ (venous return) ลดลงทำให้ stroke volume มีแนวโน้มลดลง ความดันเลือดที่ต่ำลงจะกระตุ้นระบบประสาท sympathetic (และการหลั่ง epinephrine) เพื่อเพิ่มทั้ง heart rate และแรงบีบตัวของกล้ามเนื้อหัวใจ ขณะที่ลดการทำงานของเส้นประสาท vagus",
-          "venous return ที่ลดลงจะกระตุ้นระบบประสาท parasympathetic ผ่านเส้นประสาท vagus เพื่อชะลอ heart rate ให้เลือดไหลเติมหัวใจมากขึ้น ส่งผลให้ cardiac output สูงขึ้นทันที",
-          "ภาวะเสียเลือดยับยั้งระบบประสาท sympathetic และลดการหลั่งฮอร์โมน thyroxine เพื่อลดแรงบีบตัวของกล้ามเนื้อหัวใจและสงวนพลังงาน",
-          "ความดันเลือดที่ต่ำลงจะยับยั้งระบบประสาท sympathetic และกระตุ้น vasodilation ทั่วร่างกายเพื่อให้เลือดไหลผ่านหลอดเลือดแดงได้สะดวกขึ้น",
-          "ภาวะเสียเลือดทำให้ stroke volume เพิ่มขึ้นโดยอัตโนมัติเพราะแรงต้านในหลอดเลือดดำลดลง ร่างกายจึงเพิ่มการทำงานของเส้นประสาท vagus เพื่อคุม heart rate"
-        ],
-        solution: `<ul>
-          <li><strong>ผลเริ่มต้น:</strong> การเสียเลือดลดปริมาตรเลือดทำให้ <strong>venous return ลดลง</strong> ส่งผลโดยตรงให้ <strong>stroke volume</strong> มีแนวโน้มลดลงและความดันเลือดตก</li>
-          <li><strong>การตอบสนองชดเชย:</strong> ความดันเลือดต่ำกระตุ้นระบบประสาท <strong>sympathetic</strong> และหลั่ง <strong>epinephrine</strong> เพื่อเพิ่มทั้ง heart rate และ contractile force ขณะที่ลดการทำงานของ parasympathetic (vagus nerve)</li>
-        </ul>`
-      },
-      {
-        num: 7,
-        answer: 3,
-        stem: "กราฟแสดงการเปลี่ยนแปลงของพารามิเตอร์ทางพลศาสตร์เลือด 3 ชนิด (X, Y และ Z) ตลอดระบบหลอดเลือดของสัตว์เลี้ยงลูกด้วยนม",
-        diagram: "q7",
-        promptEnd: "ข้อใดระบุความหมายของเส้นกราฟ X, Y, Z และอธิบายการควบคุมการไหลของเลือดขณะออกกำลังกายได้ถูกต้องที่สุด",
-        choices: [
-          "X คือความดันเลือดซึ่งสูงสุดที่ capillaries เพื่อผลักสารอาหารออกสู่เซลล์ และขณะออกกำลังกาย precapillary sphincters ที่ทางเดินอาหารจะคลายตัว",
-          "Y คือความดันเลือดซึ่งต่ำสุดที่ capillaries แล้วสูงขึ้นอีกใน venae cavae เพราะลิ้นในหลอดเลือดดำสร้างแรงดันเลือดกลับสู่ระดับเดียวกับหลอดเลือดแดง",
-          "X, Y และ Z แทนพื้นที่หน้าตัดรวม, ความเร็วการไหลของเลือด และความดันเลือด ตามลำดับ โดยความดันเลือดลดลงมากที่สุดที่ arterioles และขณะออกกำลังกาย precapillary sphincters ของทางเดินอาหารจะหดตัวทำให้เลือดไหลลัดผ่าน thoroughfare channel มากขึ้น",
-          "X, Y และ Z แทนความเร็วการไหล, พื้นที่หน้าตัดรวม และความดันเลือด ตามลำดับ โดย vasoconstriction ที่ arterioles ทำให้ความต้านทานลดลงและเลือดเข้าสู่ capillary bed มากขึ้น",
-          "Y และ Z แทนความดันเลือดและความเร็วการไหล ตามลำดับ โดยความเร็วการไหลที่ capillaries ต่ำที่สุดเพราะความดันเลือดลดลงจนเป็นศูนย์แล้ว"
-        ],
-        solution: `<ul>
-          <li><strong>X = พื้นที่หน้าตัดรวม</strong> (สูงสุดที่ capillaries), <strong>Y = ความเร็วการไหล</strong> (ต่ำสุดที่ capillaries แล้วเพิ่มขึ้นอีกใน veins/venae cavae), <strong>Z = ความดันเลือด</strong> (แกว่งใน aorta/arteries และลดลงชันที่สุดที่ arterioles)</li>
-          <li><strong>ขณะออกกำลังกาย:</strong> arterioles ที่ทางเดินอาหารหดตัว (เพิ่ม resistance ลด flow) และ <strong>precapillary sphincters</strong> หดตัวให้เลือดไหลลัดผ่าน <strong>thoroughfare channel</strong></li>
-        </ul>`
-      },
-      {
-        num: 8,
-        answer: 5,
-        stem: "กราฟแสดงความสัมพันธ์ระหว่างความดันขับเคลื่อน (driving pressure) กับปริมาตรการไหลของเลือด (blood flow) ผ่านหลอดเลือด โดยจุด <strong>P</strong> แบ่งรูปแบบการไหลออกเป็นช่วง A และช่วง B",
-        diagram: "q8",
-        promptEnd: "ข้อใดอธิบายรูปแบบการไหลของเลือดและปัจจัยที่ชักนำให้เกิดภาวะในช่วง B ได้ถูกต้องทั้งหมด",
-        choices: [
-          "ช่วง A เป็น laminar flow ที่โมเลกุลชิดผนังหลอดเลือดเคลื่อนที่เร็วที่สุด และให้เสียงชัดเจนเมื่อฟังด้วย stethoscope",
-          "ช่วง B มีความต้านทานการไหลลดลงกว่าช่วง A เพราะกระแสไหลวน (eddy current) ช่วยเร่งการไหลของเลือดเมื่อความดันขับเคลื่อนเพิ่มสูงขึ้น",
-          "ผู้ป่วยภาวะเลือดจางรุนแรง (anemia) มีความหนืดเลือดสูงขึ้น ทำให้ค่า Reynolds number (Re) ลดลงและไม่เปลี่ยนเข้าสู่ช่วง B",
-          "ขณะวัดความดันด้วย sphygmomanometer เสียงที่ได้ยินที่ systolic pressure เกิดจาก laminar flow และเสียงหายไปเมื่อต่ำกว่า diastolic pressure เพราะเปลี่ยนเป็น turbulent flow",
-          "ช่วง A เป็น laminar flow ที่มีความเร็วสูงสุดบริเวณแกนกลางหลอดเลือดและไม่มีเสียง ส่วนเมื่อเลยจุด P (critical velocity) เข้าสู่ช่วง B จะเกิด turbulent flow ที่มีความต้านทานเพิ่มขึ้นมากและมีเสียง โดยภาวะเลือดจาง (ความหนืดลดลง) หรือภาวะลิ้นหัวใจตีบและ coarctation of aorta ล้วนเพิ่มโอกาสเกิดช่วง B"
-        ],
-        solution: `<ul>
-          <li><strong>ช่วง A (Laminar flow):</strong> ความเร็วต่ำสุดที่ผนังหลอดเลือดและ<strong>สูงสุดที่แกนกลาง</strong> (Poiseuille's law), ไม่มีเสียง, ความชันคงที่</li>
-          <li><strong>ช่วง B (Turbulent flow):</strong> เกิดเมื่อเกิน critical velocity / Reynolds number สูง มีความต้านทานเพิ่มขึ้นมาก (กราฟโค้งลาดลง) และมีเสียง (เสียง Korotkoff เกิดจาก turbulent flow ระหว่าง systolic และ diastolic แล้วเงียบเมื่อกลับมาเป็น laminar)</li>
-          <li><strong>ปัจจัยส่งเสริม:</strong> ความเร็วสูงขึ้น, ความหนืดลดลง (เช่น <strong>ภาวะเลือดจาง</strong>) หรือการตีบแคบ (valve stenosis, coarctation of aorta)</li>
-        </ul>`
-      },
-      {
-        num: 9,
-        answer: 2,
-        stem: "กราฟแสดงความดันอุทกสถิตของเลือด (hydrostatic pressure) และความดันออสโมติกจากโปรตีนในเลือด (blood colloid osmotic pressure) ตลอดความยาวหลอดเลือดฝอยในภาวะปกติ โดยจุด <strong>M</strong> คือตำแหน่งที่ไม่มีการเคลื่อนที่สุทธิของของเหลว",
-        diagram: "q9",
-        promptEnd: "หากผู้ป่วยมีภาวะขาดโปรตีนในพลาสมาอย่างรุนแรงทำให้ระดับ <strong>albumin</strong> ในเลือดลดต่ำลงมาก ข้อใดทำนายการเปลี่ยนแปลงของกราฟและภาวะของร่างกายได้ถูกต้องที่สุด",
-        choices: [
-          "เส้น colloid osmotic pressure เลื่อนสูงขึ้น ทำให้จุด M เลื่อนเข้าใกล้ arterial end ส่งผลให้เกิดการดูดกลับมากขึ้นและขาดน้ำใน interstitial fluid",
-          "เส้น colloid osmotic pressure เลื่อนต่ำลง ทำให้จุด M เลื่อนเข้าใกล้ venous end (หรือหายไป) ส่งผลให้การกรองออกเพิ่มขึ้นและการดูดกลับลดลง จนของเหลวคั่งใน interstitial fluid เกินกำลังที่ระบบน้ำเหลืองจะนำกลับเข้าสู่หลอดเลือดดำบริเวณคอได้ทัน",
-          "เส้น hydrostatic pressure เลื่อนต่ำลงอย่างมากเพราะ albumin สร้างแรงดันจากการบีบตัวของหัวใจ ทำให้การกรองออกหยุดลงทันที",
-          "เส้นทั้งสองไม่เปลี่ยนแปลงเพราะความดันออสโมติกในเลือดอาศัยโปรตีน fibrinogen และ globulin เป็นหลัก ส่วน albumin ใช้เฉพาะการแข็งตัวของเลือด",
-          "เส้น colloid osmotic pressure ลดลงเฉพาะที่ arterial end แต่กลับคงเดิมที่ venous end เพราะหลอดน้ำเหลืองจะปั๊มโปรตีนเข้าสู่หลอดเลือดฝอยโดยตรง"
-        ],
-        solution: `<ul>
-          <li>โปรตีน <strong>albumin</strong> เป็นตัวหลักที่รักษา blood colloid osmotic pressure ในพลาสมา เมื่อ albumin ลดลงมาก เส้นแนวนอนจะ<strong>เลื่อนต่ำลงทั้งแนว</strong></li>
-          <li>จุดสมดุล <strong>M</strong> จึงเลื่อนไปทาง venous end (หรือหายไป) ทำให้การกรองออก (filtration) เพิ่มขึ้นและการดูดกลับ (reabsorption) ลดลง เกิดการคั่งของของเหลวใน interstitial fluid จนเกินกำลังระบบน้ำเหลืองที่จะเก็บกลับเข้าสู่หลอดเลือดดำบริเวณคอ</li>
-        </ul>`
-      },
-      {
-        num: 10,
-        answer: 4,
-        stem: "พิจารณาความผิดปกติของกระบวนการสร้างเม็ดเลือด การห้ามเลือด (hemostasis) และการสลายลิ่มเลือดในสัตว์เลี้ยงลูกด้วยนม ข้อใดวิเคราะห์กลไกได้อย่างถูกต้องที่สุด",
-        choices: [
-          "ผู้ป่วยที่ขาด von Willebrand factor (vWF) จะไม่สามารถเกิด fibrinolysis ได้ เพราะ vWF ทำหน้าที่กระตุ้น plasminogen ให้เปลี่ยนเป็น plasmin",
-          "หากเซลล์ต้นกำเนิดสาย lymphoid progenitor ในไขกระดูกถูกทำลายทั้งหมด ผู้ป่วยจะขาดทั้งเกล็ดเลือดและเม็ดเลือดแดงจนไม่สามารถสร้าง platelet plug ได้",
-          "ใน secondary hemostasis โปรตีน thrombin ทำหน้าที่เป็น negative feedback loop เพื่อยับยั้ง intrinsic pathway ทันทีที่ extrinsic pathway เริ่มทำงาน",
-          "เมื่อผนัง endothelium เสียหาย การเกิด primary hemostasis อาศัย vWF เชื่อม subendothelial collagen กับ GP Ib ของเกล็ดเลือด ตามด้วยการหลั่ง TXA<sub>2</sub>, ADP และ Ca<sup>2+</sup> เพื่อเกิด aggregation ผ่าน fibrinogen ควบคู่กับ secondary hemostasis ที่ thrombin เป็น positive feedback loop ขยายสัญญาณฝั่ง intrinsic pathway และเปลี่ยน fibrinogen เป็น fibrin ที่เชื่อมขวางด้วย Factor XIII<sub>a</sub> ก่อนถูกย่อยในภายหลังโดย plasmin จากการกระตุ้นของ tPA",
-          "หากนำส่วน serum ที่ได้จากการปั่นแยกเลือดมาเติม Ca<sup>2+</sup> และ Tissue factor (TF) จะสร้างตาข่าย stable fibrin ได้อย่างรวดเร็วเพราะ serum ยังคงมี fibrinogen และ clotting factors ครบถ้วน"
-        ],
-        solution: `<ul>
-          <li><strong>ตัวเลือก 4 ถูกต้อง:</strong> สรุปครบทั้ง Primary hemostasis (vWF เชื่อม collagen กับ GP Ib -> หลั่ง TXA<sub>2</sub>/ADP/Ca<sup>2+</sup> -> aggregation ผ่าน fibrinogen), Secondary hemostasis (thrombin เป็น positive feedback loop ขยาย intrinsic pathway -> สร้าง fibrin ที่เชื่อมขวางด้วย Factor XIII<sub>a</sub>) และ Fibrinolysis (tPA -> plasmin ย่อย fibrin เป็น FDP)</li>
-          <li><strong>ตัวเลือกอื่นผิด:</strong> (1) vWF ใช้ใน platelet adhesion; (2) เกล็ดเลือดและ RBC มาจากสาย <strong>myeloid progenitor</strong>; (3) thrombin เป็น <strong>positive feedback loop</strong>; (5) <strong>serum</strong> ไม่มี fibrinogen และ clotting factors แล้ว</li>
-        </ul>`
-      }
-    ];
+    document.title = EXAM_DATA.title;
+    document.getElementById("backLink").innerHTML = UI.back;
+    document.getElementById("examPdfLink").textContent = UI.examPdf;
+    document.getElementById("solPdfLink").textContent = UI.solPdf;
+    document.getElementById("examTitle").textContent = EXAM_DATA.title;
 
+    const metaRow = document.getElementById("metaRow");
+    [EXAM_DATA.subtitle, EXAM_DATA.summary].filter(Boolean).forEach((m) => {
+      const span = document.createElement("span");
+      span.className = "meta-pill";
+      span.textContent = m;
+      metaRow.appendChild(span);
+    });
+
+    document.getElementById("examInstructions").innerHTML = EXAM_DATA.instructionsHtml || "";
+    document.getElementById("checkBtn").textContent = UI.check;
+    document.getElementById("resetBtn").textContent = UI.reset;
+    document.getElementById("toggleAllSolBtn").textContent = UI.showAllSol;
+    document.getElementById("hideResultsBtn").textContent = UI.hideResults;
+
+    const STORAGE_KEY = EXAM_DATA.storageKey || (EXAM_DATA.slug + "_mobile_exam_v1");
     let answers = {};
     let graded = false;
     let allSolutionsOpen = false;
@@ -830,7 +1007,9 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) answers = JSON.parse(raw) || {};
-      } catch (e) {}
+      } catch (e) {
+        answers = {};
+      }
     }
 
     function saveState() {
@@ -839,137 +1018,473 @@
       } catch (e) {}
     }
 
+    function getProgressCounts() {
+      if (EXAM_DATA.mode === "mtf") {
+        let total = 0;
+        let done = 0;
+        EXAM_DATA.questions.forEach((q) => {
+          q.stmts.forEach((s) => {
+            total++;
+            if (answers[q.num + "_" + s.label]) done++;
+          });
+        });
+        return { done, total, unit: isEn ? "items" : "ข้อย่อย" };
+      }
+      let total = EXAM_DATA.questions.length;
+      let done = EXAM_DATA.questions.filter((q) => Boolean(answers[q.num] || answers["q" + q.num])).length;
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          (p.fields || []).forEach((f) => {
+            total++;
+            if (String(answers[f.id] || "").trim()) done++;
+          });
+        });
+      }
+      return { done, total, unit: isEn ? "questions" : "ข้อ" };
+    }
+
     function updateProgress() {
-      const count = Object.keys(answers).filter((k) => answers[k]).length;
-      document.getElementById("progressText").textContent = `เลือกแล้ว ${count} / ${QUESTIONS.length} ข้อ`;
+      const p = getProgressCounts();
+      document.getElementById("progressText").textContent = `${UI.answered} ${p.done} / ${p.total} ${p.unit}`;
+      const pct = p.total > 0 ? Math.round((p.done / p.total) * 100) : 0;
+      document.getElementById("progressBarFill").style.width = pct + "%";
+    }
+
+    function checkPart2Field(field, raw) {
+      const val = String(raw || "").trim();
+      if (!val) return false;
+      if (field.type === "num") {
+        const n = Number(val.replace(/,/g, ""));
+        if (!Number.isFinite(n)) return false;
+        const tol = field.tol != null ? field.tol : 1e-6;
+        return Math.abs(n - field.expected) <= tol;
+      }
+      const norm = val.toLowerCase().replace(/\s+/g, " ");
+      if (field.type === "select") {
+        return norm === String(field.expected).toLowerCase();
+      }
+      if (Array.isArray(field.accepted)) {
+        return field.accepted.some((a) => norm === String(a).toLowerCase().replace(/\s+/g, " "));
+      }
+      return false;
+    }
+
+    function renderDiagram(q) {
+      const svg = q.svg || (q.diagram && EXAM_DATA.diagrams && EXAM_DATA.diagrams[q.diagram]);
+      if (!svg) return null;
+      const wrap = document.createElement("div");
+      wrap.className = "diagram-wrap";
+      wrap.innerHTML = svg;
+      return wrap;
+    }
+
+    function getMcqAnswer(q) {
+      return answers[q.num] !== undefined ? answers[q.num] : answers["q" + q.num];
+    }
+
+    function setMcqAnswer(q, val) {
+      delete answers["q" + q.num];
+      if (val === undefined) delete answers[q.num];
+      else answers[q.num] = val;
     }
 
     function renderExam() {
       const container = document.getElementById("examContainer");
       container.innerHTML = "";
 
-      QUESTIONS.forEach((q) => {
-        const block = document.createElement("section");
-        block.className = "q-block";
-        block.id = `q-block-${q.num}`;
+      if (EXAM_DATA.mode === "mixed" && EXAM_DATA.questions.length > 0) {
+        const ph = document.createElement("div");
+        ph.className = "part-header";
+        ph.innerHTML = `<span>${EXAM_DATA.part1Title || "Part 1"}</span><span>${EXAM_DATA.part1Meta || ""}</span>`;
+        container.appendChild(ph);
+      }
+
+      EXAM_DATA.questions.forEach((q) => {
+        const card = document.createElement("section");
+        card.className = "q-card";
+        card.id = "q-block-" + q.num;
+
+        const maxPts = EXAM_DATA.mode === "mtf"
+          ? (EXAM_DATA.iboPointsByCorrect ? EXAM_DATA.iboPointsByCorrect[4] : 10)
+          : (q.pts || EXAM_DATA.pointsEach || 10);
 
         const head = document.createElement("div");
         head.className = "q-head";
-        head.innerHTML = `<span class="q-num">ข้อ ${q.num}</span><span class="q-status" id="q-status-${q.num}">10 คะแนน</span>`;
-        block.appendChild(head);
+        const numLabel = EXAM_DATA.questionPrefix === ")" ? `${q.num})` : `${isEn ? "Question" : "ข้อ"} ${q.num}`;
+        head.innerHTML = `<span class="q-num">${numLabel}</span><span class="q-status" id="q-status-${q.num}">${maxPts} ${UI.ptsUnit}</span>`;
+        card.appendChild(head);
 
         const stem = document.createElement("p");
         stem.className = "q-stem";
         stem.innerHTML = q.stem;
-        block.appendChild(stem);
+        card.appendChild(stem);
 
-        if (q.statements) {
+        if (Array.isArray(q.statements) && q.statements.length > 0) {
           const ul = document.createElement("ul");
           ul.className = "q-statements";
-          q.statements.forEach((s) => {
+          q.statements.forEach((st) => {
             const li = document.createElement("li");
-            li.innerHTML = s;
+            li.innerHTML = st;
             ul.appendChild(li);
           });
-          block.appendChild(ul);
+          card.appendChild(ul);
         }
 
-        if (q.diagram && DIAGRAMS[q.diagram]) {
-          const wrap = document.createElement("div");
-          wrap.className = "diagram-wrap";
-          wrap.innerHTML = DIAGRAMS[q.diagram];
-          block.appendChild(wrap);
-        }
+        const dWrap = renderDiagram(q);
+        if (dWrap) card.appendChild(dWrap);
 
         if (q.promptEnd) {
           const endP = document.createElement("p");
           endP.className = "q-stem";
           endP.innerHTML = q.promptEnd;
-          block.appendChild(endP);
+          card.appendChild(endP);
         }
 
-        const choicesWrap = document.createElement("div");
-        choicesWrap.className = "choices";
+        if (EXAM_DATA.mode === "mtf") {
+          const lead = document.createElement("p");
+          lead.className = "q-leadin";
+          lead.textContent = q.leadIn || EXAM_DATA.defaultLeadIn || "ข้อความต่อไปนี้ถูกหรือผิด";
+          card.appendChild(lead);
 
-        q.choices.forEach((txt, idx) => {
-          const cNum = idx + 1;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "choice-btn";
-          btn.id = `q${q.num}-c${cNum}`;
-          if (answers[q.num] === cNum) btn.classList.add("selected");
+          const mtfList = document.createElement("div");
+          mtfList.className = "mtf-list";
 
-          btn.innerHTML = `<span class="choice-badge">${cNum}</span><span>${txt}</span>`;
-          btn.addEventListener("click", () => {
-            if (answers[q.num] === cNum) delete answers[q.num];
-            else answers[q.num] = cNum;
-            saveState();
-            for (let i = 1; i <= q.choices.length; i++) {
-              document.getElementById(`q${q.num}-c${i}`).classList.toggle("selected", answers[q.num] === i);
-            }
-            updateProgress();
-            if (graded) gradeExam(false);
+          q.stmts.forEach((s) => {
+            const keyId = q.num + "_" + s.label;
+            const row = document.createElement("div");
+            row.className = "mtf-row";
+            row.id = "mtf-row-" + keyId;
+
+            const lbl = document.createElement("span");
+            lbl.className = "mtf-label";
+            lbl.textContent = s.label + ".";
+            row.appendChild(lbl);
+
+            const body = document.createElement("div");
+            body.className = "mtf-body";
+            body.innerHTML = s.html;
+            const note = document.createElement("div");
+            note.className = "mtf-key-note";
+            note.id = "mtf-note-" + keyId;
+            note.style.display = "none";
+            body.appendChild(note);
+            row.appendChild(body);
+
+            const grp = document.createElement("div");
+            grp.className = "tf-group";
+            ["T", "F"].forEach((opt) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "tf-btn" + (answers[keyId] === opt ? " selected" : "");
+              b.id = "tf-" + keyId + "-" + opt;
+              b.textContent = opt;
+              b.addEventListener("click", () => {
+                if (answers[keyId] === opt) delete answers[keyId];
+                else answers[keyId] = opt;
+                saveState();
+                ["T", "F"].forEach((o) => {
+                  document.getElementById("tf-" + keyId + "-" + o).classList.toggle("selected", answers[keyId] === o);
+                });
+                updateProgress();
+                if (graded) gradeExam(false);
+              });
+              grp.appendChild(b);
+            });
+            row.appendChild(grp);
+            mtfList.appendChild(row);
           });
-          choicesWrap.appendChild(btn);
-        });
-        block.appendChild(choicesWrap);
+          card.appendChild(mtfList);
+        } else {
+          const choicesWrap = document.createElement("div");
+          choicesWrap.className = "choices";
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => i + 1);
+          const picked = getMcqAnswer(q);
+
+          q.choices.forEach((txt, idx) => {
+            const badgeVal = labels[idx];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn" + (String(picked) === String(badgeVal) ? " selected" : "");
+            btn.id = `q${q.num}-c${idx}`;
+            btn.innerHTML = `<span class="choice-badge">${badgeVal}</span><span>${txt}</span>`;
+            btn.addEventListener("click", () => {
+              const cur = getMcqAnswer(q);
+              setMcqAnswer(q, String(cur) === String(badgeVal) ? undefined : badgeVal);
+              saveState();
+              const nextVal = getMcqAnswer(q);
+              q.choices.forEach((_, i) => {
+                document.getElementById(`q${q.num}-c${i}`).classList.toggle("selected", String(nextVal) === String(labels[i]));
+              });
+              updateProgress();
+              if (graded) gradeExam(false);
+            });
+            choicesWrap.appendChild(btn);
+          });
+          card.appendChild(choicesWrap);
+        }
 
         const solBtn = document.createElement("button");
         solBtn.type = "button";
         solBtn.className = "text-btn sol-toggle";
-        solBtn.id = `sol-toggle-${q.num}`;
-        solBtn.textContent = "ดูคำอธิบายเฉลย";
+        solBtn.id = "sol-toggle-" + q.num;
+        solBtn.textContent = UI.showSol;
         solBtn.addEventListener("click", () => {
-          const box = document.getElementById(`sol-box-${q.num}`);
+          const box = document.getElementById("sol-box-" + q.num);
           const open = box.classList.toggle("visible");
-          solBtn.textContent = open ? "ซ่อนคำอธิบายเฉลย" : "ดูคำอธิบายเฉลย";
+          solBtn.textContent = open ? UI.hideSol : UI.showSol;
         });
-        block.appendChild(solBtn);
+        card.appendChild(solBtn);
 
         const solBox = document.createElement("div");
         solBox.className = "sol-box";
-        solBox.id = `sol-box-${q.num}`;
-        solBox.innerHTML = `<div class="sol-title">เฉลยข้อ ${q.num}: คำตอบ ${q.answer}</div>${q.solution}`;
-        block.appendChild(solBox);
+        solBox.id = "sol-box-" + q.num;
+        if (EXAM_DATA.mode === "mtf") {
+          const keyStr = q.stmts.map((s) => `${s.label}:${s.key}`).join("  ");
+          const itemsHtml = q.stmts.map((s) => {
+            const cls = s.key === "T" ? "ok" : "err";
+            const tag = s.key === "T" ? (isEn ? "True" : "ถูก") : (isEn ? "False" : "ผิด");
+            return `<div class="sol-item"><span class="sol-chip ${cls}">${s.label}. ${tag}</span><div>${s.expHtml}</div></div>`;
+          }).join("");
+          solBox.innerHTML = `<div class="sol-title">${isEn ? "Answer Key" : "เฉลยข้อ"} ${q.num}: ${keyStr}</div><div class="sol-items">${itemsHtml}</div>`;
+        } else {
+          solBox.innerHTML = `<div class="sol-title">${isEn ? "Solution" : "เฉลยข้อ"} ${q.num}: ${isEn ? "Choice" : "คำตอบ"} ${q.answer}</div>${q.solutionHtml || q.solution || ""}`;
+        }
+        card.appendChild(solBox);
 
-        container.appendChild(block);
+        container.appendChild(card);
       });
+
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2) && EXAM_DATA.part2.length > 0) {
+        const ph2 = document.createElement("div");
+        ph2.className = "part-header";
+        ph2.innerHTML = `<span>${EXAM_DATA.part2Title || "Part 2"}</span><span>${EXAM_DATA.part2Meta || ""}</span>`;
+        container.appendChild(ph2);
+
+        EXAM_DATA.part2.forEach((p) => {
+          const card = document.createElement("section");
+          card.className = "q-card";
+          card.id = "p2-block-" + p.id;
+
+          const head = document.createElement("div");
+          head.className = "q-head";
+          head.innerHTML = `<span class="q-num">${p.title}</span><span class="q-status" id="p2-status-${p.id}">${p.totalPts} ${UI.ptsUnit}</span>`;
+          card.appendChild(head);
+
+          const stem = document.createElement("p");
+          stem.className = "q-stem";
+          stem.innerHTML = p.stem;
+          card.appendChild(stem);
+
+          const dWrap = renderDiagram(p);
+          if (dWrap) card.appendChild(dWrap);
+
+          const fieldsWrap = document.createElement("div");
+          fieldsWrap.className = "p2-fields";
+          (p.fields || []).forEach((f) => {
+            const row = document.createElement("div");
+            row.className = "p2-field";
+            row.id = "p2-field-" + f.id;
+            const lbl = document.createElement("span");
+            lbl.innerHTML = `<strong>${f.label}</strong>`;
+            row.appendChild(lbl);
+
+            let inp;
+            if (f.type === "select" && Array.isArray(f.options)) {
+              inp = document.createElement("select");
+              inp.className = "p2-input";
+              const blank = document.createElement("option");
+              blank.value = "";
+              blank.textContent = isEn ? "-- Select --" : "-- เลือก --";
+              inp.appendChild(blank);
+              f.options.forEach((opt) => {
+                const o = document.createElement("option");
+                o.value = opt;
+                o.textContent = opt;
+                inp.appendChild(o);
+              });
+            } else {
+              inp = document.createElement("input");
+              inp.type = "text";
+              inp.className = "p2-input";
+              inp.placeholder = f.placeholder || "";
+            }
+            inp.value = answers[f.id] || "";
+            inp.addEventListener("input", () => {
+              answers[f.id] = inp.value;
+              saveState();
+              updateProgress();
+              if (graded) gradeExam(false);
+            });
+            row.appendChild(inp);
+
+            if (f.unit) {
+              const u = document.createElement("span");
+              u.textContent = f.unit;
+              row.appendChild(u);
+            }
+            const exp = document.createElement("span");
+            exp.className = "p2-expected";
+            exp.id = "p2-exp-" + f.id;
+            exp.style.display = "none";
+            row.appendChild(exp);
+
+            fieldsWrap.appendChild(row);
+          });
+          card.appendChild(fieldsWrap);
+
+          if (p.solutionHtml) {
+            const solBtn = document.createElement("button");
+            solBtn.type = "button";
+            solBtn.className = "text-btn sol-toggle";
+            solBtn.id = "p2-sol-toggle-" + p.id;
+            solBtn.textContent = UI.showSol;
+            solBtn.addEventListener("click", () => {
+              const box = document.getElementById("p2-sol-box-" + p.id);
+              const open = box.classList.toggle("visible");
+              solBtn.textContent = open ? UI.hideSol : UI.showSol;
+            });
+            card.appendChild(solBtn);
+
+            const solBox = document.createElement("div");
+            solBox.className = "sol-box";
+            solBox.id = "p2-sol-box-" + p.id;
+            solBox.innerHTML = `<div class="sol-title">${p.title}</div>${p.solutionHtml}`;
+            card.appendChild(solBox);
+          }
+
+          container.appendChild(card);
+        });
+      }
     }
 
     function gradeExam(scrollTop) {
       graded = true;
-      let correctCount = 0;
+      let earnedTotal = 0;
+      let maxTotal = 0;
+      let correctStmtsTotal = 0;
+      let totalStmts = 0;
+      let fullQCount = 0;
 
-      QUESTIONS.forEach((q) => {
-        const picked = answers[q.num];
-        const block = document.getElementById(`q-block-${q.num}`);
-        const status = document.getElementById(`q-status-${q.num}`);
-        const solToggle = document.getElementById(`sol-toggle-${q.num}`);
+      EXAM_DATA.questions.forEach((q) => {
+        const card = document.getElementById("q-block-" + q.num);
+        const status = document.getElementById("q-status-" + q.num);
+        const solToggle = document.getElementById("sol-toggle-" + q.num);
+        card.classList.remove("is-correct", "is-partial", "is-wrong");
 
-        block.classList.remove("is-correct", "is-wrong");
-        for (let i = 1; i <= q.choices.length; i++) {
-          const btn = document.getElementById(`q${q.num}-c${i}`);
-          btn.classList.remove("reveal-correct", "reveal-wrong");
-        }
+        if (EXAM_DATA.mode === "mtf") {
+          const table = EXAM_DATA.iboPointsByCorrect || { 4: 10, 3: 6, 2: 2, 1: 0, 0: 0 };
+          const qMax = table[q.stmts.length] || 10;
+          maxTotal += qMax;
+          let qCorrect = 0;
+          let qAnswered = 0;
 
-        if (picked === q.answer) {
-          correctCount++;
-          block.classList.add("is-correct");
-          status.textContent = "ถูกต้อง (+10)";
-          document.getElementById(`q${q.num}-c${q.answer}`).classList.add("reveal-correct");
+          q.stmts.forEach((s) => {
+            totalStmts++;
+            const keyId = q.num + "_" + s.label;
+            const chosen = answers[keyId] || "";
+            if (chosen) qAnswered++;
+            const row = document.getElementById("mtf-row-" + keyId);
+            const note = document.getElementById("mtf-note-" + keyId);
+            row.classList.remove("reveal-correct", "reveal-wrong");
+
+            if (chosen === s.key) {
+              qCorrect++;
+              correctStmtsTotal++;
+              row.classList.add("reveal-correct");
+              note.style.display = "none";
+            } else {
+              row.classList.add("reveal-wrong");
+              const ansWord = s.key === "T" ? (isEn ? "True (T)" : "ถูก (T)") : (isEn ? "False (F)" : "ผิด (F)");
+              note.textContent = `${UI.keyPrefix}: ${ansWord}`;
+              note.style.display = "block";
+            }
+          });
+
+          const qPts = table[qCorrect] || 0;
+          earnedTotal += qPts;
+          if (qCorrect === q.stmts.length) {
+            fullQCount++;
+            card.classList.add("is-correct");
+            status.textContent = `${UI.correctLabel} +${qPts} (${qCorrect}/${q.stmts.length})`;
+          } else if (qPts > 0) {
+            card.classList.add("is-partial");
+            status.textContent = `${UI.partialLabel} +${qPts} (${qCorrect}/${q.stmts.length})`;
+          } else {
+            card.classList.add("is-wrong");
+            const lbl = qAnswered === 0 ? UI.unansweredLabel : UI.wrongLabel;
+            status.textContent = `${lbl} +0 (${qCorrect}/${q.stmts.length})`;
+          }
         } else {
-          block.classList.add("is-wrong");
-          status.textContent = picked ? `ผิด (เฉลยข้อ ${q.answer})` : `ไม่ได้ตอบ (เฉลยข้อ ${q.answer})`;
-          document.getElementById(`q${q.num}-c${q.answer}`).classList.add("reveal-correct");
-          if (picked) document.getElementById(`q${q.num}-c${picked}`).classList.add("reveal-wrong");
+          const qPts = q.pts || EXAM_DATA.pointsEach || 10;
+          maxTotal += qPts;
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => i + 1);
+          const picked = getMcqAnswer(q);
+          q.choices.forEach((_, i) => {
+            document.getElementById(`q${q.num}-c${i}`).classList.remove("reveal-correct", "reveal-wrong");
+          });
+          const ansIdx = labels.map(String).indexOf(String(q.answer));
+          if (String(picked) === String(q.answer)) {
+            earnedTotal += qPts;
+            fullQCount++;
+            card.classList.add("is-correct");
+            status.textContent = `${UI.correctLabel} (+${qPts})`;
+            if (ansIdx >= 0) document.getElementById(`q${q.num}-c${ansIdx}`).classList.add("reveal-correct");
+          } else {
+            card.classList.add("is-wrong");
+            status.textContent = picked !== undefined ? `${UI.wrongLabel} (${UI.keyPrefix}: ${q.answer})` : `${UI.unansweredLabel} (${UI.keyPrefix}: ${q.answer})`;
+            if (ansIdx >= 0) document.getElementById(`q${q.num}-c${ansIdx}`).classList.add("reveal-correct");
+            const pIdx = labels.map(String).indexOf(String(picked));
+            if (pIdx >= 0) document.getElementById(`q${q.num}-c${pIdx}`).classList.add("reveal-wrong");
+          }
         }
 
         solToggle.classList.add("visible");
       });
 
-      const score = correctCount * 10;
-      document.getElementById("scoreTotal").textContent = `คะแนนรวม: ${score} / ${QUESTIONS.length * 10}`;
-      document.getElementById("scoreSub").textContent = `ถูก ${correctCount} / ${QUESTIONS.length} ข้อ`;
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          maxTotal += p.totalPts;
+          let pEarned = 0;
+          const card = document.getElementById("p2-block-" + p.id);
+          const status = document.getElementById("p2-status-" + p.id);
+          card.classList.remove("is-correct", "is-partial", "is-wrong");
+
+          (p.fields || []).forEach((f) => {
+            const row = document.getElementById("p2-field-" + f.id);
+            const exp = document.getElementById("p2-exp-" + f.id);
+            row.classList.remove("reveal-correct", "reveal-wrong");
+            if (checkPart2Field(f, answers[f.id])) {
+              pEarned += f.pts;
+              row.classList.add("reveal-correct");
+              exp.style.display = "none";
+            } else {
+              row.classList.add("reveal-wrong");
+              exp.textContent = `${UI.keyPrefix}: ${f.displayAnswer || f.expected}`;
+              exp.style.display = "inline";
+            }
+          });
+          earnedTotal += pEarned;
+          if (pEarned === p.totalPts) card.classList.add("is-correct");
+          else if (pEarned > 0) card.classList.add("is-partial");
+          else card.classList.add("is-wrong");
+          status.textContent = `${pEarned} / ${p.totalPts} ${UI.ptsUnit}`;
+
+          const p2Toggle = document.getElementById("p2-sol-toggle-" + p.id);
+          if (p2Toggle) p2Toggle.classList.add("visible");
+        });
+      }
+
+      const displayMax = EXAM_DATA.totalPoints || maxTotal;
+      document.getElementById("scoreTotal").textContent = `${UI.scoreLabel}: ${earnedTotal} / ${displayMax}`;
+      if (EXAM_DATA.mode === "mtf") {
+        document.getElementById("scoreSub").textContent = isEn
+          ? `${correctStmtsTotal} / ${totalStmts} statements correct (${fullQCount} / ${EXAM_DATA.questions.length} full-score questions)`
+          : `ถูก ${correctStmtsTotal} / ${totalStmts} ข้อย่อย (ได้คะแนนเต็ม ${fullQCount} / ${EXAM_DATA.questions.length} ข้อ)`;
+      } else {
+        document.getElementById("scoreSub").textContent = isEn
+          ? `${fullQCount} / ${EXAM_DATA.questions.length} correct`
+          : `ถูก ${fullQCount} / ${EXAM_DATA.questions.length} ข้อ`;
+      }
       document.getElementById("scoreBanner").classList.add("visible");
 
       if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -979,19 +1494,47 @@
       graded = false;
       allSolutionsOpen = false;
       document.getElementById("scoreBanner").classList.remove("visible");
-      document.getElementById("toggleAllSolBtn").textContent = "แสดงเฉลยละเอียดทุกข้อ";
+      document.getElementById("toggleAllSolBtn").textContent = UI.showAllSol;
 
-      QUESTIONS.forEach((q) => {
-        const block = document.getElementById(`q-block-${q.num}`);
-        block.classList.remove("is-correct", "is-wrong");
-        document.getElementById(`q-status-${q.num}`).textContent = "10 คะแนน";
-        document.getElementById(`sol-toggle-${q.num}`).classList.remove("visible");
-        document.getElementById(`sol-toggle-${q.num}`).textContent = "ดูคำอธิบายเฉลย";
-        document.getElementById(`sol-box-${q.num}`).classList.remove("visible");
-        for (let i = 1; i <= q.choices.length; i++) {
-          document.getElementById(`q${q.num}-c${i}`).classList.remove("reveal-correct", "reveal-wrong");
+      EXAM_DATA.questions.forEach((q) => {
+        const card = document.getElementById("q-block-" + q.num);
+        card.classList.remove("is-correct", "is-partial", "is-wrong");
+        const maxPts = EXAM_DATA.mode === "mtf"
+          ? (EXAM_DATA.iboPointsByCorrect ? EXAM_DATA.iboPointsByCorrect[4] : 10)
+          : (q.pts || EXAM_DATA.pointsEach || 10);
+        document.getElementById("q-status-" + q.num).textContent = `${maxPts} ${UI.ptsUnit}`;
+        document.getElementById("sol-toggle-" + q.num).classList.remove("visible");
+        document.getElementById("sol-toggle-" + q.num).textContent = UI.showSol;
+        document.getElementById("sol-box-" + q.num).classList.remove("visible");
+
+        if (EXAM_DATA.mode === "mtf") {
+          q.stmts.forEach((s) => {
+            const keyId = q.num + "_" + s.label;
+            document.getElementById("mtf-row-" + keyId).classList.remove("reveal-correct", "reveal-wrong");
+            document.getElementById("mtf-note-" + keyId).style.display = "none";
+          });
+        } else {
+          q.choices.forEach((_, i) => {
+            document.getElementById(`q${q.num}-c${i}`).classList.remove("reveal-correct", "reveal-wrong");
+          });
         }
       });
+
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          const card = document.getElementById("p2-block-" + p.id);
+          card.classList.remove("is-correct", "is-partial", "is-wrong");
+          document.getElementById("p2-status-" + p.id).textContent = `${p.totalPts} ${UI.ptsUnit}`;
+          (p.fields || []).forEach((f) => {
+            document.getElementById("p2-field-" + f.id).classList.remove("reveal-correct", "reveal-wrong");
+            document.getElementById("p2-exp-" + f.id).style.display = "none";
+          });
+          const t = document.getElementById("p2-sol-toggle-" + p.id);
+          const b = document.getElementById("p2-sol-box-" + p.id);
+          if (t) { t.classList.remove("visible"); t.textContent = UI.showSol; }
+          if (b) b.classList.remove("visible");
+        });
+      }
     }
 
     document.getElementById("checkBtn").addEventListener("click", () => gradeExam(true));
@@ -999,15 +1542,23 @@
 
     document.getElementById("toggleAllSolBtn").addEventListener("click", () => {
       allSolutionsOpen = !allSolutionsOpen;
-      document.getElementById("toggleAllSolBtn").textContent = allSolutionsOpen ? "ซ่อนเฉลยละเอียดทุกข้อ" : "แสดงเฉลยละเอียดทุกข้อ";
-      QUESTIONS.forEach((q) => {
-        document.getElementById(`sol-box-${q.num}`).classList.toggle("visible", allSolutionsOpen);
-        document.getElementById(`sol-toggle-${q.num}`).textContent = allSolutionsOpen ? "ซ่อนคำอธิบายเฉลย" : "ดูคำอธิบายเฉลย";
+      document.getElementById("toggleAllSolBtn").textContent = allSolutionsOpen ? UI.hideAllSol : UI.showAllSol;
+      EXAM_DATA.questions.forEach((q) => {
+        document.getElementById("sol-box-" + q.num).classList.toggle("visible", allSolutionsOpen);
+        document.getElementById("sol-toggle-" + q.num).textContent = allSolutionsOpen ? UI.hideSol : UI.showSol;
       });
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          const b = document.getElementById("p2-sol-box-" + p.id);
+          const t = document.getElementById("p2-sol-toggle-" + p.id);
+          if (b) b.classList.toggle("visible", allSolutionsOpen);
+          if (t) t.textContent = allSolutionsOpen ? UI.hideSol : UI.showSol;
+        });
+      }
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("ต้องการล้างคำตอบทั้งหมดหรือไม่?")) return;
+      if (!confirm(UI.confirmReset)) return;
       answers = {};
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       clearFeedback();

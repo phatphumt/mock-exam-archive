@@ -1,5 +1,24 @@
 [
     {
+        "slug":  "camp2-mock",
+        "title":  "ข้อสอบจำลองชีววิทยา ค่าย 2",
+        "subtitle":  "Camp 2 Mock",
+        "subject":  "Biology",
+        "level":  "สอวน. ค่าย 2 / IBO",
+        "formatSummary":  "253 ข้อ (ปรนัย 5 ตัวเลือก) | 253 คะแนน",
+        "questionCount":  253,
+        "storageKey":  "camp2_mock_mobile_exam_v1",
+        "date":  "2026-12-16",
+        "tags":  [
+                     "ชีววิทยา",
+                     "สอวน. ค่าย 2",
+                     "ปรนัย"
+                 ],
+        "mobileUrl":  "exams/camp2-mock/index.html",
+        "examPdf":  "exams/camp2-mock/exam.pdf",
+        "solutionsPdf":  "exams/camp2-mock/solutions.pdf"
+    },
+    {
         "slug":  "matrix-systems",
         "title":  "Solving Linear Systems with Matrices",
         "subtitle":  "Cramer\u0027s Rule, Matrix Inverse, and Augmented Matrix",

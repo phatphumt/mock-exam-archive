@@ -1,5 +1,25 @@
 [
     {
+        "slug":  "matrix-systems",
+        "title":  "Solving Linear Systems with Matrices",
+        "subtitle":  "Cramer\u0027s Rule, Matrix Inverse, and Augmented Matrix",
+        "subject":  "Mathematics",
+        "level":  "High School / Intro Linear Algebra",
+        "formatSummary":  "15 MCQs + 5 Written | 100 pts",
+        "questionCount":  20,
+        "storageKey":  "matrix_systems_mobile_exam_v1",
+        "date":  "2026-12-16",
+        "tags":  [
+                     "Matrices",
+                     "Cramer\u0027s Rule",
+                     "Inverse Matrix",
+                     "Gauss-Jordan"
+                 ],
+        "mobileUrl":  "exams/matrix-systems/index.html",
+        "examPdf":  "exams/matrix-systems/exam.pdf",
+        "solutionsPdf":  "exams/matrix-systems/solutions.pdf"
+    },
+    {
         "slug":  "camp2-exam1-ibo",
         "title":  "ข้อสอบจำลอง สอวน. ค่าย 2 สอบครั้งที่ 1: พืช เนื้อเยื่อสัตว์ และสรีรวิทยาเบื้องต้น",
         "subtitle":  "POSN Biology Camp 2 Exam 1 Scope (29.0 Lecture Hours, Raw IBO Scoring)",

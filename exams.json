@@ -1,5 +1,25 @@
 [
     {
+        "slug":  "determinant-systems-drill",
+        "title":  "3x3 Determinants \u0026 Linear Systems Drill",
+        "subtitle":  "Standard High School | Calculator-Free",
+        "subject":  "Mathematics",
+        "level":  "High School",
+        "formatSummary":  "20 Written Problems | 100 Points",
+        "questionCount":  20,
+        "storageKey":  "determinant_systems_drill_mobile_exam_v1",
+        "date":  "2026-12-16",
+        "tags":  [
+                     "Matrices",
+                     "Determinants",
+                     "Linear Systems",
+                     "Algebra"
+                 ],
+        "mobileUrl":  "exams/determinant-systems-drill/index.html",
+        "examPdf":  "exams/determinant-systems-drill/exam.pdf",
+        "solutionsPdf":  "exams/determinant-systems-drill/solutions.pdf"
+    },
+    {
         "slug":  "camp2-mock",
         "title":  "ข้อสอบจำลองชีววิทยา ค่าย 2",
         "subtitle":  "Camp 2 Mock",

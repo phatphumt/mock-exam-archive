@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mock Exam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --paper: #ffffff;
+      --surface: #f8fafc;
+      --ink: #111827;
+      --body: #1f2937;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --border: #d1d5db;
+      --border-soft: #e5e7eb;
+      --accent: #1e3a5f;
+      --accent-soft: #eef2f7;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.lang-en {
+      font-family: "Inter", "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (min-width: 600px) {
+      html, body { font-size: 16px; }
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .top-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    body.pc-split-mode,
+    body.pc-split-mode html {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body.pc-split-mode .top-bar-inner {
+      max-width: none;
+      padding: 8px 16px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .top-exam-title {
+      display: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.pc-split-mode .top-exam-title {
+      display: block;
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.12s;
+    }
+
+    .back-link:hover { color: var(--accent); }
+
+    .pdf-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--body);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+
+    .pdf-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pdf-chip.active-chip {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .split-only-ctrl { display: none; }
+    body.pc-split-mode .split-only-ctrl { display: inline-flex; }
+    body.pc-split-mode .mobile-only-link { display: none; }
+    @media (max-width: 639px) {
+      #viewModeToggleBtn { display: none; }
+    }
+
+    /* Page Container */
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 14px 104px;
+    }
+
+    @media (min-width: 600px) {
+      .page { padding: 28px 20px 112px; }
+    }
+
+    /* Intro Card */
+    .intro-card {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .intro-card { padding: 26px 28px; }
+    }
+
+    .intro-card h1 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    @media (min-width: 600px) {
+      .intro-card h1 { font-size: 23px; }
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-weight: 500;
+    }
+
+    .instructions {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .instructions strong { color: var(--ink); }
+
+    /* Score Banner */
+    .score-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 18px 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--paper);
+    }
+
+    .score-banner.visible { display: block; }
+
+    .score-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .score-total {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-sub {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .score-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Part Header (Mixed Mode) */
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin: 22px 4px 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .part-header span:last-child {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .q-card { padding: 24px 28px; }
+    }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .q-status {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .q-card.is-correct .q-status {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .q-card.is-partial .q-status {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .q-card.is-wrong .q-status {
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .q-stem {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--body);
+    }
+
+    @media (min-width: 600px) {
+      .q-stem { font-size: 16px; }
+    }
+
+    .q-statements {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-statements li {
+      padding-left: 28px;
+      text-indent: -28px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--body);
+    }
+
+    .diagram-wrap {
+      margin: 14px 0 16px;
+      padding: 16px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: #fbfcfd;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-wrap svg text {
+      font-family: inherit;
+    }
+
+    .q-leadin {
+      margin: 14px 0 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* MCQ Choices */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      column-gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--body);
+      font-family: inherit;
+      font-size: 15.5px;
+      line-height: 1.7;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .choice-btn:hover { border-color: var(--border); background: var(--surface); }
+
+    .choice-badge {
+      width: 28px;
+      height: 28px;
+      margin-top: 1px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--paper);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn.selected .choice-badge {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .choice-btn.reveal-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .choice-btn.reveal-correct .choice-badge {
+      border-color: var(--ok);
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .choice-btn.reveal-wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .choice-btn.reveal-wrong .choice-badge {
+      border-color: var(--err);
+      background: var(--err);
+      color: #ffffff;
+    }
+
+    /* Multiple True/False Rows */
+    .mtf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mtf-row {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      column-gap: 10px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--paper);
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .mtf-row.reveal-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .mtf-row.reveal-wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .mtf-label {
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .mtf-body {
+      min-width: 0;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--body);
+    }
+
+    .mtf-key-note {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--err);
+    }
+
+    .tf-group {
+      display: inline-flex;
+      margin-left: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      width: 44px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .tf-btn + .tf-btn {
+      border-left: 1px solid var(--border);
+    }
+
+    .tf-btn.selected {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .mtf-row.reveal-correct .tf-btn.selected {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .mtf-row.reveal-wrong .tf-btn.selected {
+      background: var(--err);
+      color: #ffffff;
+    }
+
+    @media (max-width: 460px) {
+      .mtf-row {
+        grid-template-columns: 22px 1fr;
+      }
+      .tf-group {
+        grid-column: 2;
+        justify-self: start;
+        margin: 8px 0 0;
+      }
+    }
+
+    /* Mixed Part 2 Fields */
+    .p2-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .p2-field {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .p2-field.reveal-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .p2-field.reveal-wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .p2-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .p2-expected {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--err);
+    }
+
+    /* Solutions */
+    .sol-toggle {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .sol-toggle.visible { display: inline-block; }
+
+    .sol-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--surface);
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--body);
+    }
+
+    .sol-box.visible { display: block; }
+
+    .sol-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .sol-box ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .sol-box li { margin-bottom: 6px; }
+
+    .sol-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sol-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .sol-chip {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sol-chip.ok { background: var(--ok-bg); color: var(--ok); }
+    .sol-chip.err { background: var(--err-bg); color: var(--err); }
+
+    /* Fixed Bottom Bar with Slim Progress */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-soft);
+      z-index: 30;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .bottom-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.12s, background 0.12s;
+    }
+
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-primary:hover { background: #1f2937; }
+    .btn-secondary { background: var(--paper); color: var(--muted); border-color: var(--border); padding: 8px 14px; }
+    .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+
+    sup, sub { font-size: 0.72em; line-height: 0; }
+
+    /* PC Split View Workspace (Answer-Only OMR + Native PDF Split) */
+    .split-workspace {
+      display: none;
+      height: calc(100vh - 49px);
+      min-height: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    body.pc-split-mode .split-workspace {
+      display: flex;
+    }
+
+    body.pc-split-mode .page,
+    body.pc-split-mode .bottom-bar {
+      display: none;
+    }
+
+    .split-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .split-pane.hidden { display: none; }
+
+    #splitExamPane { flex: 1.25; min-width: 280px; }
+    #splitSolPane { flex: 1.05; min-width: 260px; border-left: 1px solid var(--border-soft); }
+    #splitCheckerPane {
+      width: 400px;
+      min-width: 320px;
+      max-width: 58vw;
+      border-left: 1px solid var(--border);
+      background: var(--paper);
+    }
+
+    .split-resizer {
+      width: 6px;
+      cursor: col-resize;
+      background: var(--surface);
+      border-left: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .split-resizer:hover { background: var(--border); }
+    .split-resizer.hidden { display: none; }
+
+    .split-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .split-head-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .split-head-link:hover { text-decoration: underline; }
+
+    iframe.split-pdf-frame {
+      width: 100%;
+      flex: 1;
+      border: 0;
+      background: #e5e7eb;
+    }
+
+    .split-checker-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 18px;
+    }
+
+    .omr-summary {
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-bottom: 10px;
+    }
+
+    .omr-summary-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .omr-summary-score {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .omr-summary-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .omr-q {
+      padding: 8px 0 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .omr-q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .omr-q-num {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .omr-q-pts {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .omr-q-pts.full { background: var(--ok-bg); color: var(--ok); }
+    .omr-q-pts.partial { background: var(--warn-bg); color: var(--warn); }
+    .omr-q-pts.zero { background: var(--err-bg); color: var(--err); }
+
+    .omr-mtf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .omr-cell {
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 5px 4px;
+      text-align: center;
+      background: var(--paper);
+    }
+
+    .omr-cell.is-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .omr-cell.is-wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .omr-cell-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .omr-tf-pair {
+      display: flex;
+      gap: 3px;
+    }
+
+    .omr-tf-btn {
+      flex: 1;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .omr-tf-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .omr-cell.is-correct .omr-tf-btn.selected {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .omr-cell.is-wrong .omr-tf-btn.selected {
+      background: var(--err);
+      border-color: var(--err);
+    }
+
+    .omr-key-note {
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--err);
+      min-height: 15px;
+    }
+
+    .omr-cell.is-correct .omr-key-note { color: var(--ok); }
+
+    .omr-mcq-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .omr-mcq-btn {
+      flex: 1;
+      min-width: 38px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .omr-mcq-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .omr-mcq-btn.reveal-correct {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .omr-mcq-btn.reveal-wrong {
+      background: var(--err);
+      border-color: var(--err);
+      color: #ffffff;
+    }
+
+    .split-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .split-action-bar .btn {
+      padding: 7px 13px;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="../../index.html" class="back-link" id="backLink">&larr; คลังข้อสอบ</a>
+        <span class="top-exam-title" id="topExamTitle"></span>
+      </div>
+      <div class="pdf-chips">
+        <button type="button" id="splitToggleExamBtn" class="pdf-chip split-only-ctrl active-chip">ซ่อนข้อสอบ</button>
+        <button type="button" id="splitToggleSolBtn" class="pdf-chip split-only-ctrl">ดูเฉลย PDF</button>
+        <button type="button" id="viewModeToggleBtn" class="pdf-chip">โหมดคำถามเต็ม</button>
+        <a href="exam.pdf" target="_blank" rel="noopener" class="pdf-chip mobile-only-link" id="examPdfLink">ข้อสอบ PDF</a>
+        <a href="solutions.pdf" target="_blank" rel="noopener" class="pdf-chip" id="solPdfLink">เฉลย PDF</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="pcSplitWorkspace" class="split-workspace">
+    <section class="split-pane" id="splitExamPane">
+      <div class="split-pane-head">
+        <span id="splitExamHead">ข้อสอบ (Exam PDF)</span>
+        <a href="exam.pdf#view=FitH" target="_blank" rel="noopener" class="split-head-link" id="splitExamNewTab">เปิดแท็บใหม่ &#8599;</a>
+      </div>
+      <iframe class="split-pdf-frame" id="splitExamFrame" data-src="exam.pdf#view=FitH" title="Exam PDF"></iframe>
+    </section>
+
+    <div class="split-resizer hidden" id="splitSolResizer"></div>
+
+    <section class="split-pane hidden" id="splitSolPane">
+      <div class="split-pane-head">
+        <span id="splitSolHead">เฉลยละเอียด (Solutions PDF)</span>
+        <a href="solutions.pdf#view=FitH" target="_blank" rel="noopener" class="split-head-link" id="splitSolNewTab">เปิดแท็บใหม่ &#8599;</a>
+      </div>
+      <iframe class="split-pdf-frame" id="splitSolFrame" data-src="solutions.pdf#view=FitH" title="Solutions PDF"></iframe>
+    </section>
+
+    <div class="split-resizer" id="splitCheckerResizer"></div>
+
+    <aside class="split-pane" id="splitCheckerPane">
+      <div class="split-pane-head">
+        <span id="splitCheckerHead">กระดาษคำตอบ (Answer Only)</span>
+        <span id="splitProgressText"></span>
+      </div>
+      <div class="split-checker-scroll">
+        <div class="omr-summary">
+          <div class="omr-summary-top">
+            <span id="splitStatusText">กำลังทำข้อสอบ</span>
+            <span class="omr-summary-score" id="splitScoreText">--</span>
+          </div>
+          <div class="omr-summary-sub" id="splitRuleSub"></div>
+        </div>
+        <div id="splitCheckerList"></div>
+      </div>
+      <div class="split-action-bar">
+        <button type="button" id="splitResetBtn" class="btn btn-secondary">ล้างคำตอบ</button>
+        <button type="button" id="splitCheckBtn" class="btn btn-primary">ตรวจคำตอบ</button>
+      </div>
+    </aside>
+  </div>
+
+  <main class="page">
+    <header class="intro-card">
+      <h1 id="examTitle">ข้อสอบจำลอง</h1>
+      <div class="meta-row" id="metaRow"></div>
+      <div class="instructions" id="examInstructions"></div>
+    </header>
+
+    <section id="scoreBanner" class="score-banner" aria-live="polite">
+      <div class="score-top">
+        <div id="scoreTotal" class="score-total">คะแนนรวม: 0 / 100</div>
+        <div id="scoreSub" class="score-sub"></div>
+      </div>
+      <div class="score-actions">
+        <button type="button" id="toggleAllSolBtn" class="text-btn">แสดงเฉลยละเอียดทุกข้อ</button>
+        <button type="button" id="hideResultsBtn" class="text-btn">ซ่อนผลตรวจ</button>
+      </div>
+    </section>
+
+    <div id="examContainer"></div>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="progress-track"><div class="progress-fill" id="progressBarFill"></div></div>
+    <div class="bottom-inner">
+      <div id="progressText" class="progress-text"></div>
+      <div class="bar-actions">
+        <button type="button" id="resetBtn" class="btn btn-secondary">ล้างคำตอบ</button>
+        <button type="button" id="checkBtn" class="btn btn-primary">ตรวจคำตอบ</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* EXAM_DATA_START */
+    const mat = (rows, isDet) => {
+      const b = isDet ? "border-left:1.5px solid #111827;border-right:1.5px solid #111827;" : "border-left:1.5px solid #111827;border-right:1.5px solid #111827;border-radius:5px;";
+      const cells = rows.flat().map(v => `<span style="padding:1px 6px;text-align:right;font-variant-numeric:tabular-nums;">${v}</span>`).join("");
+      return `<span style="display:inline-grid;grid-template-columns:repeat(${rows[0].length},auto);${b}padding:2px 4px;vertical-align:middle;margin:2px 4px;line-height:1.35;">${cells}</span>`;
+    };
+    const sys = (eqs) => `<span style="display:inline-block;border-left:2px solid #111827;padding-left:10px;margin:4px 0;line-height:1.6;">${eqs.join("<br>")}</span>`;
+
+    const EXAM_DATA = {
+      slug: "determinant_systems_drill",
+      storageKey: "determinant_systems_drill_mobile_exam_v1",
+      lang: "en",
+      mode: "mixed",
+      title: "3x3 Determinants & Linear Systems Drill",
+      subtitle: "Standard High School | Calculator-Free",
+      summary: "20 Written Problems | Total: 100 Points",
+      totalPoints: 100,
+      part2Title: "Written Drill (Questions 1 to 20)",
+      part2Meta: "100 Points Total",
+      instructionsHtml: "<strong>Instructions:</strong> Solve each problem on paper and enter your exact integer answers below. Tap <strong>Check Answers</strong> at the bottom to grade your work and reveal solutions.",
+      diagrams: {},
+      questions: [],
+      part2: [
+        {
+          id: "q1", title: "Question 1", totalPts: 4,
+          stem: `Evaluate the determinant of <em>A</em> = ${mat([[1,2,3],[0,4,5],[1,0,6]], false)}.`,
+          fields: [{ id: "q1", label: "det(A) =", pts: 4, type: "num", expected: 22, tol: 0.01, display: "22" }],
+          solutionHtml: "Expand along row 1: 1(24 - 0) - 2(0 - 5) + 3(0 - 4) = 24 + 10 - 12 = <strong>22</strong>."
+        },
+        {
+          id: "q2", title: "Question 2", totalPts: 4,
+          stem: `Evaluate the determinant ${mat([[2,-1,3],[4,0,-2],[-1,5,1]], true)}.`,
+          fields: [{ id: "q2", label: "det =", pts: 4, type: "num", expected: 82, tol: 0.01, display: "82" }],
+          solutionHtml: "Expand along row 1: 2(0 + 10) + 1(4 - 2) + 3(20 - 0) = 20 + 2 + 60 = <strong>82</strong>."
+        },
+        {
+          id: "q3", title: "Question 3", totalPts: 4,
+          stem: `Evaluate the determinant ${mat([[3,0,-2],[1,4,0],[5,0,2]], true)}.`,
+          fields: [{ id: "q3", label: "det =", pts: 4, type: "num", expected: 64, tol: 0.01, display: "64" }],
+          solutionHtml: "Expand along column 2: +4(3(2) - (-2)(5)) = 4(6 + 10) = <strong>64</strong>."
+        },
+        {
+          id: "q4", title: "Question 4", totalPts: 4,
+          stem: `Evaluate the determinant ${mat([[2,5,-3],[0,-4,7],[0,0,3]], true)}.`,
+          fields: [{ id: "q4", label: "det =", pts: 4, type: "num", expected: -24, tol: 0.01, display: "-24" }],
+          solutionHtml: "Upper triangular matrix: product of diagonal entries = 2 &times; (-4) &times; 3 = <strong>-24</strong>."
+        },
+        {
+          id: "q5", title: "Question 5", totalPts: 4,
+          stem: `Evaluate the determinant ${mat([[1,3,-1],[2,5,1],[3,8,2]], true)}.`,
+          fields: [{ id: "q5", label: "det =", pts: 4, type: "num", expected: -2, tol: 0.01, display: "-2" }],
+          solutionHtml: "Expand along row 1: 1(10 - 8) - 3(4 - 3) - 1(16 - 15) = 2 - 3 - 1 = <strong>-2</strong>."
+        },
+        {
+          id: "q6", title: "Question 6", totalPts: 4,
+          stem: `Given <em>A</em> = ${mat([[2,1,0],[-1,3,2],[1,0,-2]], false)}, find det(2<em>A</em>).`,
+          fields: [{ id: "q6", label: "det(2A) =", pts: 4, type: "num", expected: -96, tol: 0.01, display: "-96" }],
+          solutionHtml: "det(A) = 2(-6 - 0) - 1(2 - 2) + 0 = -12. For a 3x3 matrix, det(2A) = 2<sup>3</sup> det(A) = 8(-12) = <strong>-96</strong>."
+        },
+        {
+          id: "q7", title: "Question 7", totalPts: 4,
+          stem: `Solve for <em>x</em> if ${mat([["x",2,1],[1,3,0],[2,-1,1]], true)} = 9.`,
+          fields: [{ id: "q7", label: "x =", pts: 4, type: "num", expected: 6, tol: 0.01, display: "6" }],
+          solutionHtml: "Expand along row 1: 3x - 2(1) + 1(-1 - 6) = 3x - 9 = 9, so 3x = 18 and <strong>x = 6</strong>."
+        },
+        {
+          id: "q8", title: "Question 8", totalPts: 4,
+          stem: `Find <em>k</em> such that <em>M</em> = ${mat([[1,2,"k"],[2,-1,3],[3,1,5]], false)} is singular (det(<em>M</em>) = 0).`,
+          fields: [{ id: "q8", label: "k =", pts: 4, type: "num", expected: 2, tol: 0.01, display: "2" }],
+          solutionHtml: "det(M) = 1(-5 - 3) - 2(10 - 9) + k(2 + 3) = 5k - 10 = 0, so <strong>k = 2</strong>."
+        },
+        {
+          id: "q9", title: "Question 9", totalPts: 4,
+          stem: `Given <em>A</em> = ${mat([[1,2,0],[0,-1,3],[2,1,1]], false)} and <em>B</em> = ${mat([[2,0,1],[1,3,-1],[0,2,1]], false)}, find det(<em>AB</em>).`,
+          fields: [{ id: "q9", label: "det(AB) =", pts: 4, type: "num", expected: 96, tol: 0.01, display: "96" }],
+          solutionHtml: "det(A) = -4 + 12 = 8 and det(B) = 10 + 2 = 12. Thus det(AB) = 8 &times; 12 = <strong>96</strong>."
+        },
+        {
+          id: "q10", title: "Question 10", totalPts: 4,
+          stem: "Let <em>A</em> and <em>B</em> be 3&times;3 matrices with det(<em>A</em>) = 5 and det(<em>B</em>) = -3. Find det(2<em>AB<sup>T</sup></em>).",
+          fields: [{ id: "q10", label: "det(2AB^T) =", pts: 4, type: "num", expected: -120, tol: 0.01, display: "-120" }],
+          solutionHtml: "det(2AB<sup>T</sup>) = 2<sup>3</sup> det(A) det(B) = 8 &times; 5 &times; (-3) = <strong>-120</strong>."
+        },
+        {
+          id: "q11", title: "Question 11", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["2<em>x</em> + <em>y</em> = 7", "<em>x</em> - <em>y</em> = 2"])}`,
+          fields: [
+            { id: "q11_x", label: "x =", pts: 3, type: "num", expected: 3, tol: 0.01, display: "3" },
+            { id: "q11_y", label: "y =", pts: 3, type: "num", expected: 1, tol: 0.01, display: "1" }
+          ],
+          solutionHtml: "Add the equations: 3x = 9 &rArr; x = 3. Then y = 3 - 2 = 1. Answer: <strong>x = 3, y = 1</strong>."
+        },
+        {
+          id: "q12", title: "Question 12", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["3<em>x</em> - 4<em>y</em> = 10", "2<em>x</em> + 5<em>y</em> = -1"])}`,
+          fields: [
+            { id: "q12_x", label: "x =", pts: 3, type: "num", expected: 2, tol: 0.01, display: "2" },
+            { id: "q12_y", label: "y =", pts: 3, type: "num", expected: -1, tol: 0.01, display: "-1" }
+          ],
+          solutionHtml: "6x - 8y = 20 and 6x + 15y = -3 &rArr; 23y = -23 &rArr; y = -1, x = 2. Answer: <strong>x = 2, y = -1</strong>."
+        },
+        {
+          id: "q13", title: "Question 13", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["<em>x</em> + 2<em>y</em> - <em>z</em> = 3", "3<em>y</em> + <em>z</em> = 5", "2<em>z</em> = 4"])}`,
+          fields: [
+            { id: "q13_x", label: "x =", pts: 2, type: "num", expected: 3, tol: 0.01, display: "3" },
+            { id: "q13_y", label: "y =", pts: 2, type: "num", expected: 1, tol: 0.01, display: "1" },
+            { id: "q13_z", label: "z =", pts: 2, type: "num", expected: 2, tol: 0.01, display: "2" }
+          ],
+          solutionHtml: "Back-substitution: z = 2, 3y + 2 = 5 &rArr; y = 1, x + 2 - 2 = 3 &rArr; x = 3. Answer: <strong>(3, 1, 2)</strong>."
+        },
+        {
+          id: "q14", title: "Question 14", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["<em>x</em> + <em>y</em> = 5", "2<em>y</em> - <em>z</em> = 1", "<em>x</em> + 3<em>z</em> = 17"])}`,
+          fields: [
+            { id: "q14_x", label: "x =", pts: 2, type: "num", expected: 2, tol: 0.01, display: "2" },
+            { id: "q14_y", label: "y =", pts: 2, type: "num", expected: 3, tol: 0.01, display: "3" },
+            { id: "q14_z", label: "z =", pts: 2, type: "num", expected: 5, tol: 0.01, display: "5" }
+          ],
+          solutionHtml: "y = 5 - x, z = 9 - 2x &rArr; x + 3(9 - 2x) = 17 &rArr; -5x = -10 &rArr; x = 2, y = 3, z = 5. Answer: <strong>(2, 3, 5)</strong>."
+        },
+        {
+          id: "q15", title: "Question 15", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["<em>x</em> + <em>y</em> + <em>z</em> = 6", "2<em>x</em> - <em>y</em> + <em>z</em> = 3", "<em>x</em> + 2<em>y</em> - <em>z</em> = 2"])}`,
+          fields: [
+            { id: "q15_x", label: "x =", pts: 2, type: "num", expected: 1, tol: 0.01, display: "1" },
+            { id: "q15_y", label: "y =", pts: 2, type: "num", expected: 2, tol: 0.01, display: "2" },
+            { id: "q15_z", label: "z =", pts: 2, type: "num", expected: 3, tol: 0.01, display: "3" }
+          ],
+          solutionHtml: "Eliminate z: 2x + 3y = 8 and 3x + y = 5 &rArr; x = 1, y = 2, z = 3. Answer: <strong>(1, 2, 3)</strong>."
+        },
+        {
+          id: "q16", title: "Question 16", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["2<em>x</em> + <em>y</em> - <em>z</em> = 0", "<em>x</em> - 2<em>y</em> + <em>z</em> = 7", "3<em>x</em> + <em>y</em> + 2<em>z</em> = 11"])}`,
+          fields: [
+            { id: "q16_x", label: "x =", pts: 2, type: "num", expected: 2, tol: 0.01, display: "2" },
+            { id: "q16_y", label: "y =", pts: 2, type: "num", expected: -1, tol: 0.01, display: "-1" },
+            { id: "q16_z", label: "z =", pts: 2, type: "num", expected: 3, tol: 0.01, display: "3" }
+          ],
+          solutionHtml: "Eliminate z: 3x - y = 7 and 7x + 3y = 11 &rArr; 16x = 32 &rArr; x = 2, y = -1, z = 3. Answer: <strong>(2, -1, 3)</strong>."
+        },
+        {
+          id: "q17", title: "Question 17", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["<em>x</em> - <em>y</em> + 2<em>z</em> = 7", "2<em>x</em> + <em>y</em> - <em>z</em> = 3", "3<em>x</em> + 2<em>y</em> + <em>z</em> = 6"])}`,
+          fields: [
+            { id: "q17_x", label: "x =", pts: 2, type: "num", expected: 3, tol: 0.01, display: "3" },
+            { id: "q17_y", label: "y =", pts: 2, type: "num", expected: -2, tol: 0.01, display: "-2" },
+            { id: "q17_z", label: "z =", pts: 2, type: "num", expected: 1, tol: 0.01, display: "1" }
+          ],
+          solutionHtml: "Eliminate z: 5x + 3y = 9 and 5x + y = 13 &rArr; 2y = -4 &rArr; y = -2, x = 3, z = 1. Answer: <strong>(3, -2, 1)</strong>."
+        },
+        {
+          id: "q18", title: "Question 18", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["2<em>x</em> + <em>y</em> = <em>z</em> + 6", "<em>x</em> + 2<em>z</em> = 3<em>y</em> + 7", "3<em>y</em> + <em>z</em> = <em>x</em> + 2"])}`,
+          fields: [
+            { id: "q18_x", label: "x =", pts: 2, type: "num", expected: 4, tol: 0.01, display: "4" },
+            { id: "q18_y", label: "y =", pts: 2, type: "num", expected: 1, tol: 0.01, display: "1" },
+            { id: "q18_z", label: "z =", pts: 2, type: "num", expected: 3, tol: 0.01, display: "3" }
+          ],
+          solutionHtml: "Standard form: 2x + y - z = 6, x - 3y + 2z = 7, -x + 3y + z = 2. Add eq 2 and 3: 3z = 9 &rArr; z = 3, y = 1, x = 4. Answer: <strong>(4, 1, 3)</strong>."
+        },
+        {
+          id: "q19", title: "Question 19", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["<em>x</em> + <em>y</em> = 5", "<em>y</em> + <em>z</em> = 7", "<em>z</em> + <em>x</em> = 6"])}`,
+          fields: [
+            { id: "q19_x", label: "x =", pts: 2, type: "num", expected: 2, tol: 0.01, display: "2" },
+            { id: "q19_y", label: "y =", pts: 2, type: "num", expected: 3, tol: 0.01, display: "3" },
+            { id: "q19_z", label: "z =", pts: 2, type: "num", expected: 4, tol: 0.01, display: "4" }
+          ],
+          solutionHtml: "Add all 3 equations: 2(x + y + z) = 18 &rArr; x + y + z = 9. Subtract each equation: x = 2, y = 3, z = 4. Answer: <strong>(2, 3, 4)</strong>."
+        },
+        {
+          id: "q20", title: "Question 20", totalPts: 6,
+          stem: `Solve the system:<br>${sys(["2<em>x</em> + 3<em>y</em> - <em>z</em> = 0", "<em>x</em> - <em>y</em> + 2<em>z</em> = 5", "3<em>x</em> + <em>y</em> + <em>z</em> = 3"])}`,
+          fields: [
+            { id: "q20_x", label: "x =", pts: 2, type: "num", expected: -1, tol: 0.01, display: "-1" },
+            { id: "q20_y", label: "y =", pts: 2, type: "num", expected: 2, tol: 0.01, display: "2" },
+            { id: "q20_z", label: "z =", pts: 2, type: "num", expected: 4, tol: 0.01, display: "4" }
+          ],
+          solutionHtml: "z = 2x + 3y &rArr; x + y = 1 and 5x + 4y = 3 &rArr; x = -1, y = 2, z = 4. Answer: <strong>(-1, 2, 4)</strong>."
+        }
+      ]
+    };
+    /* EXAM_DATA_END */
+
+    const isEn = EXAM_DATA.lang === "en";
+    if (isEn) document.body.classList.add("lang-en");
+
+    const UI = isEn ? {
+      back: "&larr; Archive",
+      examPdf: "Exam PDF",
+      solPdf: "Solutions PDF",
+      check: "Check Answers",
+      reset: "Reset",
+      showAllSol: "Show all solutions",
+      hideAllSol: "Hide all solutions",
+      hideResults: "Hide results",
+      showSol: "View solution",
+      hideSol: "Hide solution",
+      confirmReset: "Clear all saved answers?",
+      ptsUnit: "pts",
+      answered: "Answered",
+      scoreLabel: "Total Score",
+      correctLabel: "Correct",
+      partialLabel: "Partial",
+      wrongLabel: "Incorrect",
+      unansweredLabel: "Unanswered",
+      keyPrefix: "Key",
+      splitShowExam: "Show Exam",
+      splitHideExam: "Hide Exam",
+      splitShowSol: "Solutions PDF",
+      splitHideSol: "Hide Solutions",
+      toFullMode: "Full Question Mode",
+      toSplitMode: "PDF Split Mode",
+      splitExamHead: "Exam (PDF)",
+      splitSolHead: "Worked Solutions (PDF)",
+      splitCheckerHead: "Answer Sheet (Answer Only)",
+      newTab: "Open Tab &#8599;",
+      omrInProgress: "In progress",
+      omrReady: "Ready to check"
+    } : {
+      back: "&larr; คลังข้อสอบ",
+      examPdf: "ข้อสอบ PDF",
+      solPdf: "เฉลย PDF",
+      check: "ตรวจคำตอบ",
+      reset: "ล้างคำตอบ",
+      showAllSol: "แสดงเฉลยละเอียดทุกข้อ",
+      hideAllSol: "ซ่อนเฉลยละเอียดทุกข้อ",
+      hideResults: "ซ่อนผลตรวจ",
+      showSol: "ดูคำอธิบายเฉลย",
+      hideSol: "ซ่อนคำอธิบายเฉลย",
+      confirmReset: "ต้องการล้างคำตอบทั้งหมดหรือไม่?",
+      ptsUnit: "คะแนน",
+      answered: "ตอบแล้ว",
+      scoreLabel: "คะแนนรวม",
+      correctLabel: "ถูกต้อง",
+      partialLabel: "ได้บางส่วน",
+      wrongLabel: "ผิด",
+      unansweredLabel: "ไม่ได้ตอบ",
+      keyPrefix: "เฉลย",
+      splitShowExam: "แสดงข้อสอบ",
+      splitHideExam: "ซ่อนข้อสอบ",
+      splitShowSol: "ดูเฉลย PDF",
+      splitHideSol: "ซ่อนเฉลย",
+      toFullMode: "โหมดคำถามเต็ม",
+      toSplitMode: "โหมดแบ่งหน้าจอ PDF",
+      splitExamHead: "ข้อสอบ (Exam PDF)",
+      splitSolHead: "เฉลยละเอียด (Solutions PDF)",
+      splitCheckerHead: "กระดาษคำตอบ (Answer Only)",
+      newTab: "เปิดแท็บใหม่ &#8599;",
+      omrInProgress: "กำลังทำข้อสอบ",
+      omrReady: "ตอบครบแล้ว พร้อมตรวจ"
+    };
+
+    const isDecimalScale = EXAM_DATA.mode === "mtf" && EXAM_DATA.iboPointsByCorrect &&
+      Object.values(EXAM_DATA.iboPointsByCorrect).some((v) => !Number.isInteger(Number(v)));
+
+    function fmtPts(val) {
+      const n = Math.round(Number(val) * 10) / 10;
+      return isDecimalScale ? n.toFixed(1) : String(n);
+    }
+
+    document.title = EXAM_DATA.title;
+    document.getElementById("backLink").innerHTML = UI.back;
+    document.getElementById("examPdfLink").textContent = UI.examPdf;
+    document.getElementById("solPdfLink").textContent = UI.solPdf;
+    document.getElementById("examTitle").textContent = EXAM_DATA.title;
+    document.getElementById("topExamTitle").textContent = EXAM_DATA.title;
+    document.getElementById("splitExamHead").textContent = UI.splitExamHead;
+    document.getElementById("splitSolHead").textContent = UI.splitSolHead;
+    document.getElementById("splitCheckerHead").textContent = UI.splitCheckerHead;
+    document.getElementById("splitExamNewTab").innerHTML = UI.newTab;
+    document.getElementById("splitSolNewTab").innerHTML = UI.newTab;
+    document.getElementById("splitCheckBtn").textContent = UI.check;
+    document.getElementById("splitResetBtn").textContent = UI.reset;
+    document.getElementById("splitToggleExamBtn").textContent = UI.splitHideExam;
+    document.getElementById("splitToggleSolBtn").textContent = UI.splitShowSol;
+
+    const metaRow = document.getElementById("metaRow");
+    [EXAM_DATA.subtitle, EXAM_DATA.summary].filter(Boolean).forEach((m) => {
+      const span = document.createElement("span");
+      span.className = "meta-pill";
+      span.textContent = m;
+      metaRow.appendChild(span);
+    });
+
+    document.getElementById("examInstructions").innerHTML = EXAM_DATA.instructionsHtml || "";
+    document.getElementById("checkBtn").textContent = UI.check;
+    document.getElementById("resetBtn").textContent = UI.reset;
+    document.getElementById("toggleAllSolBtn").textContent = UI.showAllSol;
+    document.getElementById("hideResultsBtn").textContent = UI.hideResults;
+
+    const STORAGE_KEY = EXAM_DATA.storageKey || (EXAM_DATA.slug + "_mobile_exam_v1");
+    let answers = {};
+    let graded = false;
+    let allSolutionsOpen = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) answers = JSON.parse(raw) || {};
+      } catch (e) {
+        answers = {};
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      } catch (e) {}
+    }
+
+    function getProgressCounts() {
+      if (EXAM_DATA.mode === "mtf") {
+        let total = 0;
+        let done = 0;
+        EXAM_DATA.questions.forEach((q) => {
+          q.stmts.forEach((s) => {
+            total++;
+            if (answers[q.num + "_" + s.label]) done++;
+          });
+        });
+        return { done, total, unit: isEn ? "items" : "ข้อย่อย" };
+      }
+      let total = EXAM_DATA.questions.length;
+      let done = EXAM_DATA.questions.filter((q) => Boolean(answers[q.num] || answers["q" + q.num])).length;
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          (p.fields || []).forEach((f) => {
+            total++;
+            if (String(answers[f.id] || "").trim()) done++;
+          });
+        });
+      }
+      return { done, total, unit: isEn ? "questions" : "ข้อ" };
+    }
+
+    function updateProgress() {
+      const p = getProgressCounts();
+      const txt = `${UI.answered} ${p.done} / ${p.total} ${p.unit}`;
+      document.getElementById("progressText").textContent = txt;
+      document.getElementById("splitProgressText").textContent = `${p.done} / ${p.total}`;
+      const pct = p.total > 0 ? Math.round((p.done / p.total) * 100) : 0;
+      document.getElementById("progressBarFill").style.width = pct + "%";
+    }
+
+    function checkPart2Field(field, raw) {
+      const val = String(raw || "").trim();
+      if (!val) return false;
+      if (field.type === "num") {
+        const n = Number(val.replace(/,/g, ""));
+        if (!Number.isFinite(n)) return false;
+        const tol = field.tol != null ? field.tol : 1e-6;
+        return Math.abs(n - field.expected) <= tol;
+      }
+      const norm = val.toLowerCase().replace(/\s+/g, " ");
+      if (field.type === "select") {
+        return norm === String(field.expected).toLowerCase();
+      }
+      if (Array.isArray(field.accepted)) {
+        return field.accepted.some((a) => norm === String(a).toLowerCase().replace(/\s+/g, " "));
+      }
+      return false;
+    }
+
+    function renderDiagram(q) {
+      const svg = q.svg || (q.diagram && EXAM_DATA.diagrams && EXAM_DATA.diagrams[q.diagram]);
+      if (!svg) return null;
+      const wrap = document.createElement("div");
+      wrap.className = "diagram-wrap";
+      wrap.innerHTML = svg;
+      return wrap;
+    }
+
+    function getMcqAnswer(q) {
+      return answers[q.num] !== undefined ? answers[q.num] : answers["q" + q.num];
+    }
+
+    function setMcqAnswer(q, val) {
+      delete answers["q" + q.num];
+      if (val === undefined) delete answers[q.num];
+      else answers[q.num] = val;
+    }
+
+    function renderExam() {
+      const container = document.getElementById("examContainer");
+      container.innerHTML = "";
+
+      if (EXAM_DATA.mode === "mixed" && EXAM_DATA.questions.length > 0) {
+        const ph = document.createElement("div");
+        ph.className = "part-header";
+        ph.innerHTML = `<span>${EXAM_DATA.part1Title || "Part 1"}</span><span>${EXAM_DATA.part1Meta || ""}</span>`;
+        container.appendChild(ph);
+      }
+
+      EXAM_DATA.questions.forEach((q) => {
+        const card = document.createElement("section");
+        card.className = "q-card";
+        card.id = "q-block-" + q.num;
+
+        const maxPts = EXAM_DATA.mode === "mtf"
+          ? (EXAM_DATA.iboPointsByCorrect ? EXAM_DATA.iboPointsByCorrect[4] : 10)
+          : (q.pts || EXAM_DATA.pointsEach || 10);
+
+        const head = document.createElement("div");
+        head.className = "q-head";
+        const numLabel = EXAM_DATA.questionPrefix === ")" ? `${q.num})` : `${isEn ? "Question" : "ข้อ"} ${q.num}`;
+        head.innerHTML = `<span class="q-num">${numLabel}</span><span class="q-status" id="q-status-${q.num}">${fmtPts(maxPts)} ${UI.ptsUnit}</span>`;
+        card.appendChild(head);
+
+        const stem = document.createElement("p");
+        stem.className = "q-stem";
+        stem.innerHTML = q.stem;
+        card.appendChild(stem);
+
+        if (Array.isArray(q.statements) && q.statements.length > 0) {
+          const ul = document.createElement("ul");
+          ul.className = "q-statements";
+          q.statements.forEach((st) => {
+            const li = document.createElement("li");
+            li.innerHTML = st;
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+
+        const dWrap = renderDiagram(q);
+        if (dWrap) card.appendChild(dWrap);
+
+        if (q.promptEnd) {
+          const endP = document.createElement("p");
+          endP.className = "q-stem";
+          endP.innerHTML = q.promptEnd;
+          card.appendChild(endP);
+        }
+
+        if (EXAM_DATA.mode === "mtf") {
+          const lead = document.createElement("p");
+          lead.className = "q-leadin";
+          lead.textContent = q.leadIn || EXAM_DATA.defaultLeadIn || "ข้อความต่อไปนี้ถูกหรือผิด";
+          card.appendChild(lead);
+
+          const mtfList = document.createElement("div");
+          mtfList.className = "mtf-list";
+
+          q.stmts.forEach((s) => {
+            const keyId = q.num + "_" + s.label;
+            const row = document.createElement("div");
+            row.className = "mtf-row";
+            row.id = "mtf-row-" + keyId;
+
+            const lbl = document.createElement("span");
+            lbl.className = "mtf-label";
+            lbl.textContent = s.label + ".";
+            row.appendChild(lbl);
+
+            const body = document.createElement("div");
+            body.className = "mtf-body";
+            body.innerHTML = s.html;
+            const note = document.createElement("div");
+            note.className = "mtf-key-note";
+            note.id = "mtf-note-" + keyId;
+            note.style.display = "none";
+            body.appendChild(note);
+            row.appendChild(body);
+
+            const grp = document.createElement("div");
+            grp.className = "tf-group";
+            ["T", "F"].forEach((opt) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "tf-btn" + (answers[keyId] === opt ? " selected" : "");
+              b.id = "tf-" + keyId + "-" + opt;
+              b.textContent = opt;
+              b.addEventListener("click", () => {
+                if (answers[keyId] === opt) delete answers[keyId];
+                else answers[keyId] = opt;
+                saveState();
+                ["T", "F"].forEach((o) => {
+                  document.getElementById("tf-" + keyId + "-" + o).classList.toggle("selected", answers[keyId] === o);
+                });
+                updateProgress();
+                renderSplitChecker();
+                if (graded) gradeExam(false);
+              });
+              grp.appendChild(b);
+            });
+            row.appendChild(grp);
+            mtfList.appendChild(row);
+          });
+          card.appendChild(mtfList);
+        } else {
+          const choicesWrap = document.createElement("div");
+          choicesWrap.className = "choices";
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => i + 1);
+          const picked = getMcqAnswer(q);
+
+          q.choices.forEach((txt, idx) => {
+            const badgeVal = labels[idx];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn" + (String(picked) === String(badgeVal) ? " selected" : "");
+            btn.id = `q${q.num}-c${idx}`;
+            btn.innerHTML = `<span class="choice-badge">${badgeVal}</span><span>${txt}</span>`;
+            btn.addEventListener("click", () => {
+              const cur = getMcqAnswer(q);
+              setMcqAnswer(q, String(cur) === String(badgeVal) ? undefined : badgeVal);
+              saveState();
+              const nextVal = getMcqAnswer(q);
+              q.choices.forEach((_, i) => {
+                document.getElementById(`q${q.num}-c${i}`).classList.toggle("selected", String(nextVal) === String(labels[i]));
+              });
+              updateProgress();
+              if (graded) gradeExam(false);
+            });
+            choicesWrap.appendChild(btn);
+          });
+          card.appendChild(choicesWrap);
+        }
+
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "text-btn sol-toggle";
+        solBtn.id = "sol-toggle-" + q.num;
+        solBtn.textContent = UI.showSol;
+        solBtn.addEventListener("click", () => {
+          const box = document.getElementById("sol-box-" + q.num);
+          const open = box.classList.toggle("visible");
+          solBtn.textContent = open ? UI.hideSol : UI.showSol;
+        });
+        card.appendChild(solBtn);
+
+        const solBox = document.createElement("div");
+        solBox.className = "sol-box";
+        solBox.id = "sol-box-" + q.num;
+        if (EXAM_DATA.mode === "mtf") {
+          const keyStr = q.stmts.map((s) => `${s.label}:${s.key}`).join("  ");
+          const itemsHtml = q.stmts.map((s) => {
+            const cls = s.key === "T" ? "ok" : "err";
+            const tag = s.key === "T" ? (isEn ? "True" : "ถูก") : (isEn ? "False" : "ผิด");
+            return `<div class="sol-item"><span class="sol-chip ${cls}">${s.label}. ${tag}</span><div>${s.expHtml}</div></div>`;
+          }).join("");
+          solBox.innerHTML = `<div class="sol-title">${isEn ? "Answer Key" : "เฉลยข้อ"} ${q.num}: ${keyStr}</div><div class="sol-items">${itemsHtml}</div>`;
+        } else {
+          solBox.innerHTML = `<div class="sol-title">${isEn ? "Solution" : "เฉลยข้อ"} ${q.num}: ${isEn ? "Choice" : "คำตอบ"} ${q.answer}</div>${q.solutionHtml || q.solution || ""}`;
+        }
+        card.appendChild(solBox);
+
+        container.appendChild(card);
+      });
+
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2) && EXAM_DATA.part2.length > 0) {
+        const ph2 = document.createElement("div");
+        ph2.className = "part-header";
+        ph2.innerHTML = `<span>${EXAM_DATA.part2Title || "Part 2"}</span><span>${EXAM_DATA.part2Meta || ""}</span>`;
+        container.appendChild(ph2);
+
+        EXAM_DATA.part2.forEach((p) => {
+          const card = document.createElement("section");
+          card.className = "q-card";
+          card.id = "p2-block-" + p.id;
+
+          const head = document.createElement("div");
+          head.className = "q-head";
+          head.innerHTML = `<span class="q-num">${p.title}</span><span class="q-status" id="p2-status-${p.id}">${p.totalPts} ${UI.ptsUnit}</span>`;
+          card.appendChild(head);
+
+          const stem = document.createElement("p");
+          stem.className = "q-stem";
+          stem.innerHTML = p.stem;
+          card.appendChild(stem);
+
+          const dWrap = renderDiagram(p);
+          if (dWrap) card.appendChild(dWrap);
+
+          const fieldsWrap = document.createElement("div");
+          fieldsWrap.className = "p2-fields";
+          (p.fields || []).forEach((f) => {
+            const row = document.createElement("div");
+            row.className = "p2-field";
+            row.id = "p2-field-" + f.id;
+            const lbl = document.createElement("span");
+            lbl.innerHTML = `<strong>${f.label}</strong>`;
+            row.appendChild(lbl);
+
+            let inp;
+            if (f.type === "select" && Array.isArray(f.options)) {
+              inp = document.createElement("select");
+              inp.className = "p2-input";
+              const blank = document.createElement("option");
+              blank.value = "";
+              blank.textContent = isEn ? "-- Select --" : "-- เลือก --";
+              inp.appendChild(blank);
+              f.options.forEach((opt) => {
+                const o = document.createElement("option");
+                o.value = opt;
+                o.textContent = opt;
+                inp.appendChild(o);
+              });
+            } else {
+              inp = document.createElement("input");
+              inp.type = "text";
+              inp.className = "p2-input";
+              inp.placeholder = f.placeholder || "";
+            }
+              inp.value = answers[f.id] || "";
+            inp.addEventListener("input", () => {
+              answers[f.id] = inp.value;
+              saveState();
+              updateProgress();
+              renderSplitChecker();
+              if (graded) gradeExam(false);
+            });
+            row.appendChild(inp);
+
+            if (f.unit) {
+              const u = document.createElement("span");
+              u.textContent = f.unit;
+              row.appendChild(u);
+            }
+            const exp = document.createElement("span");
+            exp.className = "p2-expected";
+            exp.id = "p2-exp-" + f.id;
+            exp.style.display = "none";
+            row.appendChild(exp);
+
+            fieldsWrap.appendChild(row);
+          });
+          card.appendChild(fieldsWrap);
+
+          if (p.solutionHtml) {
+            const solBtn = document.createElement("button");
+            solBtn.type = "button";
+            solBtn.className = "text-btn sol-toggle";
+            solBtn.id = "p2-sol-toggle-" + p.id;
+            solBtn.textContent = UI.showSol;
+            solBtn.addEventListener("click", () => {
+              const box = document.getElementById("p2-sol-box-" + p.id);
+              const open = box.classList.toggle("visible");
+              solBtn.textContent = open ? UI.hideSol : UI.showSol;
+            });
+            card.appendChild(solBtn);
+
+            const solBox = document.createElement("div");
+            solBox.className = "sol-box";
+            solBox.id = "p2-sol-box-" + p.id;
+            solBox.innerHTML = `<div class="sol-title">${p.title}</div>${p.solutionHtml}`;
+            card.appendChild(solBox);
+          }
+
+          container.appendChild(card);
+        });
+      }
+    }
+
+    function gradeExam(scrollTop) {
+      graded = true;
+      let earnedTotal = 0;
+      let maxTotal = 0;
+      let correctStmtsTotal = 0;
+      let totalStmts = 0;
+      let fullQCount = 0;
+
+      EXAM_DATA.questions.forEach((q) => {
+        const card = document.getElementById("q-block-" + q.num);
+        const status = document.getElementById("q-status-" + q.num);
+        const solToggle = document.getElementById("sol-toggle-" + q.num);
+        card.classList.remove("is-correct", "is-partial", "is-wrong");
+
+        if (EXAM_DATA.mode === "mtf") {
+          const table = EXAM_DATA.iboPointsByCorrect || { 4: 10, 3: 6, 2: 2, 1: 0, 0: 0 };
+          const qMax = table[q.stmts.length] || 10;
+          maxTotal += qMax;
+          let qCorrect = 0;
+          let qAnswered = 0;
+
+          q.stmts.forEach((s) => {
+            totalStmts++;
+            const keyId = q.num + "_" + s.label;
+            const chosen = answers[keyId] || "";
+            if (chosen) qAnswered++;
+            const row = document.getElementById("mtf-row-" + keyId);
+            const note = document.getElementById("mtf-note-" + keyId);
+            row.classList.remove("reveal-correct", "reveal-wrong");
+
+            if (chosen === s.key) {
+              qCorrect++;
+              correctStmtsTotal++;
+              row.classList.add("reveal-correct");
+              note.style.display = "none";
+            } else {
+              row.classList.add("reveal-wrong");
+              const ansWord = s.key === "T" ? (isEn ? "True (T)" : "ถูก (T)") : (isEn ? "False (F)" : "ผิด (F)");
+              note.textContent = `${UI.keyPrefix}: ${ansWord}`;
+              note.style.display = "block";
+            }
+          });
+
+          const qPts = table[qCorrect] || 0;
+          earnedTotal += qPts;
+          if (qCorrect === q.stmts.length) {
+            fullQCount++;
+            card.classList.add("is-correct");
+            status.textContent = `${UI.correctLabel} +${fmtPts(qPts)} (${qCorrect}/${q.stmts.length})`;
+          } else if (qPts > 0) {
+            card.classList.add("is-partial");
+            status.textContent = `${UI.partialLabel} +${fmtPts(qPts)} (${qCorrect}/${q.stmts.length})`;
+          } else {
+            card.classList.add("is-wrong");
+            const lbl = qAnswered === 0 ? UI.unansweredLabel : UI.wrongLabel;
+            status.textContent = `${lbl} +${fmtPts(0)} (${qCorrect}/${q.stmts.length})`;
+          }
+        } else {
+          const qPts = q.pts || EXAM_DATA.pointsEach || 10;
+          maxTotal += qPts;
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => i + 1);
+          const picked = getMcqAnswer(q);
+          q.choices.forEach((_, i) => {
+            document.getElementById(`q${q.num}-c${i}`).classList.remove("reveal-correct", "reveal-wrong");
+          });
+          const ansIdx = labels.map(String).indexOf(String(q.answer));
+          if (String(picked) === String(q.answer)) {
+            earnedTotal += qPts;
+            fullQCount++;
+            card.classList.add("is-correct");
+            status.textContent = `${UI.correctLabel} (+${qPts})`;
+            if (ansIdx >= 0) document.getElementById(`q${q.num}-c${ansIdx}`).classList.add("reveal-correct");
+          } else {
+            card.classList.add("is-wrong");
+            status.textContent = picked !== undefined ? `${UI.wrongLabel} (${UI.keyPrefix}: ${q.answer})` : `${UI.unansweredLabel} (${UI.keyPrefix}: ${q.answer})`;
+            if (ansIdx >= 0) document.getElementById(`q${q.num}-c${ansIdx}`).classList.add("reveal-correct");
+            const pIdx = labels.map(String).indexOf(String(picked));
+            if (pIdx >= 0) document.getElementById(`q${q.num}-c${pIdx}`).classList.add("reveal-wrong");
+          }
+        }
+
+        solToggle.classList.add("visible");
+      });
+
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          maxTotal += p.totalPts;
+          let pEarned = 0;
+          const card = document.getElementById("p2-block-" + p.id);
+          const status = document.getElementById("p2-status-" + p.id);
+          card.classList.remove("is-correct", "is-partial", "is-wrong");
+
+          (p.fields || []).forEach((f) => {
+            const row = document.getElementById("p2-field-" + f.id);
+            const exp = document.getElementById("p2-exp-" + f.id);
+            row.classList.remove("reveal-correct", "reveal-wrong");
+            if (checkPart2Field(f, answers[f.id])) {
+              pEarned += f.pts;
+              row.classList.add("reveal-correct");
+              exp.style.display = "none";
+            } else {
+              row.classList.add("reveal-wrong");
+              exp.textContent = `${UI.keyPrefix}: ${f.displayAnswer || f.expected}`;
+              exp.style.display = "inline";
+            }
+          });
+          earnedTotal += pEarned;
+          if (pEarned === p.totalPts) card.classList.add("is-correct");
+          else if (pEarned > 0) card.classList.add("is-partial");
+          else card.classList.add("is-wrong");
+          status.textContent = `${pEarned} / ${p.totalPts} ${UI.ptsUnit}`;
+
+          const p2Toggle = document.getElementById("p2-sol-toggle-" + p.id);
+          if (p2Toggle) p2Toggle.classList.add("visible");
+        });
+      }
+
+      const displayMax = EXAM_DATA.totalPoints || maxTotal;
+      document.getElementById("scoreTotal").textContent = `${UI.scoreLabel}: ${fmtPts(earnedTotal)} / ${fmtPts(displayMax)}`;
+      if (EXAM_DATA.mode === "mtf") {
+        document.getElementById("scoreSub").textContent = isEn
+          ? `${correctStmtsTotal} / ${totalStmts} statements correct (${fullQCount} / ${EXAM_DATA.questions.length} full-score questions)`
+          : `ถูก ${correctStmtsTotal} / ${totalStmts} ข้อย่อย (ได้คะแนนเต็ม ${fullQCount} / ${EXAM_DATA.questions.length} ข้อ)`;
+      } else {
+        document.getElementById("scoreSub").textContent = isEn
+          ? `${fullQCount} / ${EXAM_DATA.questions.length} correct`
+          : `ถูก ${fullQCount} / ${EXAM_DATA.questions.length} ข้อ`;
+      }
+      document.getElementById("scoreBanner").classList.add("visible");
+      renderSplitChecker();
+
+      if (scrollTop && !isSplitView) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearFeedback() {
+      graded = false;
+      allSolutionsOpen = false;
+      document.getElementById("scoreBanner").classList.remove("visible");
+      document.getElementById("toggleAllSolBtn").textContent = UI.showAllSol;
+
+      EXAM_DATA.questions.forEach((q) => {
+        const card = document.getElementById("q-block-" + q.num);
+        card.classList.remove("is-correct", "is-partial", "is-wrong");
+        const maxPts = EXAM_DATA.mode === "mtf"
+          ? (EXAM_DATA.iboPointsByCorrect ? EXAM_DATA.iboPointsByCorrect[4] : 10)
+          : (q.pts || EXAM_DATA.pointsEach || 10);
+        document.getElementById("q-status-" + q.num).textContent = `${fmtPts(maxPts)} ${UI.ptsUnit}`;
+        document.getElementById("sol-toggle-" + q.num).classList.remove("visible");
+        document.getElementById("sol-toggle-" + q.num).textContent = UI.showSol;
+        document.getElementById("sol-box-" + q.num).classList.remove("visible");
+
+        if (EXAM_DATA.mode === "mtf") {
+          q.stmts.forEach((s) => {
+            const keyId = q.num + "_" + s.label;
+            document.getElementById("mtf-row-" + keyId).classList.remove("reveal-correct", "reveal-wrong");
+            document.getElementById("mtf-note-" + keyId).style.display = "none";
+          });
+        } else {
+          q.choices.forEach((_, i) => {
+            document.getElementById(`q${q.num}-c${i}`).classList.remove("reveal-correct", "reveal-wrong");
+          });
+        }
+      });
+
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          const card = document.getElementById("p2-block-" + p.id);
+          card.classList.remove("is-correct", "is-partial", "is-wrong");
+          document.getElementById("p2-status-" + p.id).textContent = `${p.totalPts} ${UI.ptsUnit}`;
+          (p.fields || []).forEach((f) => {
+            document.getElementById("p2-field-" + f.id).classList.remove("reveal-correct", "reveal-wrong");
+            document.getElementById("p2-exp-" + f.id).style.display = "none";
+          });
+          const t = document.getElementById("p2-sol-toggle-" + p.id);
+          const b = document.getElementById("p2-sol-box-" + p.id);
+          if (t) { t.classList.remove("visible"); t.textContent = UI.showSol; }
+          if (b) b.classList.remove("visible");
+        });
+      }
+    }
+
+    function renderSplitChecker() {
+      const list = document.getElementById("splitCheckerList");
+      if (!list) return;
+      list.innerHTML = "";
+
+      const prog = getProgressCounts();
+      let earnedTotal = 0;
+      let maxTotal = 0;
+      let correctStmts = 0;
+      let totalStmts = 0;
+      let fullQCount = 0;
+
+      if (EXAM_DATA.mode === "mtf") {
+        const table = EXAM_DATA.iboPointsByCorrect || { 4: 10, 3: 6, 2: 2, 1: 0, 0: 0 };
+        document.getElementById("splitRuleSub").textContent = isEn
+          ? `IBO scoring: 4/4=${fmtPts(table[4])}, 3/4=${fmtPts(table[3])}, 2/4=${fmtPts(table[2])}, 0-1/4=${fmtPts(table[0])}`
+          : `เกณฑ์ IBO: 4/4=${fmtPts(table[4])}, 3/4=${fmtPts(table[3])}, 2/4=${fmtPts(table[2])}, 0-1/4=${fmtPts(table[0])}`;
+
+        EXAM_DATA.questions.forEach((q) => {
+          const qMax = table[q.stmts.length] || table[4];
+          maxTotal += qMax;
+          let qCorrect = 0;
+          q.stmts.forEach((s) => {
+            totalStmts++;
+            if (answers[q.num + "_" + s.label] === s.key) {
+              qCorrect++;
+              correctStmts++;
+            }
+          });
+          const qPts = table[qCorrect] || 0;
+          earnedTotal += qPts;
+          if (qCorrect === q.stmts.length) fullQCount++;
+
+          const block = document.createElement("div");
+          block.className = "omr-q";
+
+          const head = document.createElement("div");
+          head.className = "omr-q-head";
+          const numSpan = document.createElement("span");
+          numSpan.className = "omr-q-num";
+          numSpan.textContent = EXAM_DATA.questionPrefix === ")" ? `${q.num})` : `${isEn ? "Q" : "ข้อ"} ${q.num}`;
+
+          const ptsSpan = document.createElement("span");
+          ptsSpan.className = "omr-q-pts";
+          if (graded) {
+            ptsSpan.textContent = `+${fmtPts(qPts)} (${qCorrect}/${q.stmts.length})`;
+            if (qCorrect === q.stmts.length) ptsSpan.classList.add("full");
+            else if (qPts > 0) ptsSpan.classList.add("partial");
+            else ptsSpan.classList.add("zero");
+          } else {
+            ptsSpan.textContent = `${fmtPts(qMax)} ${UI.ptsUnit}`;
+          }
+          head.appendChild(numSpan);
+          head.appendChild(ptsSpan);
+          block.appendChild(head);
+
+          const grid = document.createElement("div");
+          grid.className = "omr-mtf-grid";
+          q.stmts.forEach((s) => {
+            const keyId = q.num + "_" + s.label;
+            const chosen = answers[keyId] || "";
+            const cell = document.createElement("div");
+            cell.className = "omr-cell";
+            if (graded) {
+              cell.classList.add(chosen === s.key ? "is-correct" : "is-wrong");
+            }
+            const lbl = document.createElement("div");
+            lbl.className = "omr-cell-lbl";
+            lbl.textContent = s.label;
+            cell.appendChild(lbl);
+
+            const pair = document.createElement("div");
+            pair.className = "omr-tf-pair";
+            ["T", "F"].forEach((opt) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "omr-tf-btn" + (chosen === opt ? " selected" : "");
+              b.textContent = opt;
+              b.addEventListener("click", () => {
+                if (answers[keyId] === opt) delete answers[keyId];
+                else answers[keyId] = opt;
+                saveState();
+                ["T", "F"].forEach((o) => {
+                  const mobBtn = document.getElementById("tf-" + keyId + "-" + o);
+                  if (mobBtn) mobBtn.classList.toggle("selected", answers[keyId] === o);
+                });
+                updateProgress();
+                if (graded) gradeExam(false);
+                else renderSplitChecker();
+              });
+              pair.appendChild(b);
+            });
+            cell.appendChild(pair);
+
+            if (graded) {
+              const note = document.createElement("div");
+              note.className = "omr-key-note";
+              note.textContent = chosen === s.key ? (isEn ? "OK" : "ถูก") : `${UI.keyPrefix}: ${s.key}`;
+              cell.appendChild(note);
+            }
+            grid.appendChild(cell);
+          });
+          block.appendChild(grid);
+          list.appendChild(block);
+        });
+      } else {
+        document.getElementById("splitRuleSub").textContent = EXAM_DATA.summary || "";
+        EXAM_DATA.questions.forEach((q) => {
+          const qPts = q.pts || EXAM_DATA.pointsEach || 10;
+          maxTotal += qPts;
+          const labels = q.labels || EXAM_DATA.choiceLabels || q.choices.map((_, i) => i + 1);
+          const picked = getMcqAnswer(q);
+          const isOk = String(picked) === String(q.answer);
+          if (isOk) { earnedTotal += qPts; fullQCount++; }
+
+          const block = document.createElement("div");
+          block.className = "omr-q";
+          const head = document.createElement("div");
+          head.className = "omr-q-head";
+          head.innerHTML = `<span class="omr-q-num">${isEn ? "Q" : "ข้อ"} ${q.num}</span>` +
+            `<span class="omr-q-pts ${graded ? (isOk ? "full" : "zero") : ""}">${graded ? (isOk ? "+" + fmtPts(qPts) : `${UI.keyPrefix}: ${q.answer}`) : fmtPts(qPts) + " " + UI.ptsUnit}</span>`;
+          block.appendChild(head);
+
+          const row = document.createElement("div");
+          row.className = "omr-mcq-row";
+          labels.forEach((val, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "omr-mcq-btn" + (String(picked) === String(val) ? " selected" : "");
+            if (graded) {
+              if (String(val) === String(q.answer)) btn.classList.add("reveal-correct");
+              else if (String(picked) === String(val)) btn.classList.add("reveal-wrong");
+            }
+            btn.textContent = val;
+            btn.addEventListener("click", () => {
+              const cur = getMcqAnswer(q);
+              setMcqAnswer(q, String(cur) === String(val) ? undefined : val);
+              saveState();
+              const nextVal = getMcqAnswer(q);
+              labels.forEach((v, i) => {
+                const mobBtn = document.getElementById(`q${q.num}-c${i}`);
+                if (mobBtn) mobBtn.classList.toggle("selected", String(nextVal) === String(v));
+              });
+              updateProgress();
+              if (graded) gradeExam(false);
+              else renderSplitChecker();
+            });
+            row.appendChild(btn);
+          });
+          block.appendChild(row);
+          list.appendChild(block);
+        });
+
+        if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+          EXAM_DATA.part2.forEach((p) => {
+            maxTotal += p.totalPts;
+            let pEarned = 0;
+            (p.fields || []).forEach((f) => { if (checkPart2Field(f, answers[f.id])) pEarned += f.pts; });
+            earnedTotal += pEarned;
+
+            const block = document.createElement("div");
+            block.className = "omr-q";
+            const head = document.createElement("div");
+            head.className = "omr-q-head";
+            head.innerHTML = `<span class="omr-q-num">${p.title}</span>` +
+              `<span class="omr-q-pts ${graded ? (pEarned === p.totalPts ? "full" : pEarned > 0 ? "partial" : "zero") : ""}">${graded ? fmtPts(pEarned) + " / " + fmtPts(p.totalPts) : fmtPts(p.totalPts) + " " + UI.ptsUnit}</span>`;
+            block.appendChild(head);
+
+            const fw = document.createElement("div");
+            fw.className = "p2-fields";
+            (p.fields || []).forEach((f) => {
+              const r = document.createElement("div");
+              r.className = "p2-field" + (graded ? (checkPart2Field(f, answers[f.id]) ? " reveal-correct" : " reveal-wrong") : "");
+              r.innerHTML = `<span><strong>${f.label}</strong></span>`;
+              const inp = document.createElement("input");
+              inp.type = "text";
+              inp.className = "p2-input";
+              inp.value = answers[f.id] || "";
+              inp.addEventListener("input", () => {
+                answers[f.id] = inp.value;
+                saveState();
+                updateProgress();
+              });
+              r.appendChild(inp);
+              if (f.unit) {
+                const u = document.createElement("span");
+                u.textContent = f.unit;
+                r.appendChild(u);
+              }
+              if (graded && !checkPart2Field(f, answers[f.id])) {
+                const exp = document.createElement("span");
+                exp.className = "p2-expected";
+                exp.textContent = `${UI.keyPrefix}: ${f.displayAnswer || f.expected}`;
+                r.appendChild(exp);
+              }
+              fw.appendChild(r);
+            });
+            block.appendChild(fw);
+            list.appendChild(block);
+          });
+        }
+      }
+
+      const displayMax = EXAM_DATA.totalPoints || maxTotal;
+      const statusEl = document.getElementById("splitStatusText");
+      const scoreEl = document.getElementById("splitScoreText");
+      const btnEl = document.getElementById("splitCheckBtn");
+      if (graded) {
+        statusEl.textContent = EXAM_DATA.mode === "mtf"
+          ? `${UI.correctLabel} ${correctStmts} / ${totalStmts}`
+          : `${UI.correctLabel} ${fullQCount} / ${EXAM_DATA.questions.length}`;
+        scoreEl.textContent = `${fmtPts(earnedTotal)} / ${fmtPts(displayMax)}`;
+        btnEl.textContent = UI.hideResults;
+      } else {
+        statusEl.textContent = prog.done === prog.total ? UI.omrReady : UI.omrInProgress;
+        scoreEl.textContent = `-- / ${fmtPts(displayMax)}`;
+        btnEl.textContent = UI.check;
+      }
+    }
+
+    let isSplitView = window.innerWidth >= 1024;
+    function applyViewMode(split) {
+      isSplitView = Boolean(split);
+      document.body.classList.toggle("pc-split-mode", isSplitView);
+      const toggleBtn = document.getElementById("viewModeToggleBtn");
+      toggleBtn.textContent = isSplitView ? UI.toFullMode : UI.toSplitMode;
+      if (isSplitView) {
+        const examFrame = document.getElementById("splitExamFrame");
+        if (!examFrame.getAttribute("src")) {
+          examFrame.setAttribute("src", examFrame.getAttribute("data-src"));
+        }
+        renderSplitChecker();
+      }
+    }
+
+    const splitExamPane = document.getElementById("splitExamPane");
+    const splitSolPane = document.getElementById("splitSolPane");
+    const splitSolFrame = document.getElementById("splitSolFrame");
+    const splitSolResizer = document.getElementById("splitSolResizer");
+    const splitToggleExamBtn = document.getElementById("splitToggleExamBtn");
+    const splitToggleSolBtn = document.getElementById("splitToggleSolBtn");
+
+    document.getElementById("viewModeToggleBtn").addEventListener("click", () => {
+      applyViewMode(!isSplitView);
+    });
+
+    splitToggleExamBtn.addEventListener("click", () => {
+      const hide = !splitExamPane.classList.contains("hidden");
+      splitExamPane.classList.toggle("hidden", hide);
+      splitToggleExamBtn.classList.toggle("active-chip", !hide);
+      splitToggleExamBtn.textContent = hide ? UI.splitShowExam : UI.splitHideExam;
+      splitSolResizer.classList.toggle("hidden", hide || splitSolPane.classList.contains("hidden"));
+    });
+
+    splitToggleSolBtn.addEventListener("click", () => {
+      const show = splitSolPane.classList.contains("hidden");
+      splitSolPane.classList.toggle("hidden", !show);
+      splitToggleSolBtn.classList.toggle("active-chip", show);
+      splitToggleSolBtn.textContent = show ? UI.splitHideSol : UI.splitShowSol;
+      splitSolResizer.classList.toggle("hidden", !show || splitExamPane.classList.contains("hidden"));
+      if (show && !splitSolFrame.getAttribute("src")) {
+        splitSolFrame.setAttribute("src", splitSolFrame.getAttribute("data-src"));
+      }
+    });
+
+    const splitCheckerResizer = document.getElementById("splitCheckerResizer");
+    const splitCheckerPane = document.getElementById("splitCheckerPane");
+    let dragChecker = false;
+    splitCheckerResizer.addEventListener("mousedown", () => {
+      dragChecker = true;
+      document.body.style.userSelect = "none";
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragChecker) return;
+      const newW = Math.min(Math.max(window.innerWidth - e.clientX, 320), window.innerWidth * 0.58);
+      splitCheckerPane.style.width = newW + "px";
+    });
+    window.addEventListener("mouseup", () => {
+      dragChecker = false;
+      document.body.style.userSelect = "";
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", () => gradeExam(true));
+    document.getElementById("hideResultsBtn").addEventListener("click", () => {
+      clearFeedback();
+      renderSplitChecker();
+    });
+    document.getElementById("splitCheckBtn").addEventListener("click", () => {
+      if (graded) {
+        clearFeedback();
+        renderSplitChecker();
+      } else {
+        gradeExam(false);
+      }
+    });
+
+    document.getElementById("toggleAllSolBtn").addEventListener("click", () => {
+      allSolutionsOpen = !allSolutionsOpen;
+      document.getElementById("toggleAllSolBtn").textContent = allSolutionsOpen ? UI.hideAllSol : UI.showAllSol;
+      EXAM_DATA.questions.forEach((q) => {
+        document.getElementById("sol-box-" + q.num).classList.toggle("visible", allSolutionsOpen);
+        document.getElementById("sol-toggle-" + q.num).textContent = allSolutionsOpen ? UI.hideSol : UI.showSol;
+      });
+      if (EXAM_DATA.mode === "mixed" && Array.isArray(EXAM_DATA.part2)) {
+        EXAM_DATA.part2.forEach((p) => {
+          const b = document.getElementById("p2-sol-box-" + p.id);
+          const t = document.getElementById("p2-sol-toggle-" + p.id);
+          if (b) b.classList.toggle("visible", allSolutionsOpen);
+          if (t) t.textContent = allSolutionsOpen ? UI.hideSol : UI.showSol;
+        });
+      }
+    });
+
+    function doResetAll() {
+      if (!confirm(UI.confirmReset)) return;
+      answers = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      clearFeedback();
+      renderExam();
+      renderSplitChecker();
+      updateProgress();
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", doResetAll);
+    document.getElementById("splitResetBtn").addEventListener("click", doResetAll);
+
+    loadState();
+    renderExam();
+    updateProgress();
+    applyViewMode(window.innerWidth >= 1024);
+  </script>
+</body>
+</html>

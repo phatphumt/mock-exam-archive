@@ -1037,40 +1037,44 @@
   </style>
 
 <style>
-  .q-diagram svg.fig { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; }
-  .q-diagram .figrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: center; }
-  .q-diagram .figrow svg.fig { flex: 1 1 240px; max-width: 360px; }
-  .q-diagram svg .ax { stroke: #111827; stroke-width: 1.5; }
-  .q-diagram svg .gr { stroke: #cbd5e1; stroke-width: 1; }
-  .q-diagram svg .tk { fill: #4b5563; font: 12px "Anuphan", sans-serif; }
-  .q-diagram svg .tt { fill: #111827; font: 13px "Anuphan", sans-serif; }
-  .q-diagram svg .cv { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
-  .q-diagram svg .c1 { stroke: #1e3a5f; }
-  .q-diagram svg .c2 { stroke: #c2410c; stroke-dasharray: 7 4; }
-  .q-diagram svg .c3 { stroke: #0f766e; stroke-dasharray: 2 4; }
-  .q-diagram svg .c1t { fill: #1e3a5f; }
-  .q-diagram svg .c2t { fill: #c2410c; }
-  .q-diagram svg .c3t { fill: #0f766e; }
-  .q-diagram svg .cl { font: 700 14px "Anuphan", sans-serif; }
-  .q-diagram svg .dash { stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 4 4; }
-  .q-diagram svg .bub { fill: #ffffff; stroke: #111827; stroke-width: 1.4; }
-  .q-diagram svg .bl { fill: #111827; font: 700 13px "Anuphan", sans-serif; text-anchor: middle; }
-  .q-diagram svg .dot { fill: #111827; }
-  .q-diagram svg .fill1 { fill: #1e3a5f; opacity: 0.85; }
-  .q-diagram svg .fill2 { fill: #c2410c; opacity: 0.78; }
-  .q-diagram svg .sh { fill: #f8fafc; stroke: #111827; stroke-width: 1.3; }
-  .q-diagram svg .ln { stroke: #111827; stroke-width: 1.5; fill: none; }
-  .q-diagram svg .lnd { stroke-dasharray: 5 4; }
-  .q-diagram svg .th { stroke: #1e3a5f; stroke-width: 2.4; }
-  .q-diagram svg .tk2 { stroke: #c2410c; stroke-width: 3.2; }
-  .q-diagram svg .br { fill: none; stroke: #111827; stroke-width: 1.3; }
-  .q-diagram svg .bm { fill: #e0e7ff; stroke: #1e3a5f; stroke-width: 1.3; }
-  .q-diagram svg .cap { fill: #ffedd5; stroke: #c2410c; stroke-width: 1.4; }
-  .q-diagram svg .tube { fill: none; stroke: #1e3a5f; stroke-width: 3.2; stroke-linecap: round; }
-  .q-diagram table.dt { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 4px 0; }
-  .q-diagram table.dt th, .q-diagram table.dt td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
-  .q-diagram table.dt th { border-top: 1.5px solid #111827; border-bottom: 1.2px solid #111827; font-weight: 600; background: #f8fafc; }
+  .diagram-wrap svg.fig { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; }
+  .diagram-wrap .figrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: center; }
+  .diagram-wrap .figrow svg.fig { flex: 1 1 240px; max-width: 360px; }
+  .diagram-wrap svg .ax { stroke: #111827; stroke-width: 1.5; }
+  .diagram-wrap svg .gr { stroke: #cbd5e1; stroke-width: 1; }
+  .diagram-wrap svg .tk { fill: #4b5563; font: 12px "Anuphan", sans-serif; }
+  .diagram-wrap svg .tt { fill: #111827; font: 13px "Anuphan", sans-serif; }
+  .diagram-wrap svg .cv { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .diagram-wrap svg .c1 { stroke: #1e3a5f; }
+  .diagram-wrap svg .c2 { stroke: #c2410c; stroke-dasharray: 7 4; }
+  .diagram-wrap svg .c3 { stroke: #0f766e; stroke-dasharray: 2 4; }
+  .diagram-wrap svg .c1t { fill: #1e3a5f; }
+  .diagram-wrap svg .c2t { fill: #c2410c; }
+  .diagram-wrap svg .c3t { fill: #0f766e; }
+  .diagram-wrap svg .cl { font: 700 14px "Anuphan", sans-serif; }
+  .diagram-wrap svg .dash { stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .diagram-wrap svg .bub { fill: #ffffff; stroke: #111827; stroke-width: 1.4; }
+  .diagram-wrap svg .bl { fill: #111827; font: 700 13px "Anuphan", sans-serif; text-anchor: middle; }
+  .diagram-wrap svg .dot { fill: #111827; }
+  .diagram-wrap svg .fill1 { fill: #1e3a5f; opacity: 0.85; }
+  .diagram-wrap svg .fill2 { fill: #c2410c; opacity: 0.78; }
+  .diagram-wrap svg .sh { fill: #f8fafc; stroke: #111827; stroke-width: 1.3; }
+  .diagram-wrap svg .ln { stroke: #111827; stroke-width: 1.5; fill: none; }
+  .diagram-wrap svg .lnd { stroke-dasharray: 5 4; }
+  .diagram-wrap svg .th { stroke: #1e3a5f; stroke-width: 2.4; }
+  .diagram-wrap svg .tk2 { stroke: #c2410c; stroke-width: 3.2; }
+  .diagram-wrap svg .br { fill: none; stroke: #111827; stroke-width: 1.3; }
+  .diagram-wrap svg .bm { fill: #e0e7ff; stroke: #1e3a5f; stroke-width: 1.3; }
+  .diagram-wrap svg .cap { fill: #ffedd5; stroke: #c2410c; stroke-width: 1.4; }
+  .diagram-wrap svg .tube { fill: none; stroke: #1e3a5f; stroke-width: 3.2; stroke-linecap: round; }
+  .diagram-wrap table.dt { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 4px 0; }
+  .diagram-wrap table.dt th, .diagram-wrap table.dt td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+  .diagram-wrap table.dt th { border-top: 1.5px solid #111827; border-bottom: 1.2px solid #111827; font-weight: 600; background: #f8fafc; }
 </style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="if(window.typesetMath)window.typesetMath()"></script>
 </head>
 <body>
   <nav class="top-bar">
@@ -1381,6 +1385,20 @@
       if (val === undefined) delete answers[q.num];
       else answers[q.num] = val;
     }
+
+    
+    function typesetMath(el) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(el || document.getElementById("examContainer") || document.body, {
+          delimiters: [
+            { left: "$", right: "$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    window.typesetMath = typesetMath;
 
     function renderExam() {
       const container = document.getElementById("examContainer");
@@ -2153,6 +2171,7 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       clearFeedback();
       renderExam();
+      typesetMath();
       renderSplitChecker();
       updateProgress();
     }
@@ -2162,6 +2181,7 @@
 
     loadState();
     renderExam();
+    typesetMath();
     updateProgress();
     applyViewMode(window.innerWidth >= 1024);
   </script>
